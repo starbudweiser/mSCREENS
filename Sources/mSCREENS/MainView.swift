@@ -1,78 +1,78 @@
 import SwiftUI
 
+/// Charpente de la maquette : barre du haut de 49 pt (boutons de la fenêtre, nom, état, réduction), barre latérale de
+/// 196 pt, page.
 struct MainView: View {
     @ObservedObject var model: AppModel
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack(spacing: 10) {
-                brandText("mSCREENS").font(.system(size: 15, weight: .bold))
-                Spacer()
-                Circle().fill(model.serviceOn ? Theme.ok : Theme.warn).frame(width: 8, height: 8)
-                Text(L(model.serviceOn ? "state.service" : "state.manual", model.displays.count))
-                    .font(.system(size: 12)).foregroundStyle(Theme.text2)
-                Button(L("window.minimize")) { model.onCloseWindow?() }.buttonStyle(PillButton())
-            }
-            .padding(.leading, 82).padding(.trailing, 16).frame(height: 48)
+            bar.frame(height: M.bar - 1)
             Theme.border.frame(height: 1)
             HStack(spacing: 0) {
-                sidebar
+                sidebar.frame(width: M.side - 1)
                 Theme.border.frame(width: 1)
                 ScrollView {
-                    Group {
-                        switch model.page {
-                        case .disposition: DispositionView(model: model)
-                        case .menus: MenusView(model: model, resync: model.resync)
-                        case .profiles: ProfilesView(model: model)
-                        case .service: ServiceView(model: model)
-                        }
-                    }
-                    .padding(14)
+                    page.padding(M.page).frame(maxWidth: .infinity, alignment: .topLeading)
                 }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
         .font(.system(size: 13))
         .foregroundStyle(Theme.text)
         .background(Theme.bg)
-        .toggleStyle(MatSwitch())
         .ignoresSafeArea()
+    }
+
+    private var bar: some View {
+        HStack(spacing: 8) {
+            // La place des boutons de la fenêtre, posés par la fenêtre sur le même axe.
+            brandText("mSCREENS").font(.system(size: 15, weight: .bold)).padding(.leading, 86)
+            Spacer()
+            Circle().fill(model.serviceOn ? Theme.ok : Theme.warn).frame(width: 8, height: 8)
+            Text(L(model.serviceOn ? "state.service" : "state.manual", model.displays.count))
+                .font(.system(size: 12)).foregroundStyle(Theme.text2)
+            Button(L("window.minimize")) { model.onCloseWindow?() }.buttonStyle(Btn())
+        }
+        .padding(.trailing, 16)
     }
 
     private var sidebar: some View {
         VStack(alignment: .leading, spacing: 3) {
             ForEach(Page.allCases, id: \.self) { page in
-                Button { model.page = page } label: {
+                let on = model.page == page
+                Button { model.show(page) } label: {
                     HStack(spacing: 9) {
-                        Image(systemName: page.symbol).frame(width: 22, height: 22)
-                            .background(model.page == page ? Theme.card : Theme.control, in: RoundedRectangle(cornerRadius: 8))
-                        Text(L("page.\(page.rawValue)")).fontWeight(model.page == page ? .semibold : .regular)
+                        Text(page.glyph).font(.system(size: 12)).foregroundStyle(Theme.text)
+                            .frame(width: 22, height: 22)
+                            .background(on ? Theme.card : Theme.control, in: RoundedRectangle(cornerRadius: 8))
+                        Text(L("page.\(page.rawValue)")).fontWeight(on ? .semibold : .regular)
                         Spacer(minLength: 0)
                     }
-                    .foregroundStyle(model.page == page ? Theme.text : Theme.text2)
+                    .foregroundStyle(on ? Theme.text : Theme.text2)
                     .padding(.horizontal, 9).padding(.vertical, 7)
-                    .background(model.page == page ? Theme.control : .clear, in: RoundedRectangle(cornerRadius: 8))
+                    .background(on ? Theme.control : .clear, in: RoundedRectangle(cornerRadius: 8))
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityAddTraits(on ? .isSelected : [])
             }
             Spacer()
+            HStack(spacing: 6) {
+                Circle().fill(model.activeProfile == nil ? Theme.text2 : Theme.ok).frame(width: 8, height: 8)
+                Text(model.activeProfile.map { L("profile.current", $0.name) } ?? L("profile.none"))
+                    .font(.system(size: 11.5)).foregroundStyle(Theme.text2).lineLimit(1)
+            }
+            .padding(6)
         }
-        .padding(12).frame(width: 196)
+        .padding(12)
     }
-}
 
-struct PageTitle<Actions: View>: View {
-    var title: String
-    var detail: String
-    @ViewBuilder var actions: Actions
-
-    var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 12) {
-            Text(title).font(.system(size: 19, weight: .bold))
-            Text(detail).foregroundStyle(Theme.text2)
-            Spacer()
-            actions
+    @ViewBuilder private var page: some View {
+        switch model.page {
+        case .disposition: DispositionView(model: model)
+        case .menus: MenusView(model: model, resync: model.resync)
+        case .profiles: ProfilesView(model: model)
+        case .service: ServiceView(model: model)
         }
     }
 }

@@ -1,8 +1,9 @@
 # mSCREENS
 
 Gestion de plusieurs écrans (macOS 14+, Swift / SwiftUI, SwiftPM). DESKTOP MAC TOOLKIT.
-Design Flat Mat des maquettes validées (`maquettes/detail.html`), architecture et étapes dans `maquettes/ARCHITECTURE.md`,
-mesures sur la machine dans `prototypes/RESULTATS.md`.
+**Interface : copie conforme de `maquettes/detail.html` (maquette validée), couleurs de Socle.** Aucun écart sans accord
+préalable. Architecture et étapes : `maquettes/ARCHITECTURE.md`. Mesures sur la machine : `prototypes/RESULTATS.md`.
+Avant de livrer : `--capture` (vraie fenêtre) et comparaison avec la maquette à 1100 × 740, clair et sombre.
 
 - Cœur testable : `Sources/mSCREENSCore` ; `swift test`. Appli : `Sources/mSCREENS`.
 - `./build.sh dev` : `build/mSCREENS-dev.app` (`com.starbudweiser.mSCREENS.dev`, données `mSCREENS-dev`).

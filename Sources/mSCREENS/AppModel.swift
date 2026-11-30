@@ -4,12 +4,13 @@ import SwiftUI
 
 enum Page: String, CaseIterable {
     case disposition, menus, profiles, service
-    var symbol: String {
+    /// Pictogrammes de la maquette.
+    var glyph: String {
         switch self {
-        case .disposition: "rectangle.on.rectangle"
-        case .menus: "menubar.rectangle"
-        case .profiles: "star"
-        case .service: "gearshape"
+        case .disposition: "▦"
+        case .menus: "▤"
+        case .profiles: "★"
+        case .service: "⚙"
         }
     }
 }
@@ -19,12 +20,13 @@ enum IconMode: String, CaseIterable { case menubar, dock, both, none
     var showsMenuBar: Bool { self == .menubar || self == .both }
 }
 
-enum AppTheme: String, CaseIterable { case system, light, dark }
-
 enum Prefs {
-    static let iconMode = "iconMode", theme = "theme", resync = "resyncMenus", closeToIcon = "closeToIcon", autoInstall = "autoInstall"
+    static let iconMode = "iconMode", resync = "resyncMenus", watch = "watchMenus", suspended = "suspended"
+    static let relaunch = "relaunchOnCrash", closeToIcon = "closeToIcon", autoInstall = "autoInstall"
     static let defaults = UserDefaults.standard
-    static func register() { defaults.register(defaults: [resync: true, closeToIcon: true, autoInstall: false]) }
+    static func register() {
+        defaults.register(defaults: [resync: true, watch: true, suspended: false, relaunch: true, closeToIcon: true, autoInstall: false])
+    }
 }
 
 @MainActor
@@ -42,11 +44,15 @@ final class AppModel: ObservableObject {
     @Published var iconMode = IconMode(rawValue: Prefs.defaults.string(forKey: Prefs.iconMode) ?? "") ?? .menubar {
         didSet { Prefs.defaults.set(iconMode.rawValue, forKey: Prefs.iconMode); onIconMode?() }
     }
-    @Published var theme = AppTheme(rawValue: Prefs.defaults.string(forKey: Prefs.theme) ?? "") ?? .system {
-        didSet { Prefs.defaults.set(theme.rawValue, forKey: Prefs.theme); applyTheme() }
-    }
-    @Published var resyncEnabled = true {
-        didSet { Prefs.defaults.set(resyncEnabled, forKey: Prefs.resync); resyncEnabled ? resync.start() : resync.stop() }
+    /// Surveiller : relire la barre. Corriger : la resynchroniser. Suspendre arrête les deux.
+    @Published var watchMenus = true { didSet { Prefs.defaults.set(watchMenus, forKey: Prefs.watch); updateResync() } }
+    @Published var resyncEnabled = true { didSet { Prefs.defaults.set(resyncEnabled, forKey: Prefs.resync); updateResync() } }
+    @Published var suspended = false { didSet { Prefs.defaults.set(suspended, forKey: Prefs.suspended); updateResync() } }
+    @Published var relaunchOnCrash = true {
+        didSet {
+            Prefs.defaults.set(relaunchOnCrash, forKey: Prefs.relaunch)
+            if serviceOn { setService(true) }
+        }
     }
     @Published var closeToIcon = true { didSet { Prefs.defaults.set(closeToIcon, forKey: Prefs.closeToIcon) } }
     @Published var autoInstall = false { didSet { Prefs.defaults.set(autoInstall, forKey: Prefs.autoInstall) } }
@@ -66,7 +72,10 @@ final class AppModel: ObservableObject {
                 .appendingPathComponent(Bundle.main.bundleIdentifier?.hasSuffix(".dev") == true ? "mSCREENS-dev" : "mSCREENS")
         store = ProfileStore(url: folder.appendingPathComponent("profiles.json"))
         Prefs.register()
+        watchMenus = Prefs.defaults.bool(forKey: Prefs.watch)
         resyncEnabled = Prefs.defaults.bool(forKey: Prefs.resync)
+        suspended = Prefs.defaults.bool(forKey: Prefs.suspended)
+        relaunchOnCrash = Prefs.defaults.bool(forKey: Prefs.relaunch)
         closeToIcon = Prefs.defaults.bool(forKey: Prefs.closeToIcon)
         autoInstall = Prefs.defaults.bool(forKey: Prefs.autoInstall)
         profiles = store.load()
@@ -74,18 +83,45 @@ final class AppModel: ObservableObject {
         refreshService()
     }
 
-    func applyTheme() {
-        switch theme {
-        case .system: NSApp.appearance = nil
-        case .light: NSApp.appearance = NSAppearance(named: .aqua)
-        case .dark: NSApp.appearance = NSAppearance(named: .darkAqua)
+    func updateResync() {
+        resync.corrects = { [weak self] in self?.resyncEnabled == true }
+        if !suspended && (watchMenus || resyncEnabled) { resync.start() } else { resync.stop() }
+    }
+
+    /// Ouvre une page ; revenir à la disposition abandonne les déplacements non appliqués.
+    func show(_ page: Page) {
+        self.page = page
+        if page == .disposition, countdown == nil { reload() }
+    }
+
+    var activeProfile: Profile? {
+        profiles.first { $0.arrangement.matches(displays) && $0.arrangement.isApplied(to: displays) }
+    }
+
+    func calibrate(_ id: String, _ millimeters: CGSize?) {
+        let key = "calibration.\(id)"
+        if let millimeters { Prefs.defaults.set([Double(millimeters.width), Double(millimeters.height)], forKey: key) }
+        else { Prefs.defaults.removeObject(forKey: key) }
+        let draftBefore = draft
+        reload()
+        // Les déplacements en cours sont gardés.
+        draft = draft.map { d in
+            var d = d
+            if let old = draftBefore.first(where: { $0.id == d.id }) { d.x = old.x; d.y = old.y; d.isMain = old.isMain }
+            return d
         }
     }
 
     // MARK: Écrans
 
     func reload() {
-        displays = Displays.current()
+        displays = Displays.current().map { d in
+            var d = d
+            if let size = Prefs.defaults.array(forKey: "calibration.\(d.id)") as? [Double], size.count == 2 {
+                d.millimetersWide = size[0]; d.millimetersHigh = size[1]
+            }
+            return d
+        }
         draft = displays
     }
 
@@ -177,7 +213,7 @@ final class AppModel: ObservableObject {
     }
 
     func setService(_ on: Bool) {
-        do { try Service.set(on) } catch { failed = true }
+        do { try Service.set(on, relaunch: relaunchOnCrash) } catch { failed = true }
         refreshService()
     }
 }

@@ -27,36 +27,47 @@ enum Headless {
         print("icônes lues : \(icons.count), décalées : \(Resync.desynced(icons).map(\.app))")
     }
 
+    /// Photographie la vraie fenêtre (boutons compris), posée derrière les autres sans prendre le focus, puis le panneau
+    /// et « À propos ». `screencapture` demande l'autorisation d'enregistrement de l'écran au processus qui lance l'essai.
     static func capture(into folder: String) {
         let model = AppModel()
         Socle.brand("mSCREENS", color: Theme.brand)
-        func save(_ view: some View, _ name: String, _ size: NSSize?, dark: Bool) {
-            let host = NSHostingView(rootView: view)
-            host.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
-            let frame = NSRect(origin: .zero, size: size ?? host.fittingSize)
-            let window = NSWindow(contentRect: frame, styleMask: [.borderless], backing: .buffered, defer: false)
-            window.appearance = host.appearance
-            window.contentView = host
-            host.frame = frame
-            host.layoutSubtreeIfNeeded()
-            RunLoop.current.run(until: Date().addingTimeInterval(0.3))
-            guard let bitmap = host.bitmapImageRepForCachingDisplay(in: host.bounds) else { return }
-            host.cacheDisplay(in: host.bounds, to: bitmap)
-            let url = URL(fileURLWithPath: folder).appendingPathComponent("\(name)-\(dark ? "sombre" : "clair").png")
-            try? bitmap.representation(using: .png, properties: [:])?.write(to: url)
+        let main = MainWindow(model: model)
+        func wait(_ seconds: Double) { RunLoop.current.run(until: Date().addingTimeInterval(seconds)) }
+        func shoot(_ window: NSWindow, _ name: String) {
+            let task = Process()
+            task.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
+            task.arguments = ["-x", "-o", "-l", "\(window.windowNumber)", "\(folder)/\(name).png"]
+            try? task.run()
+            task.waitUntilExit()
         }
-        for dark in [false, true] {
+        for dark in [true, false] {
+            NSApp.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
+            let suffix = dark ? "sombre" : "clair"
             for page in Page.allCases {
                 model.page = page
-                save(MainView(model: model), page.rawValue, NSSize(width: 980, height: 720), dark: dark)
+                main.window.orderBack(nil)
+                main.positionLights()
+                wait(page == .menus ? 2.5 : 0.8)
+                shoot(main.window, "\(page.rawValue)-\(suffix)")
             }
-            save(PanelView(model: model, open: { _ in }, about: {}), "panneau", nil, dark: dark)
+            let host = NSHostingView(rootView: PanelView(model: model, open: { _ in }, about: {}))
+            let panel = NSWindow(contentRect: NSRect(origin: .zero, size: host.fittingSize), styleMask: [.borderless],
+                                 backing: .buffered, defer: false)
+            panel.isOpaque = false
+            panel.backgroundColor = .clear
+            panel.contentView = host
+            panel.orderBack(nil)
+            wait(0.8)
+            shoot(panel, "panneau-\(suffix)")
+            panel.orderOut(nil)
+            let about = About.makeWindow()
+            about.orderBack(nil)
+            wait(0.8)
+            shoot(about, "a-propos-\(suffix)")
+            about.orderOut(nil)
         }
-        let about = About.makeWindow()
-        if let view = about.contentView, let bitmap = view.bitmapImageRepForCachingDisplay(in: view.bounds) {
-            view.cacheDisplay(in: view.bounds, to: bitmap)
-            try? bitmap.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: folder).appendingPathComponent("a-propos.png"))
-        }
+        main.window.orderOut(nil)
     }
 }
 
@@ -65,7 +76,7 @@ MainActor.assumeIsolated {
     if arguments.contains("--selftest") { Headless.selfTest(); exit(0) }
     let app = NSApplication.shared
     if let index = arguments.firstIndex(of: "--capture"), index + 1 < arguments.count {
-        app.setActivationPolicy(.prohibited)
+        app.setActivationPolicy(.accessory)
         Headless.capture(into: arguments[index + 1])
         exit(0)
     }

@@ -1,34 +1,35 @@
 import AppKit
-import SwiftUI
 
 @MainActor
-final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
+final class AppDelegate: NSObject, NSApplicationDelegate {
     static var showNotification: Notification.Name {
         Notification.Name("\(Bundle.main.bundleIdentifier ?? "mSCREENS").show")
     }
 
     private let model = AppModel()
     private lazy var presence = Presence(model: model)
-    private var window: NSWindow?
+    private var main: MainWindow?
+    private var hotKey: HotKey?
     /// Lancement par le service ou essai : aucune fenêtre, aucun focus pris.
     private let quiet = CommandLine.arguments.contains("--agent") || ProcessInfo.processInfo.environment["MSCREENS_QUIET"] != nil
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         Socle.brand("mSCREENS", color: Theme.brand)
         buildMainMenu()
-        model.applyTheme()
         model.onIconMode = { [weak self] in
             guard let self else { return }
             presence.apply(model.iconMode)
-            if window?.isVisible == true { showWindow() }
+            if main?.window.isVisible == true { showWindow() }
         }
         model.onOpenWindow = { [weak self] in self?.showWindow() }
-        model.onCloseWindow = { [weak self] in self?.window?.performClose(nil) }
+        model.onCloseWindow = { [weak self] in self?.main?.window.performClose(nil) }
         presence.open = { [weak self] page in self?.model.page = page; self?.showWindow() }
         presence.about = { About.show() }
         presence.apply(model.iconMode)
         model.resync.statusItemScreen = { [weak self] in self?.presence.screenKey ?? "" }
-        if model.resyncEnabled { model.resync.start() }
+        model.updateResync()
+        // ⌃⌥⎋ : suspendre ou reprendre toutes les corrections.
+        hotKey = HotKey(keyCode: 53, modifiers: HotKey.controlOption) { [weak model] in model?.suspended.toggle() }
         NotificationCenter.default.addObserver(self, selector: #selector(screensChanged),
                                                name: NSApplication.didChangeScreenParametersNotification, object: nil)
         DistributedNotificationCenter.default().addObserver(self, selector: #selector(showFromOutside),
@@ -58,29 +59,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     @objc private func openAbout() { About.show() }
 
     func showWindow() {
-        if window == nil {
-            let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 980, height: 720),
-                             styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
-                             backing: .buffered, defer: false)
-            w.title = "mSCREENS"
-            w.titleVisibility = .hidden
-            w.titlebarAppearsTransparent = true
-            w.isReleasedWhenClosed = false
-            w.minSize = NSSize(width: 900, height: 620)
-            w.backgroundColor = Theme.bgNS
-            w.contentView = NSHostingView(rootView: MainView(model: model))
-            w.delegate = self
-            w.center()
-            window = w
+        if main == nil {
+            let window = MainWindow(model: model)
+            window.shouldClose = { [weak self] in
+                guard let self else { return }
+                // Fermer pendant une confirmation revient à la disposition précédente.
+                if model.countdown != nil { model.revert() }
+                if !model.closeToIcon { NSApp.terminate(nil) }
+            }
+            main = window
         }
-        window?.present()
-    }
-
-    func windowShouldClose(_ sender: NSWindow) -> Bool {
-        // Fermer pendant une confirmation revient à la disposition précédente.
-        if model.countdown != nil { model.revert() }
-        if !model.closeToIcon { NSApp.terminate(nil) }
-        return true
+        main?.window.present()
+        main?.positionLights()
     }
 
     private func buildMainMenu() {

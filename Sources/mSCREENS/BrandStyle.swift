@@ -4,7 +4,7 @@ import mSCREENSCore
 
 /// Couleur de la lettre minuscule du nom : l'orange du logo, éclairci en thème sombre.
 enum BrandStyle {
-    static let color = Theme.dyn(0xd9622b, 0xf08a52)
+    static let color = Theme.brandNS
 
     /// Texte dont la lettre minuscule de chaque occurrence du nom est colorée ; le reste garde ses attributs.
     static func colored(_ base: NSAttributedString) -> NSAttributedString {

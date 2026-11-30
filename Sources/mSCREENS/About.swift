@@ -118,8 +118,8 @@ enum About {
         window.backgroundColor = Theme.bgNS
         let content = FillView(Theme.bgNS)
         // Barre de titre Socle : 30px `surfaceRaised`, filet `border` dessous
-        let bar = FillView(Theme.bgNS); bar.translatesAutoresizingMaskIntoConstraints = false
-        let rule = FillView(Theme.text2NS); rule.translatesAutoresizingMaskIntoConstraints = false
+        let bar = FillView(Theme.solidNS); bar.translatesAutoresizingMaskIntoConstraints = false
+        let rule = FillView(Theme.borderNS); rule.translatesAutoresizingMaskIntoConstraints = false
         content.addSubview(stack); content.addSubview(bar); bar.addSubview(rule)
         NSLayoutConstraint.activate([
             bar.topAnchor.constraint(equalTo: content.topAnchor), bar.leadingAnchor.constraint(equalTo: content.leadingAnchor),

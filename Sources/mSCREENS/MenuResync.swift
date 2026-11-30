@@ -48,11 +48,21 @@ enum MenuBarInspector {
 
 /// Remet les icônes à leur place : quand l'écran actif change, macOS peut afficher une icône à un endroit et laisser
 /// sa fenêtre ailleurs. Faire bouger la barre à droite de ces icônes les resynchronise (essai du 29/11/2026).
+/// Icône trouvée décalée, avec l'heure de la dernière lecture qui l'a montrée.
+struct Detection: Identifiable {
+    var app: String
+    var offset: Double
+    var date: Date
+    var id: String { app }
+}
+
 @MainActor
 final class MenuResync: ObservableObject {
-    @Published private(set) var found: [IconPosition] = []
-    @Published private(set) var remaining: [IconPosition] = []
-    @Published private(set) var lastRun: Date?
+    @Published private(set) var detections: [Detection] = []
+    /// La correction automatique est-elle demandée ? Sinon la barre est seulement relue.
+    var corrects: () -> Bool = { true }
+    /// Dernière lecture de la barre : toutes les icônes et leur position.
+    @Published private(set) var icons: [IconPosition] = []
     @Published private(set) var running = false
 
     /// Écran de la barre active, pour détecter ses changements.
@@ -94,22 +104,35 @@ final class MenuResync: ObservableObject {
         if trigger.shouldRun(activeScreen: screen, now: ProcessInfo.processInfo.systemUptime) { run(manual: false) }
     }
 
+    /// Relit la barre sans rien déplacer.
+    func refresh() {
+        guard !running, MenuBarInspector.trusted else { return }
+        Task { read(await Self.inspect()) }
+    }
+
+    private func read(_ found: [IconPosition]) {
+        icons = found
+        for icon in Resync.desynced(found) {
+            detections.removeAll { $0.app == icon.app }
+            detections.insert(Detection(app: icon.app, offset: abs(icon.offset), date: Date()), at: 0)
+        }
+        if detections.count > 6 { detections.removeLast(detections.count - 6) }
+    }
+
     /// Vérifie puis corrige. Sans autorisation Accessibilité, la correction automatique n'a lieu qu'au retour sur
     /// l'écran principal ; la correction demandée à la main a toujours lieu.
     func run(manual: Bool) {
         guard !running else { return }
         running = true
         Task {
-            defer { running = false; lastRun = Date() }
+            defer { running = false }
             if MenuBarInspector.trusted {
-                let before = Resync.desynced(await Self.inspect())
-                found = before
-                remaining = before
-                guard manual || !before.isEmpty else { return }
+                read(await Self.inspect())
+                guard manual || (corrects() && !Resync.desynced(icons).isEmpty) else { return }
                 await nudge()
-                remaining = Resync.desynced(await Self.inspect())
+                read(await Self.inspect())
             } else {
-                guard manual || NSScreen.main == NSScreen.screens.first else { return }
+                guard manual || (corrects() && NSScreen.main == NSScreen.screens.first) else { return }
                 await nudge()
             }
         }

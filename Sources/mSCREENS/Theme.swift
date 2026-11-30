@@ -1,35 +1,52 @@
 import AppKit
 import SwiftUI
 
-/// Flat Mat : palette des maquettes validées (crème en clair, charbon en sombre), surfaces opaques, filets fins.
+/// Interface de `maquettes/detail.html` (maquette validée) : mêmes mesures, mêmes composants. Couleurs de Socle
+/// (sombre commun, clair neutre). Les noms reprennent les variables et les classes de la maquette.
 enum Theme {
-    private static func ns(_ hex: UInt32) -> NSColor {
-        NSColor(srgbRed: CGFloat((hex >> 16) & 0xff) / 255, green: CGFloat((hex >> 8) & 0xff) / 255,
-                blue: CGFloat(hex & 0xff) / 255, alpha: 1)
+    private static func hex(_ value: UInt32, _ alpha: CGFloat = 1) -> NSColor {
+        NSColor(srgbRed: CGFloat((value >> 16) & 0xff) / 255, green: CGFloat((value >> 8) & 0xff) / 255,
+                blue: CGFloat(value & 0xff) / 255, alpha: alpha)
     }
 
-    static func dyn(_ light: UInt32, _ dark: UInt32) -> NSColor {
-        NSColor(name: nil) { $0.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? ns(dark) : ns(light) }
+    static func dynNS(dark: NSColor, light: NSColor) -> NSColor {
+        NSColor(name: nil) { $0.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? dark : light }
     }
 
-    static let bgNS = dyn(0xf4f1ec, 0x181715)
-    static let textNS = dyn(0x26231e, 0xf4f1ec)
-    static let text2NS = dyn(0x7b756a, 0xa19b90)
+    private static func dyn(_ dark: UInt32, _ light: UInt32) -> Color { Color(nsColor: dynNS(dark: hex(dark), light: hex(light))) }
+
+    // --bg, --card, --ctl, --t, --t2, --acc, --onacc, --bd, --sep, --ok, --warn, --m, --c1, --c2
+    static let bgNS = dynNS(dark: hex(0x131316), light: hex(0xf5f5f7))
+    static let cardNS = dynNS(dark: hex(0x1c1c1f), light: hex(0xffffff))
+    static let borderNS = dynNS(dark: hex(0x303035), light: hex(0x000000, 0.10))
+    static let textNS = dynNS(dark: hex(0xf5f5f7), light: hex(0x1d1d1f))
+    static let text2NS = dynNS(dark: hex(0x98989f), light: hex(0x3c3c43, 0.64))
+    static let brandNS = dynNS(dark: hex(0xf08a52), light: hex(0xd9622b))
+    /// Surface relevée de Socle : barre de titre de « À propos ».
+    static let solidNS = dynNS(dark: hex(0x232327), light: hex(0xffffff))
 
     static let bg = Color(nsColor: bgNS)
-    static let card = Color(nsColor: dyn(0xffffff, 0x232220))
-    static let control = Color(nsColor: dyn(0xebe6de, 0x33312d))
+    static let card = Color(nsColor: cardNS)
+    static let control = Color(nsColor: dynNS(dark: hex(0x2c2c31), light: hex(0x000000, 0.06)))
     static let text = Color(nsColor: textNS)
     static let text2 = Color(nsColor: text2NS)
-    static let accent = Color(nsColor: dyn(0x26231e, 0xf4f1ec))
-    static let onAccent = Color(nsColor: dyn(0xf4f1ec, 0x181715))
-    static let brand = Color(nsColor: dyn(0xd9622b, 0xf08a52))
-    static let screenColors = [Color(nsColor: dyn(0xd9622b, 0xf08a52)), Color(nsColor: dyn(0x3f6f8f, 0x7db0d1)),
-                               Color(nsColor: dyn(0x3f8f5a, 0x4fae70)), Color(nsColor: dyn(0x7a5ea8, 0xb59ade))]
-    static let ok = Color(nsColor: dyn(0x3f8f5a, 0x4fae70))
-    static let warn = Color(nsColor: dyn(0xa76d12, 0xe0a13c))
-    static let border = Color(nsColor: dyn(0xe3ddd2, 0x36332e))
-    static let separator = Color(nsColor: dyn(0xeee9e0, 0x302e2a))
+    static let accent = dyn(0x0a84ff, 0x007aff)
+    static let onAccent = Color.white
+    static let border = Color(nsColor: borderNS)
+    static let separator = Color(nsColor: dynNS(dark: hex(0xffffff, 0.09), light: hex(0x000000, 0.08)))
+    static let ok = dyn(0x30d158, 0x34c759)
+    static let warn = dyn(0xff9f0a, 0xc46a00)
+    static let brand = Color(nsColor: brandNS)
+    static let screenColors = [dyn(0xf08a52, 0xd9622b), dyn(0x7db0d1, 0x3f6f8f), dyn(0x30d158, 0x248a3d), dyn(0xbf5af2, 0x8944ab)]
+}
+
+/// Mesures de la maquette.
+enum M {
+    static let window = NSSize(width: 1100, height: 740)
+    static let bar: CGFloat = 49
+    static let side: CGFloat = 196
+    static let gap: CGFloat = 12
+    static let page: CGFloat = 14
 }
 
 /// Texte où le « m » du nom prend la couleur de l'appli.
@@ -43,90 +60,129 @@ func brandText(_ string: String) -> Text {
     return Text(attributed)
 }
 
-struct Card<Content: View>: View {
+/// `.box` et son titre `.h` (capitales, 11 pt) avec la mention de droite.
+struct Box<Content: View, Detail: View>: View {
     var title: String
-    var detail: String = ""
+    var dot: Color?
+    var fill = false
+    @ViewBuilder var detail: Detail
     @ViewBuilder var content: Content
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: 0) {
             if !title.isEmpty {
-                HStack {
-                    Text(title.uppercased()).font(.system(size: 11, weight: .semibold)).tracking(0.4)
-                    Spacer()
-                    Text(detail).font(.system(size: 11, weight: .medium))
+                HStack(spacing: 6) {
+                    if let dot { Circle().fill(dot).frame(width: 9, height: 9) }
+                    Text(title.uppercased()).font(.system(size: 11, weight: .semibold)).tracking(0.44).lineLimit(1)
+                    Spacer(minLength: 8)
+                    detail.font(.system(size: 11, weight: .medium))
                 }
                 .foregroundStyle(Theme.text2)
+                .frame(height: 15)
+                .padding(.bottom, 7)
             }
             content
         }
         .padding(13)
-        .frame(maxWidth: .infinity, alignment: .topLeading)
+        .frame(maxWidth: .infinity, maxHeight: fill ? .infinity : nil, alignment: .topLeading)
         .background(Theme.card, in: RoundedRectangle(cornerRadius: 12))
-        .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Theme.border, lineWidth: 1))
+        .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Theme.border, lineWidth: 1).allowsHitTesting(false))
     }
 }
 
-struct PillButton: ButtonStyle {
+extension Box where Detail == Text {
+    init(title: String, note: String = "", dot: Color? = nil, fill: Bool = false, @ViewBuilder content: () -> Content) {
+        self.init(title: title, dot: dot, fill: fill, detail: { Text(note) }, content: content)
+    }
+}
+
+/// `.opt` : libellé et explication à gauche, contrôle à droite.
+struct Opt<Control: View>: View {
+    var title: String
+    var small = ""
+    @ViewBuilder var control: Control
+
+    var body: some View {
+        HStack(spacing: 12) {
+            VStack(alignment: .leading, spacing: 0) {
+                brandText(title).font(.system(size: 13))
+                if !small.isEmpty { brandText(small).font(.system(size: 11.5)).foregroundStyle(Theme.text2) }
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+            control
+        }
+        .padding(.vertical, 4.5)
+    }
+}
+
+/// Filet entre deux lignes (`--sep`).
+struct Sep: View {
+    var body: some View { Theme.separator.frame(height: 1) }
+}
+
+/// `.btn` et `.btn.pri`.
+struct Btn: ButtonStyle {
     var primary = false
-    @Environment(\.isEnabled) private var enabled
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.system(size: 12.5, weight: .medium))
+            .font(.system(size: 13, weight: .medium))
+            .lineLimit(1)
             .padding(.horizontal, 11).padding(.vertical, 5)
             .foregroundStyle(primary ? Theme.onAccent : Theme.text)
             .background(primary ? Theme.accent : Theme.control, in: RoundedRectangle(cornerRadius: 8))
-            .opacity(!enabled ? 0.4 : configuration.isPressed ? 0.7 : 1)
+            .opacity(configuration.isPressed ? 0.75 : 1)
             .contentShape(RoundedRectangle(cornerRadius: 8))
+            .fixedSize()
     }
 }
 
-struct MatSwitch: ToggleStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        Button { configuration.isOn.toggle() } label: {
-            HStack(spacing: 12) {
-                configuration.label.frame(maxWidth: .infinity, alignment: .leading)
-                Capsule().fill(configuration.isOn ? Theme.ok : Theme.control)
-                    .frame(width: 32, height: 19)
-                    .overlay(alignment: configuration.isOn ? .trailing : .leading) {
-                        Circle().fill(.white).frame(width: 15, height: 15).padding(2).shadow(radius: 1)
-                    }
-            }
-            .contentShape(Rectangle())
+/// `.sw` : interrupteur 32 × 19.
+struct Switch: View {
+    var label: String
+    @Binding var isOn: Bool
+
+    var body: some View {
+        Button { isOn.toggle() } label: {
+            Capsule().fill(isOn ? Theme.ok : Theme.control)
+                .frame(width: 32, height: 19)
+                .overlay(alignment: isOn ? .trailing : .leading) {
+                    Circle().fill(.white).frame(width: 15, height: 15).padding(2).shadow(color: .black.opacity(0.35), radius: 1.5, y: 1)
+                }
+                .contentShape(Capsule())
         }
         .buttonStyle(.plain)
-        .accessibilityValue(configuration.isOn ? "1" : "0")
+        .accessibilityLabel(label)
+        .accessibilityValue(isOn ? "1" : "0")
+        .accessibilityAddTraits(.isToggle)
     }
 }
 
-/// Libellé et explication d'une ligne de réglage.
-struct RowLabel: View {
+/// `.tag`.
+struct Tag: View {
+    var text: String
+    var color: Color = Theme.text2
+
+    var body: some View {
+        Text(text).font(.system(size: 10.5, weight: .semibold)).foregroundStyle(color)
+            .padding(.horizontal, 8).padding(.vertical, 2)
+            .background(Theme.control, in: Capsule())
+    }
+}
+
+/// `.title` : titre de page, explication, action à droite.
+struct PageTitle<Action: View>: View {
     var title: String
-    var detail: String = ""
+    var detail: String
+    @ViewBuilder var action: Action
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 1) {
-            brandText(title).foregroundStyle(Theme.text)
-            if !detail.isEmpty { brandText(detail).font(.system(size: 11.5)).foregroundStyle(Theme.text2) }
-        }
-        .fixedSize(horizontal: false, vertical: true)
-    }
-}
-
-/// Choix exclusif en pastilles.
-struct Pills<Value: Hashable>: View {
-    var values: [Value]
-    @Binding var selection: Value
-    var label: (Value) -> String
-
-    var body: some View {
-        HStack(spacing: 6) {
-            ForEach(values, id: \.self) { value in
-                Button(label(value)) { selection = value }
-                    .buttonStyle(PillButton(primary: value == selection))
-                    .accessibilityAddTraits(value == selection ? .isSelected : [])
-            }
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            Text(title).font(.system(size: 19, weight: .bold))
+            Text(detail).foregroundStyle(Theme.text2)
+            Spacer(minLength: 0)
+            action
         }
     }
 }
