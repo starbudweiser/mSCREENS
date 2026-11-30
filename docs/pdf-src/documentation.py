@@ -13,10 +13,10 @@ def side(name, fr, en, width="46mm", theme="sombre"):
 
 
 d = Doc("documentation", "Documentation", ("Documentation", "Documentation"), "../img/cover-doc.jpg")
-d.cover(("Le guide d'utilisation : disposer ses écrans, régler l'image et le son, passer d'un large à un portrait, remettre les menus à leur place, enregistrer des profils.",
-         "The user guide: arrange your screens, set picture and sound, work between a wide and a portrait screen, put menus back where they belong, save profiles."))
+d.cover(("Le guide d'utilisation : disposer ses écrans, régler l'image et le son, passer d'un large à un portrait, remettre les menus à leur place, tenir le Dock et la barre de menus, enregistrer des profils.",
+         "The user guide: arrange your screens, set picture and sound, work between a wide and a portrait screen, put menus back where they belong, keep the Dock and menu bar in order, save profiles."))
 d.toc([("1", ("Prise en main", "Getting started"), "3"), ("2", ("Disposition", "Arrangement"), "5"), ("3", ("Image et son", "Picture and sound"), "6"),
-       ("4", ("Large + Portrait", "Wide + Portrait"), "10"), ("5", ("Menus", "Menus"), "12"), ("6", ("Profils", "Profiles"), "13"), ("7", ("Service et panneau", "Service and panel"), "14"), ("8", ("Dépannage et limites", "Troubleshooting and limits"), "15")])
+       ("4", ("Large + Portrait", "Wide + Portrait"), "10"), ("5", ("Menus et Dock", "Menus and Dock"), "12"), ("6", ("Profils", "Profiles"), "14"), ("7", ("Service et panneau", "Service and panel"), "15"), ("8", ("Dépannage et limites", "Troubleshooting and limits"), "16")])
 
 d.opener("1", ("Prise en main", "Getting started"),
          ("mSCREENS s'adresse à qui travaille avec plusieurs écrans sur un Mac, par exemple un écran large et un écran en portrait.",
@@ -103,16 +103,24 @@ d.add(title(("Zones et règles", "Zones and rules"), ("Ranger les fenêtres", "T
 d.add(title(("Menus", "Menus"), ("Le menu sous son icône", "The menu under its icon")) +
       fig(shot("menus"), ("La page « Menus et Dock ».", "The “Menus and Dock” page."), width="96mm") +
       text(["Avec plusieurs écrans, macOS 27 peut afficher une icône de la barre de menus à un endroit et laisser sa fenêtre ailleurs : son menu s'ouvre alors loin d'elle. mSCREENS le détecte quand l'écran actif change ou au réveil, puis fait bouger brièvement la barre, ce qui remet les icônes à leur place.",
-            "« Resynchroniser les menus », dans le panneau, le fait à la demande. Une infobulle restée affichée par une autre appli ne peut pas être fermée de l'extérieur : relancez cette appli."],
+            "« Resynchroniser les menus », dans le panneau, le fait à la demande."],
            ["With several screens, macOS 27 can draw a menu bar icon in one place while its window stays elsewhere: its menu then opens far from it. mSCREENS detects this when the active screen changes or on wake, then moves the menu bar briefly, which puts the icons back.",
-            "“Resync menus”, in the panel, does it on demand. A tooltip left on screen by another app cannot be closed from outside: relaunch that app."], tags=True),
-      ("Menus", "Menus"))
+            "“Resync menus”, in the panel, does it on demand."], tags=True),
+      ("Menus et Dock", "Menus and Dock"))
+
+d.add(title(("Dock et barre de menus", "Dock and menu bar"), ("Chacun à sa place", "Everything in its place")) +
+      cards([("Verrou du Dock", "macOS déplace le Dock quand le curseur pousse contre le bas d'un autre écran. Verrouillé, le curseur est retenu à trois points de ce bord, sauf si un écran voisin le prolonge. ⌥ peut autoriser le déplacement.", "Dock lock", "macOS moves the Dock when the pointer pushes against the bottom of another screen. When locked, the pointer is held three points from that edge, unless a neighbouring screen continues it. ⌥ can be allowed to move it."),
+             ("Infobulles bloquées", "Une infobulle restée affichée alors que le curseur est ailleurs depuis 8 secondes est signalée. Elle ne se ferme qu'en relançant son appli : « Relancer » la quitte puis la rouvre, sans la forcer.", "Stuck tooltips", "A tooltip still on screen after the pointer has been elsewhere for 8 seconds is reported. It only closes when its app is relaunched: “Relaunch” quits and reopens it, without forcing."),
+             ("Icônes masquées", "Faute de place, macOS empile des icônes hors de vue, surtout sur un portrait. Leur nombre apparaît dans la page et le panneau.", "Hidden icons", "With too little room, macOS stacks icons out of sight, mostly on a portrait screen. Their number shows on the page and in the panel."),
+             ("Raccourci ⌃⌥M", "La liste des icônes masquées s'ouvre sous l'icône de mSCREENS ; un choix ouvre le menu de l'appli, si macOS le permet.", "⌃⌥M shortcut", "The list of hidden icons opens under the mSCREENS icon; picking one opens that app's menu, if macOS allows it.")]) +
+      note(("Verrou, signalement et raccourci sont désactivés au départ. L'autorisation Accessibilité est nécessaire pour le verrou et les icônes masquées.", "Lock, report and shortcut are off at first. The Accessibility permission is needed for the lock and the hidden icons.")),
+      ("Menus et Dock", "Menus and Dock"))
 
 d.add(title(("Profils", "Profiles"), ("Un réglage complet d'un geste", "A whole setup in one move")) +
       fig(shot("profiles"), ("Les profils enregistrés et le contenu de celui qui est choisi.", "Saved profiles and the contents of the selected one."), width="100mm") +
-      text(["« Enregistrer l'état actuel » garde la disposition, l'écran principal, la luminosité, le contraste, le volume, les entrées, les zones et le curseur. Un profil peut s'appliquer seul au branchement de ses écrans ; un seul profil automatique par ensemble d'écrans.",
+      text(["« Enregistrer l'état actuel » garde la disposition, l'écran principal, la luminosité, le contraste, le volume, les entrées, les zones, le curseur et le verrou du Dock. Un profil peut s'appliquer seul au branchement de ses écrans ; un seul profil automatique par ensemble d'écrans.",
             "Les fenêtres et les icônes du bureau ne sont pas mémorisées : c'est le rôle de mDESK."],
-           ["“Save the current state” keeps the arrangement, main screen, brightness, contrast, volume, inputs, zones and pointer settings. A profile can apply itself when its screens connect; one automatic profile per set of screens.",
+           ["“Save the current state” keeps the arrangement, main screen, brightness, contrast, volume, inputs, zones, pointer settings and the Dock lock. A profile can apply itself when its screens connect; one automatic profile per set of screens.",
             "Windows and desktop icons are not stored: that is mDESK's job."], tags=True),
       ("Profils", "Profiles"))
 
@@ -129,10 +137,11 @@ d.add(title(("Dépannage", "Troubleshooting"), ("Les cas connus", "Known cases")
              (["Menu toujours décalé", "Lancez « Resynchroniser les menus »."], ["Menu still misplaced", "Run “Resync menus”."]),
              (["Curseur gênant", "Suspendez le service (<kbd>⌃⌥⎋</kbd>) ou coupez les trois réglages du passage."], ["Pointer gets in the way", "Pause the service (<kbd>⌃⌥⎋</kbd>) or turn the three crossing settings off."]),
              (["Fenêtre hors zone", "Vérifiez l'Accessibilité et maintenez <kbd>⇧</kbd> jusqu'au lâcher."], ["Window misses the zone", "Check Accessibility and hold <kbd>⇧</kbd> until you drop."]),
+             (["Le Dock bouge encore", "Vérifiez l'Accessibilité, et que ⌥ n'est pas enfoncée."], ["The Dock still moves", "Check Accessibility, and that ⌥ is not held."]),
              (["Couleurs étranges", "Suspendez le service (<kbd>⌃⌥⎋</kbd>) ou remettez la chaleur à 0."], ["Odd colours", "Pause the service (<kbd>⌃⌥⎋</kbd>) or set warmth back to 0."])]) +
       h3(("Pas encore là", "Not there yet")) +
-      text("Verrou du Dock, résolutions et rotation, écrans virtuels.",
-           "Dock lock, resolutions and rotation, virtual screens.") +
+      text("Résolutions et rotation, écrans virtuels.",
+           "Resolutions and rotation, virtual screens.") +
       note(("mSCREENS est gratuit, sous licence MIT, fourni en l'état. Vous pouvez soutenir le projet : github.com/sponsors/starbudweiser.", "mSCREENS is free, under the MIT license, provided as is. You can support the project: github.com/sponsors/starbudweiser.")),
       ("Dépannage", "Troubleshooting"))
 

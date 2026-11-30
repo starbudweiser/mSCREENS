@@ -19,7 +19,6 @@ Avant de livrer : `--capture` (vraie fenêtre) et comparaison avec la maquette �
 
 Étapes 1 à 4 faites (30/11/2026) : disposition, profils, service, présence, resynchronisation des menus, image et son,
 large + portrait (`--windowtest <bundle id>` place la première fenêtre de cette appli puis la remet).
-Menus et Dock : une infobulle ne se ferme pas de l'extérieur (bouton « Relancer ») ; les PDF de `docs/` décrivent la 1.2,
-à compléter avant la prochaine publication.
+Menus et Dock : une infobulle ne se ferme pas de l'extérieur (bouton « Relancer »).
 DDC : le BenQ répond, le Legion non (repli par table gamma). `--imagetest` écrit brièvement sur les écrans puis rétablit.
 Reste : résolutions avancées.

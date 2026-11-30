@@ -81,8 +81,16 @@ d.add(title(("Large + Portrait", "Wide + Portrait"), ("Dessin, vignettes, règle
                  ("Règles par application et bouton « Ajouter… ».", "Per-app rules and the “Add…” button.")],
                 ("Page « Large + Portrait ».", "“Wide + Portrait” page.")), ("Large + Portrait", "Wide + Portrait"))
 
+d.add(title(("Menus et Dock", "Menus and Dock"), ("Quatre cartes", "Four cards")) +
+      annotated("menus", [(43.5, 16.6), (81, 16.6), (26.5, 36.7), (73, 36.7)],
+                [("Menus mal placés : surveillance et correction.", "Misplaced menus: watching and correction."),
+                 ("Infobulles bloquées, avec « Relancer ».", "Stuck tooltips, with “Relaunch”."),
+                 ("Verrou du Dock et touche ⌥.", "Dock lock and the ⌥ key."),
+                 ("Icônes masquées et raccourci ⌃⌥M.", "Hidden icons and the ⌃⌥M shortcut.")],
+                ("Page « Menus et Dock ».", "“Menus and Dock” page.")), ("Menus et Dock", "Menus and Dock"))
+
 d.add(title(("Menus et profils", "Menus and profiles"), ("Listes et états", "Lists and states")) +
-      pair("menus", ("Menus : surveillance, correction, détections.", "Menus: watching, correction, detections."), "98mm") +
+      pair("menus", ("Menus et Dock : quatre cartes.", "Menus and Dock: four cards."), "98mm") +
       pair("profiles", ("Profils : tableau, contenu, note sur mDESK.", "Profiles: table, contents, mDESK note."), "98mm"), ("Pages", "Pages"))
 
 d.add(title(("Service", "Service"), ("Quatre cartes", "Four cards")) +

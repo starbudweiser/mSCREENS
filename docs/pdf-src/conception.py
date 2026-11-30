@@ -33,6 +33,7 @@ d.add(title(("Modules", "Modules"), ("Qui fait quoi", "Who does what")) +
              (["MenuResync", "Lecture de la barre et resynchronisation"], ["MenuResync", "Menu bar reading and resync"]),
              (["WideController · CursorTap", "Passage du curseur, zones, raccourci, règles"], ["WideController · CursorTap", "Pointer crossing, zones, shortcut, rules"]),
              (["Windows", "Fenêtres des autres applis (Accessibilité)"], ["Windows", "Other apps' windows (Accessibility)"]),
+             (["BarController", "Dock, infobulles, icônes masquées"], ["BarController", "Dock, tooltips, hidden icons"]),
              (["Presence", "Icône, panneau, menu"], ["Presence", "Icon, panel, menu"]),
              (["Service", "Agent de session (SMAppService)"], ["Service", "Session agent (SMAppService)"]),
              (["Updater", "Mises à jour signées et notariées"], ["Updater", "Signed and notarized updates"]),
@@ -85,6 +86,15 @@ d.add(title(("Menus", "Menus"), ("Cause et remède", "Cause and cure")) +
              (["Sans Accessibilité", "correction au retour sur l'écran principal"], ["Without Accessibility", "correction when returning to the main screen"])]),
       ("Menus", "Menus"))
 
+d.add(title(("Dock et barre", "Dock and bar"), ("Lire sans toucher", "Reading without touching")) +
+      table((["Fonction", "Méthode"], ["Feature", "Method"]),
+            [(["Verrou du Dock", "L'interception du curseur ramène la position à 3 points du bord des autres écrans ; le côté suit le réglage du Dock."], ["Dock lock", "The pointer tap brings the position back 3 points from other screens' edge; the side follows the Dock setting."]),
+             (["Infobulles", "Liste des fenêtres : niveau 100 à 999, moins de 60 points de haut, 20 à 80 points sous le haut d'un écran ; bloquée après 8 s curseur ailleurs."], ["Tooltips", "Window list: level 100 to 999, under 60 points tall, 20 to 80 points below a screen's top; stuck after 8 s with the pointer elsewhere."]),
+             (["Icônes masquées", "Barres lues dans MenuBarAgent : les icônes superposées de plus de moitié sont invisibles ; la barre la mieux garnie d'un écran fait foi."], ["Hidden icons", "Bars read from MenuBarAgent: icons overlapping by more than half are invisible; a screen's fullest bar counts."]),
+             (["Raccourci", "La touche est cherchée dans la disposition de clavier en cours."], ["Shortcut", "The key is looked up in the current keyboard layout."])]) +
+      note(("Mesuré le 30/11/2026 : 17 icônes comptées masquées sur un portrait de 1080 points. Ce compte n'a pas été comparé à l'œil.", "Measured on 30/11/2026: 17 icons counted as hidden on a 1080-point portrait screen. That count was not checked by eye.")),
+      ("Dock et barre", "Dock and bar"))
+
 d.add(title(("Sécurités", "Safeguards"), ("Toujours pouvoir revenir", "Always a way back")) +
       cards([("Disposition", "Retour automatique après 15 s sans confirmation, aussi quand on ferme la fenêtre.", "Arrangement", "Automatic revert after 15 s without confirmation, also when the window closes."),
              ("Entrée vidéo", "Même délai ; le canal de l'écran est gardé pour pouvoir redemander l'ancienne entrée.", "Video input", "Same delay; the screen's channel is kept so the previous input can be requested again."),
@@ -96,13 +106,13 @@ d.add(title(("Sécurités", "Safeguards"), ("Toujours pouvoir revenir", "Always 
 
 d.add(title(("Qualité et limites", "Quality and limits"), ("Ce qui est vérifié", "What is verified")) +
       table((["Vérifié", "Comment"], ["Verified", "How"]),
-            [(["Logique", "30 tests automatiques (swift test)"], ["Logic", "30 automated tests (swift test)"]),
+            [(["Logique", "35 tests automatiques (swift test)"], ["Logic", "35 automated tests (swift test)"]),
              (["Écrans réels", "<code>--imagetest</code> : écriture DDC et gamma, puis rétablissement"], ["Real screens", "<code>--imagetest</code>: DDC and gamma writes, then restore"]),
              (["Interface", "Captures de la vraie fenêtre comparées à la maquette"], ["Interface", "Real window captures compared with the mock-up"]),
              (["Diffusion", "Signature Developer ID, notarisation Apple"], ["Release", "Developer ID signature, Apple notarization"])]) +
       h3(("Pas encore vérifié", "Not verified yet")) +
-      text("Changement réel d'entrée vidéo, touches du clavier, horaires à l'heure dite, application d'un profil qui déplace les écrans, lancement par le service, passage réel du curseur, glissement avec ⇧, ⌃⌥→ au clavier, règles à l'ouverture, resynchronisation d'un décalage réel depuis l'appli, mise à jour depuis le dépôt privé.",
-           "A real video input switch, keyboard keys, schedules at their time, applying a profile that moves screens, start through the service, a real pointer crossing, ⇧ dragging, ⌃⌥→ from the keyboard, rules at launch, resync of a real misplacement from the app, update from the private repository.") +
+      text("Changement réel d'entrée vidéo, touches du clavier, horaires à l'heure dite, application d'un profil qui déplace les écrans, lancement par le service, passage réel du curseur, glissement avec ⇧, ⌃⌥→ au clavier, règles à l'ouverture, verrou du Dock, relance d'une appli, liste ⌃⌥M, resynchronisation d'un décalage réel depuis l'appli, mise à jour depuis le dépôt privé.",
+           "A real video input switch, keyboard keys, schedules at their time, applying a profile that moves screens, start through the service, a real pointer crossing, ⇧ dragging, ⌃⌥→ from the keyboard, rules at launch, Dock lock, relaunching an app, the ⌃⌥M list, resync of a real misplacement from the app, update from the private repository.") +
       note(("Les API privées (IOAVService, lecture de MenuBarAgent) peuvent changer avec une version de macOS.", "Private APIs (IOAVService, reading MenuBarAgent) may change with a macOS release.")),
       ("Qualité", "Quality"))
 
