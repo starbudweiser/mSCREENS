@@ -3,10 +3,17 @@ import Combine
 import mSCREENSCore
 import SwiftUI
 
-private func openAccessibilitySettings() {
+func openAccessibilitySettings() {
     // La demande inscrit mSCREENS dans la liste, puis on ouvre le volet des réglages.
     _ = AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary)
     if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
+        NSWorkspace.shared.open(url)
+    }
+}
+
+private func openInputMonitoringSettings() {
+    _ = CGRequestListenEventAccess()
+    if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent") {
         NSWorkspace.shared.open(url)
     }
 }
@@ -110,12 +117,12 @@ struct ProfilesView: View {
             }
             if model.failed { Text(L("error.generic")).foregroundStyle(Theme.warn) }
             Box(title: L("profiles.list")) {
-                TableRow(cells: [L("table.name"), L("table.screens"), L("table.trigger")], header: true)
+                TableRow(cells: [L("table.name"), L("image.brightness"), L("table.inputs"), L("table.trigger")], header: true)
                 if model.profiles.isEmpty {
                     Text(L("profiles.empty")).foregroundStyle(Theme.text2).padding(.horizontal, 6).padding(.vertical, 5.5)
                 }
                 ForEach(model.profiles) { p in
-                    TableRow(cells: [p.name, L("profiles.screens", p.arrangement.placements.count),
+                    TableRow(cells: [p.name, brightness(of: p), inputs(of: p),
                                      L(p.automatic ? "profiles.trigger.connect" : "profiles.trigger.manual")],
                              current: p.id == profile?.id)
                         .onTapGesture { selected = p.id; deleting = false }
@@ -131,12 +138,39 @@ struct ProfilesView: View {
         }
     }
 
+    /// Les réglages d'un profil dans l'ordre des écrans de la page.
+    private func values(of profile: Profile) -> [(screen: ImageScreen?, values: ImageValues)] {
+        let screens = model.image.screens
+        return (profile.image ?? [])
+            .map { entry in (screens.firstIndex { $0.id == entry.id } ?? screens.count, entry) }
+            .sorted { $0.0 < $1.0 }
+            .map { index, entry in (index < screens.count ? screens[index] : nil, entry.values) }
+    }
+
+    private func brightness(of profile: Profile) -> String {
+        let levels = values(of: profile).compactMap { $0.values.brightness.map(String.init) }
+        return levels.isEmpty ? L("profiles.unchanged") : levels.joined(separator: " / ")
+    }
+
+    private func inputs(of profile: Profile) -> String {
+        let names = values(of: profile).compactMap { screen, values -> String? in
+            guard let input = values.input else { return nil }
+            return DDCProtocol.inputNames((screen?.inputs ?? []) + [input])[input]
+        }
+        return names.isEmpty ? L("profiles.unchanged") : names.joined(separator: " · ")
+    }
+
     private func content(of profile: Profile) -> some View {
         let plugged = profile.arrangement.matches(model.displays)
         let active = plugged && profile.arrangement.isApplied(to: model.displays)
         return Box(title: L("profiles.content", profile.name)) {
             Opt(title: L("profiles.layout")) {
                 Switch(label: L("profiles.layout"), isOn: .constant(true)).allowsHitTesting(false)
+            }
+            Sep()
+            Opt(title: L("profiles.image")) {
+                Switch(label: L("profiles.image"),
+                       isOn: Binding(get: { profile.image != nil }, set: { model.setIncludesImage(profile, $0) }))
             }
             Sep()
             Opt(title: L("profiles.auto")) {
@@ -150,7 +184,8 @@ struct ProfilesView: View {
                     }
                     .buttonStyle(Btn())
                     Button(L("profiles.apply")) { model.apply(profile) }.buttonStyle(Btn(primary: true))
-                        .opacity(!plugged || active ? 0.45 : 1).disabled(!plugged || active || model.countdown != nil)
+                        .opacity(!plugged || (active && profile.image == nil) ? 0.45 : 1)
+                        .disabled(!plugged || (active && profile.image == nil) || model.countdown != nil)
                 }
             }
         }
@@ -178,6 +213,7 @@ struct ServiceView: View {
     @ObservedObject var model: AppModel
     @ObservedObject private var updates = UpdateEngine.shared
     @State private var trusted = MenuBarInspector.trusted
+    @State private var listening = MediaKeys.allowed
     private let refresh = Timer.publish(every: 2, on: .main, in: .common).autoconnect()
 
     var body: some View {
@@ -191,6 +227,11 @@ struct ServiceView: View {
             HStack(alignment: .top, spacing: M.gap) {
                 Box(title: L("service.permissions"), fill: true) {
                     Opt(title: L("perm.accessibility"), small: L("perm.accessibility.use")) { Permission(trusted: trusted) }
+                    Sep()
+                    Opt(title: L("perm.input"), small: L("perm.input.use")) {
+                        if listening { Tag(text: L("perm.granted"), color: Theme.ok) }
+                        else { Button(L("perm.open")) { openInputMonitoringSettings() }.buttonStyle(Btn()) }
+                    }
                 }
                 Box(title: L("service.updates"), note: L("about.version.short", updates.currentVersion), fill: true) {
                     Opt(title: L("upd.auto"), small: L("upd.auto.detail")) {
@@ -205,7 +246,11 @@ struct ServiceView: View {
             .fixedSize(horizontal: false, vertical: true)
             if model.failed { Text(L("error.generic")).foregroundStyle(Theme.warn) }
         }
-        .onReceive(refresh) { _ in trusted = MenuBarInspector.trusted; model.refreshService() }
+        .onReceive(refresh) { _ in
+            trusted = MenuBarInspector.trusted
+            listening = MediaKeys.allowed
+            model.refreshService()
+        }
     }
 
     private var service: some View {

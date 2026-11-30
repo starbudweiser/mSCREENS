@@ -13,10 +13,11 @@ It is a companion to [mDESK](https://github.com/starbudweiser/mDESK), which reme
 - **Arrangement**: drag the screens to scale (they snap to each other's edges and centre), choose the main screen. A change reverts after 15 seconds unless you keep it.
 - **Profiles**: save an arrangement and apply it with one click, or when its screens are connected.
 - **Misplaced menus**: on macOS 27, after the active menu bar changes screen, some icons can be drawn in one place while their app believes they are elsewhere, so their menu opens far away. mSCREENS moves the menu bar briefly to resynchronise them. The Accessibility permission lets it check first and report which icons were off. It cannot close another app's stuck tooltip.
+- **Picture and sound**: brightness, contrast, volume and video input over DDC/CI, a software fallback (brightness, extra dimming, warmth) for screens that do not answer, linked brightness, keyboard brightness and volume keys for the screen under the pointer, an on-screen indicator and two daily schedules. A new video input reverts after 15 seconds unless you keep it.
 - **Session service**: starts at login, is relaunched by macOS after a crash, and lives in the menu bar, in the Dock, both or neither.
 - Automatic updates from GitHub releases (signature and notarization checked). French, English, Spanish and Italian.
 
-Planned: brightness, contrast, volume and input over DDC; cursor alignment and window zones for wide plus portrait setups; Dock lock; extra resolutions. Prototype results are in [prototypes/RESULTATS.md](prototypes/RESULTATS.md).
+Planned: cursor alignment and window zones for wide plus portrait setups; Dock lock; extra resolutions. Prototype results are in [prototypes/RESULTATS.md](prototypes/RESULTATS.md).
 
 ## Build
 
@@ -30,9 +31,9 @@ Requires macOS 14 or later. Data: `~/Library/Application Support/mSCREENS/profil
 
 ## Français
 
-mSCREENS s'adresse à qui travaille avec plusieurs écrans, par exemple un large et un portrait. Il gère la disposition (avec retour automatique au bout de 15 secondes sans confirmation), des profils, la resynchronisation des menus mal placés sous macOS 27 et son lancement en service de session. Il complète mDESK, qui mémorise les fenêtres et les icônes du bureau.
+mSCREENS s'adresse à qui travaille avec plusieurs écrans, par exemple un large et un portrait. Il gère la disposition (avec retour automatique au bout de 15 secondes sans confirmation), l'image et le son de chaque écran (DDC/CI ou repli logiciel), des profils, la resynchronisation des menus mal placés sous macOS 27 et son lancement en service de session. Il complète mDESK, qui mémorise les fenêtres et les icônes du bureau.
 
-À venir : réglages d'image et de son par DDC, alignement du curseur et zones de fenêtres pour le duo large et portrait, verrou du Dock, résolutions supplémentaires.
+À venir : alignement du curseur et zones de fenêtres pour le duo large et portrait, verrou du Dock, résolutions supplémentaires.
 
 ## Support / Soutenir
 

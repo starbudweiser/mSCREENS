@@ -83,7 +83,7 @@ struct Box<Content: View, Detail: View>: View {
             }
             content
         }
-        .padding(13)
+        .padding(14)
         .frame(maxWidth: .infinity, maxHeight: fill ? .infinity : nil, alignment: .topLeading)
         .background(Theme.card, in: RoundedRectangle(cornerRadius: 12))
         .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Theme.border, lineWidth: 1).allowsHitTesting(false))
@@ -105,8 +105,10 @@ struct Opt<Control: View>: View {
     var body: some View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 0) {
-                brandText(title).font(.system(size: 13))
-                if !small.isEmpty { brandText(small).font(.system(size: 11.5)).foregroundStyle(Theme.text2) }
+                brandText(title).font(.system(size: 13)).padding(.vertical, 1)
+                if !small.isEmpty {
+                    brandText(small).font(.system(size: 11.5)).foregroundStyle(Theme.text2).padding(.vertical, 1)
+                }
             }
             .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
@@ -124,12 +126,14 @@ struct Sep: View {
 /// `.btn` et `.btn.pri`.
 struct Btn: ButtonStyle {
     var primary = false
+    /// Dans la barre du haut, le bouton hérite du texte de 12 pt.
+    var size: CGFloat = 13
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.system(size: 13, weight: .medium))
+            .font(.system(size: size, weight: .medium))
             .lineLimit(1)
-            .padding(.horizontal, 11).padding(.vertical, 5)
+            .padding(.horizontal, 11).padding(.vertical, 6)
             .foregroundStyle(primary ? Theme.onAccent : Theme.text)
             .background(primary ? Theme.accent : Theme.control, in: RoundedRectangle(cornerRadius: 8))
             .opacity(configuration.isPressed ? 0.75 : 1)
@@ -166,7 +170,7 @@ struct Tag: View {
 
     var body: some View {
         Text(text).font(.system(size: 10.5, weight: .semibold)).foregroundStyle(color)
-            .padding(.horizontal, 8).padding(.vertical, 2)
+            .padding(.horizontal, 8).padding(.vertical, 3)
             .background(Theme.control, in: Capsule())
     }
 }
@@ -184,5 +188,6 @@ struct PageTitle<Action: View>: View {
             Spacer(minLength: 0)
             action
         }
+        .frame(minHeight: 26.6)
     }
 }

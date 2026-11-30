@@ -4,11 +4,18 @@ import SwiftUI
 /// Le nom de l'appli y reste en texte normal.
 struct PanelView: View {
     @ObservedObject var model: AppModel
+    @ObservedObject var image: ImageController
     var open: (Page) -> Void
     var about: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
+            ForEach(Array(image.screens.enumerated()), id: \.element.id) { index, screen in
+                PanelBox(title: screen.name, dot: Theme.screenColors[index % Theme.screenColors.count]) {
+                    slider(screen, .brightness, L("panel.brightness"))
+                    if screen.value(.volume) != nil { slider(screen, .volume, L("image.volume")) }
+                }
+            }
             HStack(spacing: 6) {
                 let ready = model.profiles.filter { $0.arrangement.matches(model.displays) }
                 if ready.isEmpty {
@@ -44,6 +51,12 @@ struct PanelView: View {
         .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Theme.border, lineWidth: 1).allowsHitTesting(false))
     }
 
+    private func slider(_ screen: ImageScreen, _ setting: ImageSetting, _ title: String) -> some View {
+        SliderRow(title: title, value: screen.value(setting), labelWidth: 62, valueWidth: 44, padding: 2) {
+            image.set(setting, of: screen.id, to: $0)
+        }
+    }
+
     private func line(_ text: String, _ key: String, _ action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack {
@@ -63,17 +76,22 @@ struct PanelView: View {
 /// `.pop .box` : boîte à marge de 9 pt.
 private struct PanelBox<Content: View>: View {
     var title: String
+    var dot: Color?
     @ViewBuilder var content: Content
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             if !title.isEmpty {
-                Text(title.uppercased()).font(.system(size: 11, weight: .semibold)).tracking(0.44).foregroundStyle(Theme.text2)
-                    .padding(.bottom, 7)
+                HStack(spacing: 6) {
+                    if let dot { Circle().fill(dot).frame(width: 9, height: 9) }
+                    Text(title.uppercased()).font(.system(size: 11, weight: .semibold)).tracking(0.44).lineLimit(1)
+                }
+                .foregroundStyle(Theme.text2)
+                .padding(.bottom, 7)
             }
             content
         }
-        .padding(9)
+        .padding(10)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Theme.card, in: RoundedRectangle(cornerRadius: 12))
         .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Theme.border, lineWidth: 1).allowsHitTesting(false))

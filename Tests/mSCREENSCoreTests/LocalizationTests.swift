@@ -12,7 +12,7 @@ private func strings(_ lang: String) -> [String: String] {
     @Test func fourLanguagesShareTheSameKeysAndPlaceholders() throws {
         let french = strings("fr")
         #expect(french.count > 50)
-        let pattern = try NSRegularExpression(pattern: "%(?:\\.[0-9])?[@df]")
+        let pattern = try NSRegularExpression(pattern: "%(?:\\.[0-9]|02)?[@df]")
         func placeholders(_ s: String) -> [String] {
             pattern.matches(in: s, range: NSRange(location: 0, length: s.utf16.count)).map { (s as NSString).substring(with: $0.range) }
         }

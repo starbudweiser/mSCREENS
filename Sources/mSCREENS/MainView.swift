@@ -34,7 +34,7 @@ struct MainView: View {
             Circle().fill(model.serviceOn ? Theme.ok : Theme.warn).frame(width: 8, height: 8)
             Text(L(model.serviceOn ? "state.service" : "state.manual", model.displays.count))
                 .font(.system(size: 12)).foregroundStyle(Theme.text2)
-            Button(L("window.minimize")) { model.onCloseWindow?() }.buttonStyle(Btn())
+            Button(L("window.minimize")) { model.onCloseWindow?() }.buttonStyle(Btn(size: 12))
         }
         .padding(.trailing, 16)
     }
@@ -73,6 +73,7 @@ struct MainView: View {
     @ViewBuilder private var page: some View {
         switch model.page {
         case .disposition: DispositionView(model: model)
+        case .image: ImageView(model: model, image: model.image)
         case .menus: MenusView(model: model, resync: model.resync)
         case .profiles: ProfilesView(model: model)
         case .service: ServiceView(model: model)

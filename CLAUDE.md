@@ -17,5 +17,6 @@ Avant de livrer : `--capture` (vraie fenêtre) et comparaison avec la maquette �
 
 ## État
 
-Étape 1 faite (30/11/2026) : disposition, profils, service, présence, resynchronisation des menus.
-Reste : image et son (DDC), large + portrait, verrou du Dock, résolutions avancées.
+Étapes 1 et 2 faites (30/11/2026) : disposition, profils, service, présence, resynchronisation des menus, image et son.
+DDC : le BenQ répond, le Legion non (repli par table gamma). `--imagetest` écrit brièvement sur les écrans puis rétablit.
+Reste : large + portrait, verrou du Dock, résolutions avancées.

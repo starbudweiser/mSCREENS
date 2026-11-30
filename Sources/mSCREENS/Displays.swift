@@ -21,6 +21,14 @@ enum Displays {
         .sorted { ($0.isMain ? 0 : 1, $0.x) < ($1.isMain ? 0 : 1, $1.x) }
     }
 
+    /// Numéro CoreGraphics de chaque écran actif, par identifiant stable.
+    static func numbers() -> [String: CGDirectDisplayID] {
+        var count: UInt32 = 0
+        var ids = [CGDirectDisplayID](repeating: 0, count: 16)
+        guard CGGetActiveDisplayList(16, &ids, &count) == .success else { return [:] }
+        return Dictionary(ids.prefix(Int(count)).map { (uuid($0), $0) }, uniquingKeysWith: { a, _ in a })
+    }
+
     static func uuid(_ id: CGDirectDisplayID) -> String {
         if let uuid = CGDisplayCreateUUIDFromDisplayID(id)?.takeRetainedValue(),
            let string = CFUUIDCreateString(nil, uuid) { return string as String }

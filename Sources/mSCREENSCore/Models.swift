@@ -65,8 +65,10 @@ public struct Profile: Codable, Equatable, Identifiable, Sendable {
     public var arrangement: Arrangement
     /// Appliqué dès que ses écrans sont branchés.
     public var automatic: Bool
+    /// Luminosité, contraste, volume, entrées ; nil : le profil ne les touche pas.
+    public var image: [ScreenImage]?
 
-    public init(id: UUID = UUID(), name: String, arrangement: Arrangement, automatic: Bool = false) {
-        self.id = id; self.name = name; self.arrangement = arrangement; self.automatic = automatic
+    public init(id: UUID = UUID(), name: String, arrangement: Arrangement, automatic: Bool = false, image: [ScreenImage]? = nil) {
+        self.id = id; self.name = name; self.arrangement = arrangement; self.automatic = automatic; self.image = image
     }
 }

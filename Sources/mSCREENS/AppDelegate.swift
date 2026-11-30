@@ -10,6 +10,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private lazy var presence = Presence(model: model)
     private var main: MainWindow?
     private var hotKey: HotKey?
+    private let indicator = Indicator()
     /// Lancement par le service ou essai : aucune fenêtre, aucun focus pris.
     private let quiet = CommandLine.arguments.contains("--agent") || ProcessInfo.processInfo.environment["MSCREENS_QUIET"] != nil
 
@@ -28,6 +29,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         presence.apply(model.iconMode)
         model.resync.statusItemScreen = { [weak self] in self?.presence.screenKey ?? "" }
         model.updateResync()
+        model.image.showIndicator = { [weak self] screen, setting, value in self?.indicator.show(screen, setting, value) }
+        model.startImage()
+        NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(woke),
+                                                          name: NSWorkspace.didWakeNotification, object: nil)
         // ⌃⌥⎋ : suspendre ou reprendre toutes les corrections.
         hotKey = HotKey(keyCode: 53, modifiers: HotKey.controlOption) { [weak model] in model?.suspended.toggle() }
         NotificationCenter.default.addObserver(self, selector: #selector(screensChanged),
@@ -37,7 +42,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let updates = UpdateEngine.shared
         updates.configure(repo: "mSCREENS", lang: { Language.code }, brandName: "mSCREENS")
         updates.autoInstall = { Prefs.defaults.bool(forKey: Prefs.autoInstall) }
-        updates.canInstall = { [weak model] in model?.countdown == nil }
+        updates.canInstall = { [weak model] in model?.countdown == nil && model?.image.inputCountdown == nil }
         if Bundle.main.bundleIdentifier?.hasSuffix(".dev") != true { updates.start() }
         if !quiet { showWindow() }
     }
@@ -51,8 +56,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationWillTerminate(_ notification: Notification) {
         if model.countdown != nil { model.revert() }
+        model.image.shutDown()
     }
 
+    @objc private func woke() {
+        // Les écrans mettent quelques secondes à répondre après un réveil.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 4) { [weak model] in MainActor.assumeIsolated { model?.woke() } }
+    }
     @objc private func screensChanged() { model.screensChanged() }
     @objc private func showFromOutside() { showWindow() }
     @objc private func openSettings() { model.page = .service; showWindow() }
@@ -65,6 +75,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 guard let self else { return }
                 // Fermer pendant une confirmation revient à la disposition précédente.
                 if model.countdown != nil { model.revert() }
+                model.image.revertInput()
                 if !model.closeToIcon { NSApp.terminate(nil) }
             }
             main = window
