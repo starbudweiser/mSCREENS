@@ -1,0 +1,98 @@
+"""mSCREENS : dossier de conception (FR | EN)."""
+from lib import *
+
+
+def box(t, sub, color="#ffffff", ink="#1d1d1f"):
+    return f'<div style="background:{color};color:{ink};border:.6pt solid #c9c9cf;border-radius:8px;padding:6px 8px;text-align:center;font-size:9.6pt;line-height:1.3"><b style="display:block;font-size:11pt">{t}</b>{sub}</div>'
+
+
+def diagram():
+    arrow = '<div style="text-align:center;color:#d9622b;font-size:15pt;line-height:1.2">↓</div>'
+    events = "".join(box(*b) for b in [("Écrans · Screens", "branchement, réveil"), ("Clavier · Keys", "interception"), ("Horaires · Schedules", "chaque jour"), ("Interface · UI", "fenêtre, panneau")])
+    modules = "".join(box(*b) for b in [("Displays", "CoreGraphics"), ("ImageController", "DDC/CI · gamma"), ("MenuResync", "Accessibilité"), ("Service", "SMAppService")])
+    return (f'<div class="grid4">{events}</div>{arrow}{box("AppModel", "état observable · observable state", "#1d1d1f", "#f5f5f7")}{arrow}<div class="grid4">{modules}</div>{arrow}'
+            f'{box("mSCREENSCore", "logique pure et testée · pure, tested logic : géométrie, profils, trames DDC, gamma, horaires, resynchronisation", "#fdeee6")}')
+
+
+d = Doc("conception", "Conception", ("Conception", "Design file"), "../img/cover-conception.jpg")
+d.cover(("Le dossier de conception : architecture, protocoles, mesures sur machine, sécurités et limites.",
+         "The design file: architecture, protocols, measures on real hardware, safeguards and limits."))
+
+d.add(title(("Architecture", "Architecture"), ("Des événements aux écrans", "From events to screens")) +
+      full_fig(diagram(), ("Flux principal", "Main flow"), width="190mm") +
+      text("Swift et SwiftUI, avec AppKit pour la fenêtre, le panneau et la barre de menus. Swift Package Manager, sans dépendance externe.",
+           "Swift and SwiftUI, with AppKit for the window, panel and menu bar. Swift Package Manager, no external dependency."),
+      ("Architecture", "Architecture"))
+
+d.add(title(("Modules", "Modules"), ("Qui fait quoi", "Who does what")) +
+      table((["Module", "Rôle"], ["Module", "Role"]),
+            [(["Displays", "Liste des écrans, disposition (CoreGraphics)"], ["Displays", "Screen list, arrangement (CoreGraphics)"]),
+             (["DDCService", "Canaux DDC/CI, rapprochés des écrans par l'EDID"], ["DDCService", "DDC/CI channels, matched to screens by EDID"]),
+             (["ImageController", "Réglages, écritures en file, gamma, entrées, horaires"], ["ImageController", "Settings, queued writes, gamma, inputs, schedules"]),
+             (["MediaKeys", "Touches de luminosité et de volume (CGEventTap)"], ["MediaKeys", "Brightness and volume keys (CGEventTap)"]),
+             (["MenuResync", "Lecture de la barre et resynchronisation"], ["MenuResync", "Menu bar reading and resync"]),
+             (["Presence", "Icône, panneau, menu"], ["Presence", "Icon, panel, menu"]),
+             (["Service", "Agent de session (SMAppService)"], ["Service", "Session agent (SMAppService)"]),
+             (["Updater", "Mises à jour signées et notariées"], ["Updater", "Signed and notarized updates"]),
+             (["mSCREENSCore", "Logique sans AppKit, couverte par les tests"], ["mSCREENSCore", "AppKit-free logic, covered by tests"])]) +
+      note(("Partage des rôles : mSCREENS agit sur les écrans ; mDESK mémorise les fenêtres et les icônes du bureau.", "Split of roles: mSCREENS acts on screens; mDESK remembers windows and desktop icons.")),
+      ("Modules", "Modules"))
+
+d.add(title(("DDC/CI", "DDC/CI"), ("Parler à l'écran", "Talking to the screen")) +
+      text("Sur Apple Silicon, le bus passe par <code>IOAVService</code>, une API privée aussi utilisée par MonitorControl. Les échanges se font un par un sur une file dédiée ; pendant un glissement, seule la dernière valeur part.",
+           "On Apple Silicon the bus goes through <code>IOAVService</code>, a private API also used by MonitorControl. Exchanges run one at a time on a dedicated queue; while dragging, only the latest value is sent.", tags=True) +
+      table((["Code", "Réglage"], ["Code", "Setting"]),
+            [(["<code>0x10</code>", "Luminosité"], ["<code>0x10</code>", "Brightness"]), (["<code>0x12</code>", "Contraste"], ["<code>0x12</code>", "Contrast"]),
+             (["<code>0x62</code>", "Volume"], ["<code>0x62</code>", "Volume"]), (["<code>0x60</code>", "Entrée vidéo"], ["<code>0x60</code>", "Video input"]),
+             (["<code>0xF3</code>", "Demande du texte de capacités (liste des entrées)"], ["<code>0xF3</code>", "Capability string request (input list)"])]) +
+      table((["Mesure du 30/11/2026", "Résultat"], ["Measured on 30/11/2026", "Result"]),
+            [(["Écran 34 pouces", "Répond : luminosité 100 → 98 → 100 ; quatre entrées"], ["34-inch screen", "Answers: brightness 100 → 98 → 100; four inputs"]),
+             (["Écran 24 pouces en portrait", "Aucune réponse : repli logiciel"], ["24-inch portrait screen", "No answer: software fallback"])]),
+      ("DDC/CI", "DDC/CI"))
+
+d.add(title(("Logiciel", "Software"), ("Gamma, liaison, horaires", "Gamma, linking, schedules")) +
+      text(["La table gamma d'origine de chaque écran, calibration comprise, est relevée puis multipliée par des gains. La lumière ne descend jamais sous 10 %. La chaleur retire jusqu'à 50 % de bleu et 22 % de vert. Dès qu'un écran redevient neutre, la table de macOS est rétablie.",
+            "La luminosité liée garde les écarts entre écrans : un écran qui bute à 0 retrouve le sien ensuite.",
+            "Les horaires sont vérifiés toutes les 20 secondes ; sur l'intervalle écoulé, seul le plus récent s'applique."],
+           ["Each screen's original gamma table, calibration included, is read and then multiplied by gains. Light never drops below 10%. Warmth removes up to 50% of blue and 22% of green. As soon as a screen is neutral again, the macOS table is restored.",
+            "Linked brightness keeps the offsets between screens: one that hits 0 gets its own back afterwards.",
+            "Schedules are checked every 20 seconds; over the elapsed interval, only the latest one applies."], tags=True) +
+      note(("Mesuré : une atténuation de 20 % fait passer le maximum de la table de 1,00 à 0,83 sur les deux écrans, puis retour à 1,00.", "Measured: 20% dimming moves the table maximum from 1.00 to 0.83 on both screens, then back to 1.00.")),
+      ("Logiciel", "Software"))
+
+d.add(title(("Menus", "Menus"), ("Cause et remède", "Cause and cure")) +
+      text(["Sous macOS 27, <code>MenuBarAgent</code> dessine un groupe par icône (position affichée) qui contient le bouton de l'appli (position crue). Le 29/11/2026, quatre icônes sur 24 étaient décalées de 1095 à 1351 points ; le menu s'ouvrait sous la position crue.",
+            "L'essai de correction ajoute une icône temporaire, l'élargit de 24 à 90 points, la rétrécit et la retire : 0 icône décalée ensuite. Un seul essai concluant à ce jour."],
+           ["On macOS 27, <code>MenuBarAgent</code> draws one group per icon (shown position) containing the app's button (believed position). On 29/11/2026, four icons out of 24 were off by 1095 to 1351 points; the menu opened under the believed position.",
+            "The cure adds a temporary icon, widens it from 24 to 90 points, shrinks it and removes it: no misplaced icon afterwards. One successful trial so far."], tags=True) +
+      table((["Règle", "Valeur"], ["Rule", "Value"]),
+            [(["Écart signalé", "au-delà de 60 points"], ["Reported offset", "above 60 points"]),
+             (["Après un changement d'écran actif", "1 s de stabilité, 5 s au moins entre deux passages"], ["After the active screen changes", "1 s settled, at least 5 s between runs"]),
+             (["Pendant un clic ou un glissement", "rien ne bouge"], ["During a click or drag", "nothing moves"]),
+             (["Sans Accessibilité", "correction au retour sur l'écran principal"], ["Without Accessibility", "correction when returning to the main screen"])]),
+      ("Menus", "Menus"))
+
+d.add(title(("Sécurités", "Safeguards"), ("Toujours pouvoir revenir", "Always a way back")) +
+      cards([("Disposition", "Retour automatique après 15 s sans confirmation, aussi quand on ferme la fenêtre.", "Arrangement", "Automatic revert after 15 s without confirmation, also when the window closes."),
+             ("Entrée vidéo", "Même délai ; le canal de l'écran est gardé pour pouvoir redemander l'ancienne entrée.", "Video input", "Same delay; the screen's channel is kept so the previous input can be requested again."),
+             ("Suspension", "⌃⌥⎋ arrête corrections, touches, horaires et gamma.", "Pause", "⌃⌥⎋ stops corrections, keys, schedules and gamma."),
+             ("Clavier", "Seules les touches de luminosité et de volume prises en charge sont retenues.", "Keyboard", "Only the handled brightness and volume keys are held back."),
+             ("Profils", "Un fichier illisible est mis de côté, jamais écrasé.", "Profiles", "An unreadable file is set aside, never overwritten."),
+             ("Mises à jour", "Signature Developer ID et notarisation vérifiées avant remplacement, jamais pendant une confirmation.", "Updates", "Developer ID signature and notarization checked before replacing, never during a confirmation.")]),
+      ("Sécurités", "Safeguards"))
+
+d.add(title(("Qualité et limites", "Quality and limits"), ("Ce qui est vérifié", "What is verified")) +
+      table((["Vérifié", "Comment"], ["Verified", "How"]),
+            [(["Logique", "23 tests automatiques (swift test)"], ["Logic", "23 automated tests (swift test)"]),
+             (["Écrans réels", "<code>--imagetest</code> : écriture DDC et gamma, puis rétablissement"], ["Real screens", "<code>--imagetest</code>: DDC and gamma writes, then restore"]),
+             (["Interface", "Captures de la vraie fenêtre comparées à la maquette"], ["Interface", "Real window captures compared with the mock-up"]),
+             (["Diffusion", "Signature Developer ID, notarisation Apple"], ["Release", "Developer ID signature, Apple notarization"])]) +
+      h3(("Pas encore vérifié", "Not verified yet")) +
+      text("Changement réel d'entrée vidéo, touches du clavier, horaires à l'heure dite, application d'un profil qui déplace les écrans, lancement par le service, resynchronisation d'un décalage réel depuis l'appli, mise à jour depuis le dépôt privé.",
+           "A real video input switch, keyboard keys, schedules at their time, applying a profile that moves screens, start through the service, resync of a real misplacement from the app, update from the private repository.") +
+      note(("Les API privées (IOAVService, lecture de MenuBarAgent) peuvent changer avec une version de macOS.", "Private APIs (IOAVService, reading MenuBarAgent) may change with a macOS release.")),
+      ("Qualité", "Quality"))
+
+if __name__ == "__main__":
+    import os
+    print(d.to_pdf(os.path.join(HERE, "..", "pdf")))

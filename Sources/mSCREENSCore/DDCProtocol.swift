@@ -79,7 +79,8 @@ public enum DDCProtocol {
             0x0F: ("DisplayPort", 1), 0x10: ("DisplayPort", 2), 0x11: ("HDMI", 1), 0x12: ("HDMI", 2),
             0x13: ("USB-C", 1), 0x1B: ("USB-C", 2),
         ]
-        let counts = Dictionary(values.compactMap { base[$0]?.name }.map { ($0, 1) }, uniquingKeysWith: +)
+        // Une valeur répétée ne fait pas deux entrées du même type.
+        let counts = Dictionary(Set(values).compactMap { base[$0]?.name }.map { ($0, 1) }, uniquingKeysWith: +)
         return Dictionary(values.map { value in
             guard let entry = base[value] else { return (value, String(format: "0x%02X", value)) }
             return (value, counts[entry.name] ?? 0 > 1 ? "\(entry.name) \(entry.index)" : entry.name)

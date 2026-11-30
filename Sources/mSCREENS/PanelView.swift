@@ -23,7 +23,7 @@ struct PanelView: View {
                 }
                 ForEach(ready.prefix(4)) { profile in
                     Button(profile.name) { model.apply(profile) }
-                        .buttonStyle(Btn(primary: profile.arrangement.isApplied(to: model.displays)))
+                        .buttonStyle(Btn(primary: profile.id == model.activeProfile?.id))
                 }
             }
             PanelBox(title: L("panel.quick")) {

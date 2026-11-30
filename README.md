@@ -19,6 +19,10 @@ It is a companion to [mDESK](https://github.com/starbudweiser/mDESK), which reme
 
 Planned: cursor alignment and window zones for wide plus portrait setups; Dock lock; extra resolutions. Prototype results are in [prototypes/RESULTATS.md](prototypes/RESULTATS.md).
 
+## Documentation
+
+[Presentation](docs/PRESENTATION.md) · [User guide](docs/pdf/mSCREENS-documentation-FR-EN.pdf) · [Interface](docs/pdf/mSCREENS-interface-FR-EN.pdf) · [Design file](docs/pdf/mSCREENS-conception-FR-EN.pdf) (PDF, French and English).
+
 ## Build
 
 ```bash

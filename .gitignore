@@ -6,3 +6,4 @@ Icon?
 *.app
 PASSATION_*.md
 .claude/
+docs/pdf-src/*.html

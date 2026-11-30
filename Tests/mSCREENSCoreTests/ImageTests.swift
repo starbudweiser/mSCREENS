@@ -36,6 +36,7 @@ import Testing
         #expect(DDCProtocol.supportedValues(of: .input, in: "rien").isEmpty)
         #expect(DDCProtocol.inputNames([15, 17, 19]) == [15: "DisplayPort", 17: "HDMI", 19: "USB-C"])
         #expect(DDCProtocol.inputNames([17, 18])[18] == "HDMI 2")
+        #expect(DDCProtocol.inputNames([15, 19, 19])[19] == "USB-C")
     }
 
     @Test func channelsAreMatchedByIdentity() {
