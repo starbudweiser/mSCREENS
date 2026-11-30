@@ -77,7 +77,7 @@ const note=t=>`<div class="note">${t}</div>`;
 const zone=(n,css,k,on,l='')=>`<div class="zone ${on?'on':''}"><div class="z ${l}" style="${css}">${'<i></i>'.repeat(k)}</div>${n}</div>`;
 const P=[
 ['▦','Disposition',()=>title('Disposition','Positions, écran principal, échelle réelle','Appliquer')+
- box('Écrans','glisser pour déplacer',`<div class="canvas"><div class="scr a" style="left:150px;top:70px;width:430px;height:180px"><b>BenQ PD3420Q</b>34" · 3440 × 1440 · 60 Hz<br>Principal</div><div class="scr b" style="left:588px;top:47px;width:135px;height:240px"><b>Legion 24-15</b>1080 × 1920<br>240 Hz · 90°</div><div class="edge" style="left:581px;top:70px;height:180px"></div></div>`,'wide')+
+ box('Écrans','glisser pour déplacer',`<div class="canvas" style="height:440px"><div class="scr a" style="left:150px;top:140px;width:430px;height:180px"><b>BenQ PD3420Q</b>34" · 3440 × 1440 · 60 Hz<br>Principal</div><div class="scr b" style="left:588px;top:117px;width:135px;height:240px"><b>Legion 24-15</b>1080 × 1920<br>240 Hz · 90°</div><div class="edge" style="left:581px;top:140px;height:180px"></div></div>`,'wide')+
  box(A,'principal',opt('Position','x 0 · y 0',0,'Modifier')+opt('Dimensions réelles','80,2 × 33,9 cm · 109 ppp',0,'Calibrer'))+
  box(B,'à droite',opt('Position','x 3440 · y -184',0,'Modifier')+opt('Dimensions réelles','28,9 × 53,0 cm · 95 ppp',0,'Calibrer'))],
 ['☀','Image et son',()=>title('Image et son','Réglages matériels par DDC/CI, repli logiciel sinon')+

@@ -12,8 +12,11 @@ struct MainView: View {
             HStack(spacing: 0) {
                 sidebar.frame(width: M.side - 1)
                 Theme.border.frame(width: 1)
-                ScrollView {
-                    page.padding(M.page).frame(maxWidth: .infinity, alignment: .topLeading)
+                // La page occupe au moins la hauteur disponible : la disposition y étire son dessin.
+                GeometryReader { proxy in
+                    ScrollView {
+                        page.padding(M.page).frame(maxWidth: .infinity, minHeight: proxy.size.height, alignment: .topLeading)
+                    }
                 }
             }
         }

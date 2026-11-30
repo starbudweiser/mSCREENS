@@ -17,8 +17,8 @@ struct DispositionView: View {
                     }
                 }
             }
-            Box(title: L("disposition.screens"), note: L("disposition.drag")) {
-                ArrangementCanvas(model: model).frame(height: 300)
+            Box(title: L("disposition.screens"), note: L("disposition.drag"), fill: true) {
+                ArrangementCanvas(model: model).frame(minHeight: 300, maxHeight: .infinity)
                 if model.failed { Text(L("error.generic")).font(.system(size: 12)).foregroundStyle(Theme.warn).padding(.top, 6) }
             }
             cards
