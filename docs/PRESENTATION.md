@@ -19,6 +19,12 @@ Les écrans apparaissent à l'échelle et se déplacent à la souris, avec une a
 - Touches de luminosité et de volume du clavier pour l'écran où se trouve le curseur.
 - Deux horaires quotidiens, un pour la soirée et un pour la journée.
 
+### Choisir la résolution et la rotation
+
+- La résolution et la fréquence de chaque écran se changent d'un clic.
+- Les écrans secondaires se tournent à 0, 90, 180 ou 270 degrés.
+- Sans confirmation au bout de 15 secondes, l'affichage précédent revient.
+
 ### Passer d'un large à un portrait
 
 - Le curseur entre sur l'autre écran à la même hauteur réelle, une fois la place du portrait réglée dans le dessin.
@@ -40,7 +46,7 @@ Sous macOS 27, avec plusieurs écrans, le menu d'une icône de la barre peut s'o
 
 ### Enregistrer des profils
 
-Un profil garde la disposition, l'écran principal, les réglages d'image et de son, les zones, le curseur et le verrou du Dock. Vous l'appliquez d'un clic depuis le panneau, ou mSCREENS le fait au branchement de ses écrans.
+Un profil garde la disposition, l'écran principal, les résolutions et la rotation, les réglages d'image et de son, les zones, le curseur et le verrou du Dock. Vous l'appliquez d'un clic depuis le panneau, ou mSCREENS le fait au branchement de ses écrans.
 
 ### À savoir
 
@@ -49,7 +55,7 @@ Un profil garde la disposition, l'écran principal, les réglages d'image et de 
 - Les réglages matériels dépendent de l'écran et du câble : sur la machine d'essai, un écran sur deux répond en DDC.
 - Une infobulle restée affichée ne se ferme qu'en relançant son application.
 - Le changement d'entrée vidéo, les touches du clavier, les horaires, le passage du curseur, le glissement avec ⇧, les règles, le verrou du Dock et la liste ⌃⌥M restent à essayer en conditions réelles.
-- À venir : résolutions supplémentaires.
+- À venir : modes HiDPI supplémentaires, écrans virtuels, extinction d'un écran.
 
 mSCREENS complète mDESK, qui mémorise les fenêtres et les icônes du bureau. Elle fait partie du DESKTOP MAC TOOLKIT, en français, anglais, espagnol et italien, sous licence MIT.
 
@@ -72,6 +78,12 @@ Screens are drawn to scale and move with the mouse, snapping to edges and centre
 - Keyboard brightness and volume keys for the screen under the pointer.
 - Two daily schedules, one for the evening and one for daytime.
 
+### Choose resolution and rotation
+
+- Change each screen's resolution and refresh rate with one click.
+- Turn secondary screens to 0, 90, 180 or 270 degrees.
+- Without a confirmation within 15 seconds, the previous display setting comes back.
+
 ### Move between a wide and a portrait screen
 
 - The pointer enters the other screen at the same real height, once you have placed the portrait screen in the drawing.
@@ -93,7 +105,7 @@ On macOS 27 with several screens, a menu bar icon can open its menu far away fro
 
 ### Save profiles
 
-A profile keeps the arrangement, the main screen, picture and sound settings, zones, pointer and the Dock lock. Apply it with one click from the panel, or let mSCREENS apply it when its screens connect.
+A profile keeps the arrangement, the main screen, resolutions and rotation, picture and sound settings, zones, pointer and the Dock lock. Apply it with one click from the panel, or let mSCREENS apply it when its screens connect.
 
 ### Good to know
 
@@ -102,6 +114,6 @@ A profile keeps the arrangement, the main screen, picture and sound settings, zo
 - Hardware settings depend on the screen and the cable: on the test machine, one screen out of two answers over DDC.
 - A tooltip left on screen only closes when its app is relaunched.
 - Video input switching, keyboard keys, schedules, pointer crossing, ⇧ dragging, rules, the Dock lock and the ⌃⌥M list still need testing in real use.
-- Planned: extra resolutions.
+- Planned: extra HiDPI modes, virtual screens, switching a screen off.
 
 mSCREENS is a companion to mDESK, which remembers windows and desktop icons. It is part of the DESKTOP MAC TOOLKIT, in French, English, Spanish and Italian, under the MIT license.

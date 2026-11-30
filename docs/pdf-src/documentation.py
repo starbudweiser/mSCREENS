@@ -13,10 +13,10 @@ def side(name, fr, en, width="46mm", theme="sombre"):
 
 
 d = Doc("documentation", "Documentation", ("Documentation", "Documentation"), "../img/cover-doc.jpg")
-d.cover(("Le guide d'utilisation : disposer ses écrans, régler l'image et le son, passer d'un large à un portrait, remettre les menus à leur place, tenir le Dock et la barre de menus, enregistrer des profils.",
-         "The user guide: arrange your screens, set picture and sound, work between a wide and a portrait screen, put menus back where they belong, keep the Dock and menu bar in order, save profiles."))
+d.cover(("Le guide d'utilisation : disposer ses écrans, régler l'image, le son et la résolution, passer d'un large à un portrait, remettre les menus à leur place, tenir le Dock et la barre de menus, enregistrer des profils.",
+         "The user guide: arrange your screens, set picture, sound and resolution, work between a wide and a portrait screen, put menus back where they belong, keep the Dock and menu bar in order, save profiles."))
 d.toc([("1", ("Prise en main", "Getting started"), "3"), ("2", ("Disposition", "Arrangement"), "5"), ("3", ("Image et son", "Picture and sound"), "6"),
-       ("4", ("Large + Portrait", "Wide + Portrait"), "10"), ("5", ("Menus et Dock", "Menus and Dock"), "12"), ("6", ("Profils", "Profiles"), "14"), ("7", ("Service et panneau", "Service and panel"), "15"), ("8", ("Dépannage et limites", "Troubleshooting and limits"), "16")])
+       ("4", ("Résolutions", "Resolutions"), "10"), ("5", ("Large + Portrait", "Wide + Portrait"), "11"), ("6", ("Menus et Dock", "Menus and Dock"), "13"), ("7", ("Profils", "Profiles"), "15"), ("8", ("Service et panneau", "Service and panel"), "16"), ("9", ("Dépannage et limites", "Troubleshooting and limits"), "17")])
 
 d.opener("1", ("Prise en main", "Getting started"),
          ("mSCREENS s'adresse à qui travaille avec plusieurs écrans sur un Mac, par exemple un écran large et un écran en portrait.",
@@ -80,6 +80,14 @@ d.add(title(("Clavier et horaires", "Keys and schedules"), ("Agir sans ouvrir la
       note(("Les deux horaires sont désactivés au départ. Un clic sur la ligne change l'heure et les valeurs. Après une veille, seul le dernier horaire passé s'applique.", "Both schedules are off at first. Click a row to change the time and values. After sleep, only the latest passed schedule applies.")),
       ("Image et son", "Picture and sound"))
 
+d.add(title(("Résolutions", "Resolutions"), ("Taille, fréquence, rotation", "Size, refresh rate, rotation")) +
+      fig(shot("resolutions"), ("La page « Résolutions ». Les blocs grisés ne sont pas encore disponibles.", "The “Resolutions” page. Greyed blocks are not available yet."), width="104mm") +
+      text(["Chaque écran montre ses modes, celui en cours en premier ; quatre lignes sont visibles et les autres défilent. Un clic applique le mode. Sans réponse en 15 secondes, le précédent revient.",
+            "La rotation concerne les écrans secondaires. La confirmation peut être désactivée pour elle seule. En cas de souci, Réglages Système ▸ Moniteurs permet aussi de rétablir l'orientation."],
+           ["Each screen lists its modes, the current one first; four rows show and the rest scroll. A click applies the mode. Without an answer within 15 seconds, the previous one comes back.",
+            "Rotation applies to secondary screens. Its confirmation can be turned off on its own. If something goes wrong, System Settings ▸ Displays can also restore the orientation."], tags=True),
+      ("Résolutions", "Resolutions"))
+
 d.add(title(("Passage du curseur", "Pointer crossing"), ("D'un écran à l'autre", "From one screen to the other")) +
       fig(shot("wide"), ("La page « Large + Portrait ». Les réglages montrés sont des exemples.", "The “Wide + Portrait” page. The settings shown are examples."), width="104mm") +
       text(["Faites glisser le portrait dans le dessin « taille physique » jusqu'à sa vraie hauteur sur le bureau. <b>Alignement physique</b> fait alors entrer le curseur à la même hauteur réelle. <b>Zones hors passage</b> : en haut et en bas du portrait, il rejoint le bord le plus proche du large.",
@@ -118,9 +126,9 @@ d.add(title(("Dock et barre de menus", "Dock and menu bar"), ("Chacun à sa plac
 
 d.add(title(("Profils", "Profiles"), ("Un réglage complet d'un geste", "A whole setup in one move")) +
       fig(shot("profiles"), ("Les profils enregistrés et le contenu de celui qui est choisi.", "Saved profiles and the contents of the selected one."), width="100mm") +
-      text(["« Enregistrer l'état actuel » garde la disposition, l'écran principal, la luminosité, le contraste, le volume, les entrées, les zones, le curseur et le verrou du Dock. Un profil peut s'appliquer seul au branchement de ses écrans ; un seul profil automatique par ensemble d'écrans.",
+      text(["« Enregistrer l'état actuel » garde la disposition, l'écran principal, les résolutions et la rotation, la luminosité, le contraste, le volume, les entrées, les zones, le curseur et le verrou du Dock. Un profil peut s'appliquer seul au branchement de ses écrans ; un seul profil automatique par ensemble d'écrans.",
             "Les fenêtres et les icônes du bureau ne sont pas mémorisées : c'est le rôle de mDESK."],
-           ["“Save the current state” keeps the arrangement, main screen, brightness, contrast, volume, inputs, zones, pointer settings and the Dock lock. A profile can apply itself when its screens connect; one automatic profile per set of screens.",
+           ["“Save the current state” keeps the arrangement, main screen, resolutions and rotation, brightness, contrast, volume, inputs, zones, pointer settings and the Dock lock. A profile can apply itself when its screens connect; one automatic profile per set of screens.",
             "Windows and desktop icons are not stored: that is mDESK's job."], tags=True),
       ("Profils", "Profiles"))
 
@@ -140,8 +148,8 @@ d.add(title(("Dépannage", "Troubleshooting"), ("Les cas connus", "Known cases")
              (["Le Dock bouge encore", "Vérifiez l'Accessibilité, et que ⌥ n'est pas enfoncée."], ["The Dock still moves", "Check Accessibility, and that ⌥ is not held."]),
              (["Couleurs étranges", "Suspendez le service (<kbd>⌃⌥⎋</kbd>) ou remettez la chaleur à 0."], ["Odd colours", "Pause the service (<kbd>⌃⌥⎋</kbd>) or set warmth back to 0."])]) +
       h3(("Pas encore là", "Not there yet")) +
-      text("Résolutions et rotation, écrans virtuels.",
-           "Resolutions and rotation, virtual screens.") +
+      text("Modes HiDPI supplémentaires, écrans virtuels, extinction d'un écran.",
+           "Extra HiDPI modes, virtual screens, switching a screen off.") +
       note(("mSCREENS est gratuit, sous licence MIT, fourni en l'état. Vous pouvez soutenir le projet : github.com/sponsors/starbudweiser.", "mSCREENS is free, under the MIT license, provided as is. You can support the project: github.com/sponsors/starbudweiser.")),
       ("Dépannage", "Troubleshooting"))
 

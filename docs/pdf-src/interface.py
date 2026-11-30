@@ -53,10 +53,10 @@ def swatches(i):
 d.add(title(("Couleurs", "Colours"), ("Deux thèmes", "Two themes")) + bi(swatches(0), swatches(1)) +
       note(("Le thème suit celui de macOS.", "The theme follows macOS.")), ("Couleurs", "Colours"))
 
-d.add(title(("Charpente", "Frame"), ("Une fenêtre, six pages", "One window, six pages")) +
+d.add(title(("Charpente", "Frame"), ("Une fenêtre, sept pages", "One window, seven pages")) +
       annotated("disposition", [(8, 3.3), (15, 14.5), (89.5, 10.4), (50, 30), (30, 88), (12, 96.5)],
                 [("Boutons de la fenêtre et nom, sur le même axe ; à droite, l'état du service.", "Window buttons and name on one axis; service state on the right."),
-                 ("Barre latérale : six pages.", "Sidebar: six pages."),
+                 ("Barre latérale : sept pages.", "Sidebar: seven pages."),
                  ("Action principale de la page.", "The page's main action."),
                  ("Écrans à l'échelle et passage du curseur.", "Screens to scale and pointer crossing."),
                  ("Une carte par écran, avec sa couleur.", "One card per screen, in its colour."),
@@ -71,6 +71,15 @@ d.add(title(("Image et son", "Picture and sound"), ("Curseurs et pastilles", "Sl
                  ("Interrupteurs de synchronisation.", "Syncing switches."),
                  ("Horaires : un clic sur la ligne ouvre ses réglages.", "Schedules: click a row to edit it.")],
                 ("Page « Image et son ».", "“Picture and sound” page.")), ("Image et son", "Picture and sound"))
+
+d.add(title(("Résolutions", "Resolutions"), ("Tableaux et pastilles", "Tables and pills")) +
+      annotated("resolutions", [(31, 16.6), (38, 23.8), (41.5, 47.3), (91.5, 43.4), (91.5, 62)],
+                [("Un tableau par écran, quatre lignes visibles.", "One table per screen, four visible rows."),
+                 ("Mode en cours sur fond relevé.", "Current mode on a raised background."),
+                 ("Orientation en pastilles.", "Orientation as pills."),
+                 ("HiDPI : à venir.", "HiDPI: coming soon."),
+                 ("Écrans virtuels et extinction : à venir.", "Virtual screens and switching off: coming soon.")],
+                ("Page « Résolutions ».", "“Resolutions” page.")), ("Résolutions", "Resolutions"))
 
 d.add(title(("Large + Portrait", "Wide + Portrait"), ("Dessin, vignettes, règles", "Drawing, thumbnails, rules")) +
       annotated("wide", [(35, 31), (50.5, 47), (86, 25), (92.5, 43), (29, 91.5)],

@@ -34,6 +34,7 @@ d.add(title(("Modules", "Modules"), ("Qui fait quoi", "Who does what")) +
              (["WideController · CursorTap", "Passage du curseur, zones, raccourci, règles"], ["WideController · CursorTap", "Pointer crossing, zones, shortcut, rules"]),
              (["Windows", "Fenêtres des autres applis (Accessibilité)"], ["Windows", "Other apps' windows (Accessibility)"]),
              (["BarController", "Dock, infobulles, icônes masquées"], ["BarController", "Dock, tooltips, hidden icons"]),
+             (["ResolutionController", "Modes et rotation, retour automatique"], ["ResolutionController", "Modes and rotation, automatic revert"]),
              (["Presence", "Icône, panneau, menu"], ["Presence", "Icon, panel, menu"]),
              (["Service", "Agent de session (SMAppService)"], ["Service", "Session agent (SMAppService)"]),
              (["Updater", "Mises à jour signées et notariées"], ["Updater", "Signed and notarized updates"]),
@@ -62,6 +63,16 @@ d.add(title(("Logiciel", "Software"), ("Gamma, liaison, horaires", "Gamma, linki
             "Schedules are checked every 20 seconds; over the elapsed interval, only the latest one applies."], tags=True) +
       note(("Mesuré : une atténuation de 20 % fait passer le maximum de la table de 1,00 à 0,83 sur les deux écrans, puis retour à 1,00.", "Measured: 20% dimming moves the table maximum from 1.00 to 0.83 on both screens, then back to 1.00.")),
       ("Logiciel", "Software"))
+
+d.add(title(("Résolutions", "Resolutions"), ("Pouvoir toujours revenir", "Always able to go back")) +
+      text(["Les modes passent par CoreGraphics. Un essai est appliqué « pour l'application seulement » : si elle s'arrête, macOS revient à la configuration enregistrée. La confirmation le rend permanent.",
+            "La rotation passe par MonitorPanel, une API privée. Après une rotation, <code>CGDisplayRotation</code> peut rester en retard : l'orientation est lue en direct. Lors d'un premier essai, cette lecture en retard avait laissé un écran retourné."],
+           ["Modes go through CoreGraphics. A trial is applied “for this app only”: if it stops, macOS returns to the saved configuration. Confirming makes it permanent.",
+            "Rotation goes through MonitorPanel, a private API. After a rotation, <code>CGDisplayRotation</code> can lag: the orientation is read live. During a first trial, that stale reading had left a screen upside down."], tags=True) +
+      table((["Mesure du 30/11/2026", "Résultat"], ["Measured on 30/11/2026", "Result"]),
+            [(["Résolution 1080 × 1920 → 900 × 1600", "appliquée puis annulée"], ["Resolution 1080 × 1920 → 900 × 1600", "applied, then reverted"]),
+             (["Rotation 90° → 270°", "retour seul à 90° après 15 s"], ["Rotation 90° → 270°", "back to 90° on its own after 15 s"])]),
+      ("Résolutions", "Resolutions"))
 
 d.add(title(("Curseur et zones", "Pointer and zones"), ("Géométrie réelle", "Real geometry")) +
       text(["Chaque écran reçoit une hauteur sur le bureau, en millimètres sous le haut de l'écran principal. Au passage, la position du curseur est convertie en millimètres puis dans les points de l'écran d'arrivée. Une interception des déplacements impose cette position.",
@@ -106,13 +117,13 @@ d.add(title(("Sécurités", "Safeguards"), ("Toujours pouvoir revenir", "Always 
 
 d.add(title(("Qualité et limites", "Quality and limits"), ("Ce qui est vérifié", "What is verified")) +
       table((["Vérifié", "Comment"], ["Verified", "How"]),
-            [(["Logique", "35 tests automatiques (swift test)"], ["Logic", "35 automated tests (swift test)"]),
-             (["Écrans réels", "<code>--imagetest</code> : écriture DDC et gamma, puis rétablissement"], ["Real screens", "<code>--imagetest</code>: DDC and gamma writes, then restore"]),
+            [(["Logique", "38 tests automatiques (swift test)"], ["Logic", "38 automated tests (swift test)"]),
+             (["Écrans réels", "<code>--imagetest</code> et <code>--modetest</code> : écriture DDC et gamma, résolution et rotation, puis rétablissement"], ["Real screens", "<code>--imagetest</code> and <code>--modetest</code>: DDC and gamma writes, resolution and rotation, then restore"]),
              (["Interface", "Captures de la vraie fenêtre comparées à la maquette"], ["Interface", "Real window captures compared with the mock-up"]),
              (["Diffusion", "Signature Developer ID, notarisation Apple"], ["Release", "Developer ID signature, Apple notarization"])]) +
       h3(("Pas encore vérifié", "Not verified yet")) +
-      text("Changement réel d'entrée vidéo, touches du clavier, horaires à l'heure dite, application d'un profil qui déplace les écrans, lancement par le service, passage réel du curseur, glissement avec ⇧, ⌃⌥→ au clavier, règles à l'ouverture, verrou du Dock, relance d'une appli, liste ⌃⌥M, resynchronisation d'un décalage réel depuis l'appli, mise à jour depuis le dépôt privé.",
-           "A real video input switch, keyboard keys, schedules at their time, applying a profile that moves screens, start through the service, a real pointer crossing, ⇧ dragging, ⌃⌥→ from the keyboard, rules at launch, Dock lock, relaunching an app, the ⌃⌥M list, resync of a real misplacement from the app, update from the private repository.") +
+      text("Changement réel d'entrée vidéo, touches du clavier, horaires à l'heure dite, application d'un profil qui déplace les écrans, lancement par le service, passage réel du curseur, glissement avec ⇧, ⌃⌥→ au clavier, règles à l'ouverture, verrou du Dock, relance d'une appli, liste ⌃⌥M, profil qui change résolution ou rotation, resynchronisation d'un décalage réel depuis l'appli, mise à jour depuis le dépôt privé.",
+           "A real video input switch, keyboard keys, schedules at their time, applying a profile that moves screens, start through the service, a real pointer crossing, ⇧ dragging, ⌃⌥→ from the keyboard, rules at launch, Dock lock, relaunching an app, the ⌃⌥M list, a profile that changes resolution or rotation, resync of a real misplacement from the app, update from the private repository.") +
       note(("Les API privées (IOAVService, lecture de MenuBarAgent) peuvent changer avec une version de macOS.", "Private APIs (IOAVService, reading MenuBarAgent) may change with a macOS release.")),
       ("Qualité", "Quality"))
 

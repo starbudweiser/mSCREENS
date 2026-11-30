@@ -23,6 +23,5 @@ Menus et Dock : une infobulle ne se ferme pas de l'extérieur (bouton « Relance
 DDC : le BenQ répond, le Legion non (repli par table gamma). `--imagetest` écrit brièvement sur les écrans puis rétablit.
 Résolutions : modes et rotation faits (`--modetest` les essaie puis les annule, visible à l'écran : demander avant). Lire l'orientation par
 `DisplayModes.orientation` (MonitorPanel) : `CGDisplayRotation` reste en retard, et vérifier l'état réel après tout essai.
-Les PDF de `docs/` décrivent la 1.3 : à compléter avant la prochaine publication.
 Reste, après prototypes (`prototypes/affichage.swift virtuel|extinction`, avec accord) : HiDPI par écran virtuel, écrans
 virtuels, extinction d'un écran.
