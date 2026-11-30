@@ -1,7 +1,7 @@
 # mSCREENS
 
 Gestion de plusieurs écrans (macOS 14+, Swift / SwiftUI, SwiftPM). DESKTOP MAC TOOLKIT.
-**Interface : copie conforme de `maquettes/detail.html` (maquette validée), couleurs de Socle.** Aucun écart sans accord
+**Interface : copie conforme de `maquettes/detail.html` (maquette validée), couleurs de Socle (sombre commun, clair sable).** Aucun écart sans accord
 préalable. Architecture et étapes : `maquettes/ARCHITECTURE.md`. Mesures sur la machine : `prototypes/RESULTATS.md`.
 Avant de livrer : `--capture` (vraie fenêtre) et comparaison avec la maquette à 1100 × 740, clair et sombre.
 

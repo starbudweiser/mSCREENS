@@ -37,21 +37,21 @@ d.add(title(("Principes", "Principles"), ("Flat Mat", "Flat Mat")) +
              (["Police", "San Francisco, 13 points ; titres de page 19 points"], ["Typeface", "San Francisco, 13 points; page titles 19 points"])]),
       ("Principes", "Principles"))
 
-colors = [("Fond", "Background", "#131316", "#f5f5f7"), ("Carte", "Card", "#1c1c1f", "#ffffff"), ("Contrôle", "Control", "#2c2c31", "#0000000f"),
-          ("Texte", "Text", "#f5f5f7", "#1d1d1f"), ("Action", "Action", "#0a84ff", "#007aff"), ("Actif", "Working", "#30d158", "#34c759"),
-          ("À vérifier", "Check", "#ff9f0a", "#c46a00"), ("Marque « m »", "Brand “m”", "#f08a52", "#d9622b")]
+colors = [("Fond", "Background", "#131316", "#ece3d0"), ("Carte", "Card", "#1c1c1f", "#f7f1e3"), ("Contrôle", "Control", "#2c2c31", "#e1d6bd"),
+          ("Texte", "Text", "#f5f5f7", "#2b2619"), ("Action", "Action", "#0a84ff", "#007aff"), ("Actif", "Working", "#30d158", "#34c759"),
+          ("À vérifier", "Check", "#ff9f0a", "#764b06"), ("Marque « m »", "Brand “m”", "#f08a52", "#c4531e")]
 
 
 def swatches(i):
     def one(c, mode):
-        text_color = "#fff" if c in ("#131316", "#1c1c1f", "#2c2c31", "#1d1d1f", "#0a84ff", "#007aff", "#c46a00") else "#1d1d1f"
+        text_color = "#fff" if c in ("#131316", "#1c1c1f", "#2c2c31", "#2b2619", "#0a84ff", "#007aff", "#764b06", "#c4531e") else "#1d1d1f"
         return f'<div class="sw" style="background:{c};color:{text_color}"><b>{mode}</b>{c}</div>'
     cells = "".join(f'<div><div style="font-weight:700;font-size:10pt;margin:4px 0 2px">{c[i]}</div><div class="grid2">{one(c[2], ("Sombre", "Dark")[i])}{one(c[3], ("Clair", "Light")[i])}</div></div>' for c in colors)
     return f'<div class="grid2" style="gap:4px 14px">{cells}</div>'
 
 
 d.add(title(("Couleurs", "Colours"), ("Deux thèmes", "Two themes")) + bi(swatches(0), swatches(1)) +
-      note(("Le thème suit celui de macOS.", "The theme follows macOS.")), ("Couleurs", "Colours"))
+      note(("Le thème suit celui de macOS ; en clair, c’est le sable.", "The theme follows macOS; the light one is sand.")), ("Couleurs", "Colours"))
 
 d.add(title(("Charpente", "Frame"), ("Une fenêtre, sept pages", "One window, seven pages")) +
       annotated("disposition", [(8, 3.3), (15, 14.5), (89.5, 10.4), (50, 30), (30, 88), (12, 96.5)],
@@ -114,7 +114,7 @@ d.add(title(("Icône réduite", "Reduced to icon"), ("Panneau, indicateur", "Pan
            "Monochrome menu bar icon. The panel is 320 points wide and opens under the icon, on the screen you click. No tooltip on the icon: macOS 27 can leave it stuck."),
       ("Icône réduite", "Icon"))
 
-d.add(title(("À propos", "About"), ("Et le thème clair", "And the light theme")) +
+d.add(title(("À propos", "About"), ("Et le thème sable", "And the sand theme")) +
       themes("image") +
       bi2('<img src="../img/a-propos-sombre-fr.png" style="width:50mm;margin-top:6px">', '<img src="../img/a-propos-sombre-en.png" style="width:50mm;margin-top:6px">'),
       ("À propos", "About"))

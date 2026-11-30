@@ -53,7 +53,7 @@ struct MainView: View {
                     }
                     .foregroundStyle(on ? Theme.text : Theme.text2)
                     .padding(.horizontal, 9).padding(.vertical, 7)
-                    .background(on ? Theme.control : .clear, in: RoundedRectangle(cornerRadius: 8))
+                    .background(on ? Theme.selected : .clear, in: RoundedRectangle(cornerRadius: 8))
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)

@@ -22,7 +22,7 @@ private struct Permission: View {
     var trusted: Bool
 
     var body: some View {
-        if trusted { Tag(text: L("perm.granted"), color: Theme.ok) }
+        if trusted { Tag(text: L("perm.granted"), color: Theme.okText) }
         else { Button(L("perm.open")) { openAccessibilitySettings() }.buttonStyle(Btn()) }
     }
 }
@@ -42,7 +42,7 @@ struct TableRow: View {
         .font(.system(size: header ? 11 : 13, weight: header || current ? .semibold : .regular))
         .foregroundStyle(header ? Theme.text2 : Theme.text)
         .padding(.vertical, 5.5)
-        .background(current ? Theme.control : .clear)
+        .background(current ? Theme.selected : .clear)
         .overlay(alignment: .top) { if !header { Sep() } }
         .contentShape(Rectangle())
     }
@@ -84,7 +84,7 @@ struct MenusView: View {
     private var misplaced: some View {
         Box(title: L("menus.card"), fill: true, detail: {
             Tag(text: resync.detections.isEmpty ? L("menus.tag.none") : L("menus.tag.count", resync.detections.count),
-                color: resync.detections.isEmpty ? Theme.ok : Theme.warn)
+                color: resync.detections.isEmpty ? Theme.okText : Theme.warn)
         }) {
             Opt(title: L("menus.watch"),
                 small: resync.detections.first.map { L("menus.measured", Int($0.offset)) } ?? L("menus.measured.none")) {
@@ -110,7 +110,7 @@ struct MenusView: View {
     private var tooltips: some View {
         Box(title: L("bar.tooltips"), fill: true, detail: {
             Tag(text: bar.stuck.isEmpty ? L("bar.tooltips.tag.none") : L("bar.tooltips.tag.count", bar.stuck.count),
-                color: bar.stuck.isEmpty ? Theme.ok : Theme.warn)
+                color: bar.stuck.isEmpty ? Theme.okText : Theme.warn)
         }) {
             if bar.stuck.isEmpty {
                 Opt(title: L("bar.tooltips.none"), small: L("bar.tooltips.help")) {}
@@ -304,7 +304,7 @@ struct ServiceView: View {
                     Opt(title: L("perm.accessibility"), small: L("perm.accessibility.use")) { Permission(trusted: trusted) }
                     Sep()
                     Opt(title: L("perm.input"), small: L("perm.input.use")) {
-                        if listening { Tag(text: L("perm.granted"), color: Theme.ok) }
+                        if listening { Tag(text: L("perm.granted"), color: Theme.okText) }
                         else { Button(L("perm.open")) { openInputMonitoringSettings() }.buttonStyle(Btn()) }
                     }
                 }
@@ -330,7 +330,7 @@ struct ServiceView: View {
 
     private var service: some View {
         Box(title: L("service.card"), fill: true, detail: {
-            Tag(text: L(model.serviceOn ? "service.on" : "service.off"), color: model.serviceOn ? Theme.ok : Theme.warn)
+            Tag(text: L(model.serviceOn ? "service.on" : "service.off"), color: model.serviceOn ? Theme.okText : Theme.warn)
         }) {
             Opt(title: L("service.login"), small: L("service.login.detail")) {
                 Switch(label: L("service.login"), isOn: Binding(get: { model.serviceOn }, set: { model.setService($0) }))

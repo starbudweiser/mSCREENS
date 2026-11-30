@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 
 /// Interface de `maquettes/detail.html` (maquette validée) : mêmes mesures, mêmes composants. Couleurs de Socle
-/// (sombre commun, clair neutre). Les noms reprennent les variables et les classes de la maquette.
+/// (sombre commun, clair sable). Les noms reprennent les variables et les classes de la maquette.
 enum Theme {
     private static func hex(_ value: UInt32, _ alpha: CGFloat = 1) -> NSColor {
         NSColor(srgbRed: CGFloat((value >> 16) & 0xff) / 255, green: CGFloat((value >> 8) & 0xff) / 255,
@@ -15,29 +15,34 @@ enum Theme {
 
     private static func dyn(_ dark: UInt32, _ light: UInt32) -> Color { Color(nsColor: dynNS(dark: hex(dark), light: hex(light))) }
 
-    // --bg, --card, --ctl, --t, --t2, --acc, --onacc, --bd, --sep, --ok, --warn, --m, --c1, --c2
-    static let bgNS = dynNS(dark: hex(0x131316), light: hex(0xf5f5f7))
-    static let cardNS = dynNS(dark: hex(0x1c1c1f), light: hex(0xffffff))
-    static let borderNS = dynNS(dark: hex(0x303035), light: hex(0x000000, 0.10))
-    static let textNS = dynNS(dark: hex(0xf5f5f7), light: hex(0x1d1d1f))
-    static let text2NS = dynNS(dark: hex(0x98989f), light: hex(0x3c3c43, 0.64))
-    static let brandNS = dynNS(dark: hex(0xf08a52), light: hex(0xd9622b))
+    // --bg, --card, --ctl, --sel, --t, --t2, --acc, --onacc, --bd, --sep, --ok, --okt, --warn, --m, --c1, --c2
+    static let bgNS = dynNS(dark: hex(0x131316), light: hex(0xece3d0))
+    static let cardNS = dynNS(dark: hex(0x1c1c1f), light: hex(0xf7f1e3))
+    static let borderNS = dynNS(dark: hex(0x303035), light: hex(0xd6c9ab))
+    static let textNS = dynNS(dark: hex(0xf5f5f7), light: hex(0x2b2619))
+    static let text2NS = dynNS(dark: hex(0x98989f), light: hex(0x5c533d))
+    /// Orange de l'appli, assombri sur le sable pour rester à 3:1.
+    static let brandNS = dynNS(dark: hex(0xf08a52), light: hex(0xc4531e))
     /// Surface relevée de Socle : barre de titre de « À propos ».
-    static let solidNS = dynNS(dark: hex(0x232327), light: hex(0xffffff))
+    static let solidNS = dynNS(dark: hex(0x232327), light: hex(0xf7f1e3))
 
     static let bg = Color(nsColor: bgNS)
     static let card = Color(nsColor: cardNS)
-    static let control = Color(nsColor: dynNS(dark: hex(0x2c2c31), light: hex(0x000000, 0.06)))
+    static let control = Color(nsColor: dynNS(dark: hex(0x2c2c31), light: hex(0xe1d6bd)))
+    /// Ligne choisie : rubrique de la barre latérale, ligne courante d'un tableau.
+    static let selected = Color(nsColor: dynNS(dark: hex(0x2c2c31), light: hex(0xdbcdae)))
     static let text = Color(nsColor: textNS)
     static let text2 = Color(nsColor: text2NS)
     static let accent = dyn(0x0a84ff, 0x007aff)
     static let onAccent = Color.white
     static let border = Color(nsColor: borderNS)
-    static let separator = Color(nsColor: dynNS(dark: hex(0xffffff, 0.09), light: hex(0x000000, 0.08)))
+    static let separator = Color(nsColor: dynNS(dark: hex(0xffffff, 0.09), light: hex(0x2b2619, 0.13)))
+    /// Aplats (interrupteurs, points, passage) ; `okText` pour le texte, lisible sur le sable.
     static let ok = dyn(0x30d158, 0x34c759)
-    static let warn = dyn(0xff9f0a, 0xc46a00)
+    static let okText = dyn(0x30d158, 0x276038)
+    static let warn = dyn(0xff9f0a, 0x764b06)
     static let brand = Color(nsColor: brandNS)
-    static let screenColors = [dyn(0xf08a52, 0xd9622b), dyn(0x7db0d1, 0x3f6f8f), dyn(0x30d158, 0x248a3d), dyn(0xbf5af2, 0x8944ab)]
+    static let screenColors = [dyn(0xf08a52, 0xc4531e), dyn(0x7db0d1, 0x3f6f8f), dyn(0x30d158, 0x248a3d), dyn(0xbf5af2, 0x8944ab)]
 }
 
 /// Mesures de la maquette.

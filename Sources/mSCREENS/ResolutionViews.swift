@@ -133,14 +133,14 @@ private struct ModeRow: View {
                 Text(cell).lineLimit(1).frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 6)
             }
             HStack {
-                if hiDPI { Tag(text: "HiDPI", color: Theme.ok) } else if native { Text(L("modes.native")) }
+                if hiDPI { Tag(text: "HiDPI", color: Theme.okText) } else if native { Text(L("modes.native")) }
             }
             .frame(width: 72, alignment: .leading).padding(.horizontal, 6)
         }
         .font(.system(size: header ? 11 : 13, weight: header || current ? .semibold : .regular))
         .foregroundStyle(header ? Theme.text2 : Theme.text)
         .frame(height: header ? 24 : ModeRow.height)
-        .background(current ? Theme.control : .clear)
+        .background(current ? Theme.selected : .clear)
         .overlay(alignment: .top) { if !header { Sep() } }
         .contentShape(Rectangle())
     }

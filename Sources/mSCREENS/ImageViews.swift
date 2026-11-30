@@ -110,7 +110,7 @@ struct ImageView: View {
     private func card(_ screen: ImageScreen, color: Color) -> some View {
         Box(title: screen.name, dot: color, fill: true, detail: {
             Tag(text: L(screen.link == .ddc ? "image.ddc.ok" : screen.link == .checking ? "image.ddc.checking" : "image.ddc.missing"),
-                color: screen.link == .ddc ? Theme.ok : screen.link == .checking ? Theme.text2 : Theme.warn)
+                color: screen.link == .ddc ? Theme.okText : screen.link == .checking ? Theme.text2 : Theme.warn)
         }) {
             ForEach(ImageSetting.allCases, id: \.self) { setting in
                 SliderRow(title: L("image.\(setting.rawValue)"), value: screen.value(setting)) {
