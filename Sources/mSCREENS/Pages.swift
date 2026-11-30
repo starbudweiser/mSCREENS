@@ -28,7 +28,7 @@ private struct Permission: View {
 }
 
 /// Ligne de tableau (`td`) : colonnes à parts égales, filet au-dessus, fond pour la ligne courante.
-private struct TableRow: View {
+struct TableRow: View {
     var cells: [String]
     var header = false
     var current = false
@@ -117,12 +117,13 @@ struct ProfilesView: View {
             }
             if model.failed { Text(L("error.generic")).foregroundStyle(Theme.warn) }
             Box(title: L("profiles.list")) {
-                TableRow(cells: [L("table.name"), L("image.brightness"), L("table.inputs"), L("table.trigger")], header: true)
+                TableRow(cells: [L("table.name"), L("image.brightness"), L("table.inputs"), L("table.zones"), L("table.trigger")], header: true)
                 if model.profiles.isEmpty {
                     Text(L("profiles.empty")).foregroundStyle(Theme.text2).padding(.horizontal, 6).padding(.vertical, 5.5)
                 }
                 ForEach(model.profiles) { p in
                     TableRow(cells: [p.name, brightness(of: p), inputs(of: p),
+                                     p.wide.map { L("layout.\($0.portrait.rawValue)") } ?? L("profiles.unchanged"),
                                      L(p.automatic ? "profiles.trigger.connect" : "profiles.trigger.manual")],
                              current: p.id == profile?.id)
                         .onTapGesture { selected = p.id; deleting = false }
@@ -173,6 +174,11 @@ struct ProfilesView: View {
                        isOn: Binding(get: { profile.image != nil }, set: { model.setIncludesImage(profile, $0) }))
             }
             Sep()
+            Opt(title: L("profiles.wide")) {
+                Switch(label: L("profiles.wide"),
+                       isOn: Binding(get: { profile.wide != nil }, set: { model.setIncludesWide(profile, $0) }))
+            }
+            Sep()
             Opt(title: L("profiles.auto")) {
                 Switch(label: L("profiles.auto"), isOn: Binding(get: { profile.automatic }, set: { model.setAutomatic(profile, $0) }))
             }
@@ -184,8 +190,8 @@ struct ProfilesView: View {
                     }
                     .buttonStyle(Btn())
                     Button(L("profiles.apply")) { model.apply(profile) }.buttonStyle(Btn(primary: true))
-                        .opacity(!plugged || (active && profile.image == nil) ? 0.45 : 1)
-                        .disabled(!plugged || (active && profile.image == nil) || model.countdown != nil)
+                        .opacity(!plugged || (active && profile.image == nil && profile.wide == nil) ? 0.45 : 1)
+                        .disabled(!plugged || (active && profile.image == nil && profile.wide == nil) || model.countdown != nil)
                 }
             }
         }

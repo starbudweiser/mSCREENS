@@ -4,12 +4,13 @@ import mSCREENSCore
 import SwiftUI
 
 enum Page: String, CaseIterable {
-    case disposition, image, menus, profiles, service
+    case disposition, image, wide, menus, profiles, service
     /// Pictogrammes de la maquette.
     var glyph: String {
         switch self {
         case .disposition: "▦"
         case .image: "☀"
+        case .wide: "⇆"
         case .menus: "▤"
         case .profiles: "★"
         case .service: "⚙"
@@ -54,6 +55,7 @@ final class AppModel: ObservableObject {
             Prefs.defaults.set(suspended, forKey: Prefs.suspended)
             updateResync()
             image.suspended = suspended
+            wide.suspended = suspended
             updateKeys()
         }
     }
@@ -68,6 +70,7 @@ final class AppModel: ObservableObject {
 
     let resync = MenuResync()
     let image = ImageController()
+    let wide = WideController()
     private lazy var mediaKeys = MediaKeys { [weak self] screen, key, fine in self?.pressed(key, on: screen, fine: fine) }
     /// Volume d'avant la coupure du son, par écran.
     private var muted: [String: Int] = [:]
@@ -99,6 +102,9 @@ final class AppModel: ObservableObject {
         image.live = live
         image.suspended = suspended
         image.refresh(displays)
+        wide.live = live
+        wide.suspended = suspended
+        wide.screensChanged(displays)
     }
 
     // MARK: Image et son
@@ -111,6 +117,7 @@ final class AppModel: ObservableObject {
         }
         .store(in: &watchers)
         image.startSchedules()
+        wide.start()
         updateKeys()
     }
 
@@ -142,6 +149,8 @@ final class AppModel: ObservableObject {
         reload()
         image.refresh(displays, reset: true)
         image.checkSchedules()
+        wide.woke()
+        wide.screensChanged(displays)
     }
 
     func updateResync() {
@@ -170,6 +179,7 @@ final class AppModel: ObservableObject {
         else { Prefs.defaults.removeObject(forKey: key) }
         let draftBefore = draft
         reload()
+        wide.screensChanged(displays)
         // Les déplacements en cours sont gardés.
         draft = draft.map { d in
             var d = d
@@ -197,6 +207,7 @@ final class AppModel: ObservableObject {
         let before = Set(old.map(\.id))
         reload()
         if displays != old { image.refresh(displays, reset: true) } else { image.applyGamma() }
+        wide.screensChanged(displays)
         resync.force()
         if Set(displays.map(\.id)) != before, countdown == nil,
            let profile = ProfileStore.automatic(in: profiles, for: displays) { apply(profile) }
@@ -216,6 +227,7 @@ final class AppModel: ObservableObject {
             // Une entrée à confirmer sans déplacement : la page qui porte le bandeau s'ouvre.
             if !moves, image.inputCountdown != nil { onOpenWindow?(); page = .image }
         }
+        if let settings = profile.wide { wide.settings = settings }
         objectWillChange.send()
     }
 
@@ -264,7 +276,7 @@ final class AppModel: ObservableObject {
     func addProfile(named name: String) {
         let trimmed = name.trimmingCharacters(in: .whitespaces)
         guard !trimmed.isEmpty else { return }
-        profiles.append(Profile(name: trimmed, arrangement: Arrangement(displays), image: image.snapshot()))
+        profiles.append(Profile(name: trimmed, arrangement: Arrangement(displays), image: image.snapshot(), wide: wide.settings))
         Prefs.defaults.set(profiles.last?.id.uuidString, forKey: "lastProfile")
         save()
     }
@@ -287,6 +299,12 @@ final class AppModel: ObservableObject {
             else if on, Set(p.arrangement.placements.map(\.id)) == screens { p.automatic = false }
             return p
         }
+        save()
+    }
+
+    func setIncludesWide(_ profile: Profile, _ on: Bool) {
+        guard let index = profiles.firstIndex(where: { $0.id == profile.id }) else { return }
+        profiles[index].wide = on ? wide.settings : nil
         save()
     }
 

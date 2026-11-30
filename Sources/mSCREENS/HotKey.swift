@@ -7,9 +7,12 @@ final class HotKey {
     private static var actions: [UInt32: () -> Void] = [:]
     private static var installed = false
     private var reference: EventHotKeyRef?
+    private let id: UInt32
+    private static var next: UInt32 = 1
 
     init(keyCode: UInt32, modifiers: UInt32, action: @escaping () -> Void) {
-        let id = UInt32(Self.actions.count + 1)
+        id = Self.next
+        Self.next += 1
         Self.actions[id] = action
         if !Self.installed {
             var type = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: OSType(kEventHotKeyPressed))
@@ -24,5 +27,11 @@ final class HotKey {
             Self.installed = true
         }
         RegisterEventHotKey(keyCode, modifiers, EventHotKeyID(signature: OSType(0x6D534352), id: id), GetApplicationEventTarget(), 0, &reference)
+    }
+
+    func unregister() {
+        if let reference { UnregisterEventHotKey(reference) }
+        reference = nil
+        Self.actions[id] = nil
     }
 }

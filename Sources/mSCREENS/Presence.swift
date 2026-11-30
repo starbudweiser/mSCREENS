@@ -73,7 +73,7 @@ final class Presence: NSObject, NSWindowDelegate {
 
     private func showPanel() {
         guard let (anchor, screen) = item?.socleAnchor() else { return }
-        let view = PanelView(model: model, image: model.image,
+        let view = PanelView(model: model, image: model.image, wide: model.wide,
                              open: { [weak self] page in self?.closePanel(); self?.open(page) },
                              about: { [weak self] in self?.closePanel(); self?.about() })
         let host = NSHostingView(rootView: view)

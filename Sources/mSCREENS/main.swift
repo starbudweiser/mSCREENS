@@ -70,6 +70,58 @@ enum Headless {
         for (key, value) in saved { Prefs.defaults.set(value, forKey: key) }
     }
 
+    /// Calcul seul, sur les écrans réels, sans déplacer le curseur : d'où l'on arrive en traversant à diverses hauteurs.
+    private static func routes() {
+        let displays = Displays.current()
+        guard let main = displays.first(where: \.isMain),
+              let other = displays.first(where: { $0.x == main.maxX || $0.maxX == main.x }) else { return }
+        let right = other.x == main.maxX
+        let router = CursorRouter(settings: PointerSettings(align: true, slide: true), displays: displays,
+                                  tops: Physical.tops(displays))
+        for share in [0.02, 0.5, 0.98] {
+            var go = router
+            let from = CGPoint(x: Double(right ? main.maxX - 2 : main.x + 1), y: Double(main.y) + Double(main.height) * share)
+            let to = go.move(from: from, dx: right ? 8 : -8, dy: 0)
+            print("passage \(main.name) y=\(Int(from.y)) → \(other.name) y=\(to.map { Int($0.y) } ?? -9999)")
+        }
+        for share in [0.02, 0.98] {
+            var back = router
+            let from = CGPoint(x: Double(right ? other.x + 1 : other.maxX - 2), y: Double(other.y) + Double(other.height) * share)
+            let to = back.move(from: from, dx: right ? -8 : 8, dy: 0)
+            print("retour \(other.name) y=\(Int(from.y)) → \(main.name) y=\(to.map { Int($0.y) } ?? -9999)")
+        }
+        let tap = CursorTap()
+        tap.configure(settings: PointerSettings(), displays: displays, tops: [:])
+        print("interception du curseur possible :", tap.start())
+        tap.stop()
+    }
+
+    /// Range la première fenêtre d'une application d'essai dans des zones, l'envoie sur l'autre écran, puis la remet.
+    static func windowTest(_ bundleID: String) {
+        guard let app = NSRunningApplication.runningApplications(withBundleIdentifier: bundleID).first,
+              let window = Windows.first(of: app.processIdentifier), let start = Windows.frame(window) else {
+            print("aucune fenêtre"); return
+        }
+        let displays = Displays.current().sorted { $0.x < $1.x }, areas = Windows.areas()
+        var settings = WideSettings()
+        settings.portrait = .thirds
+        for display in displays {
+            guard let area = areas[display.id] else { continue }
+            let layout = settings.layout(for: display)
+            let wanted = layout.zones(in: area).last!
+            Windows.setFrame(window, wanted)
+            wait(0.8)
+            let got = Windows.frame(window)
+            print("\(display.name) \(layout.rawValue) : voulu \(wanted) obtenu \(got ?? .zero)")
+            guard let other = displays.first(where: { $0.id != display.id }), let target = areas[other.id], let got else { continue }
+            let moved = Zones.transfer(got, from: area, layout: layout, to: target, layout: settings.layout(for: other))
+            Windows.setFrame(window, moved)
+            wait(0.8)
+            print("  envoi sur \(other.name) : voulu \(moved) obtenu \(Windows.frame(window) ?? .zero)")
+        }
+        Windows.setFrame(window, start)
+    }
+
     static func selfTest() {
         let image = ImageController()
         image.live = false
@@ -77,6 +129,7 @@ enum Headless {
         waitForScreens(image)
         for screen in image.screens { print(describe(screen)) }
         print("surveillance de la saisie :", MediaKeys.allowed)
+        routes()
         for d in Displays.current() {
             print("écran \(d.name) \(d.width)×\(d.height) x=\(d.x) y=\(d.y) \(d.pointsPerInch ?? 0) ppp principal=\(d.isMain)")
         }
@@ -92,6 +145,10 @@ enum Headless {
         waitForScreens(model.image)
         Socle.brand("mSCREENS", color: Theme.brand)
         let main = MainWindow(model: model)
+        // La comparaison avec la maquette se fait à sa taille, même si le pointeur est sur le portrait.
+        if let area = NSScreen.screens.first?.visibleFrame {
+            main.window.setFrame(NSRect(origin: area.origin, size: M.window), display: false)
+        }
         func shoot(_ window: NSWindow, _ name: String) {
             let task = Process()
             task.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
@@ -109,7 +166,7 @@ enum Headless {
                 wait(page == .menus ? 2.5 : 0.8)
                 shoot(main.window, "\(page.rawValue)-\(suffix)")
             }
-            let host = NSHostingView(rootView: PanelView(model: model, image: model.image, open: { _ in }, about: {}))
+            let host = NSHostingView(rootView: PanelView(model: model, image: model.image, wide: model.wide, open: { _ in }, about: {}))
             let panel = NSWindow(contentRect: NSRect(origin: .zero, size: host.fittingSize), styleMask: [.borderless],
                                  backing: .buffered, defer: false)
             panel.isOpaque = false
@@ -124,6 +181,20 @@ enum Headless {
             wait(0.8)
             shoot(about, "a-propos-\(suffix)")
             about.orderOut(nil)
+            if let display = model.displays.first(where: \.isPortrait), let area = Windows.areas()[display.id] {
+                let local = ZoneLayout.thirds.zones(in: CGRect(origin: .zero, size: area.size))
+                let host = NSHostingView(rootView: ZonesOverlayView(zones: local, selected: 2)
+                    .frame(width: area.width, height: area.height))
+                let window = NSWindow(contentRect: NSRect(origin: .zero, size: area.size), styleMask: [.borderless],
+                                      backing: .buffered, defer: false)
+                window.isOpaque = false
+                window.backgroundColor = .clear
+                window.contentView = host
+                window.orderBack(nil)
+                wait(0.6)
+                shoot(window, "zones-\(suffix)")
+                window.orderOut(nil)
+            }
             if let screen = model.image.screens.first {
                 let card = NSHostingView(rootView: IndicatorCard(screen: screen.name, setting: L("image.brightness"), value: 62))
                 let window = NSWindow(contentRect: NSRect(origin: .zero, size: card.fittingSize), styleMask: [.borderless],
@@ -145,6 +216,9 @@ MainActor.assumeIsolated {
     let arguments = CommandLine.arguments
     if arguments.contains("--selftest") { Headless.selfTest(); exit(0) }
     if arguments.contains("--imagetest") { Headless.imageTest(); exit(0) }
+    if let index = arguments.firstIndex(of: "--windowtest"), index + 1 < arguments.count {
+        Headless.windowTest(arguments[index + 1]); exit(0)
+    }
     let app = NSApplication.shared
     if let index = arguments.firstIndex(of: "--capture"), index + 1 < arguments.count {
         app.setActivationPolicy(.accessory)

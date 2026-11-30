@@ -5,6 +5,7 @@ import SwiftUI
 struct PanelView: View {
     @ObservedObject var model: AppModel
     @ObservedObject var image: ImageController
+    @ObservedObject var wide: WideController
     var open: (Page) -> Void
     var about: () -> Void
 
@@ -27,6 +28,8 @@ struct PanelView: View {
                 }
             }
             PanelBox(title: L("panel.quick")) {
+                Opt(title: L("panel.wide")) { Switch(label: L("panel.wide"), isOn: $wide.enabled) }
+                Sep()
                 Opt(title: L("panel.correct")) { Switch(label: L("panel.correct"), isOn: $model.resyncEnabled) }
                 Sep()
                 Opt(title: L("menus.now")) {

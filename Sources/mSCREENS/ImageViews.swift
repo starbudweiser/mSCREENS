@@ -10,6 +10,8 @@ struct SliderRow: View {
     var labelWidth: CGFloat = 110
     var valueWidth: CGFloat = 54
     var padding: CGFloat = 5
+    /// Valeur affichée quand ce n'est pas un pourcentage.
+    var text: String?
     var set: (Int) -> Void
 
     var body: some View {
@@ -18,7 +20,7 @@ struct SliderRow: View {
                 .frame(width: labelWidth, alignment: .leading)
             Track(value: value) { set($0) }
                 .allowsHitTesting(value != nil)
-            Text(value.map { L("percent", $0) } ?? "—").fontWeight(.bold).monospacedDigit().lineLimit(1)
+            Text(text ?? value.map { L("percent", $0) } ?? "—").fontWeight(.bold).monospacedDigit().lineLimit(1)
                 // « 100 % » déborde dans l'écart plutôt que d'être coupé, comme dans la maquette.
                 .fixedSize().frame(width: valueWidth, alignment: .trailing)
         }
@@ -27,7 +29,7 @@ struct SliderRow: View {
         .opacity(value == nil ? 0.45 : 1)
         .accessibilityElement()
         .accessibilityLabel(title)
-        .accessibilityValue(value.map { L("percent", $0) } ?? "")
+        .accessibilityValue(text ?? value.map { L("percent", $0) } ?? "")
         .accessibilityAdjustableAction { direction in
             guard let value else { return }
             set(Percent.clamp(value + (direction == .increment ? 5 : -5)))

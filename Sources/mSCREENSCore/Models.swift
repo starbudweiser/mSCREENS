@@ -67,8 +67,12 @@ public struct Profile: Codable, Equatable, Identifiable, Sendable {
     public var automatic: Bool
     /// Luminosité, contraste, volume, entrées ; nil : le profil ne les touche pas.
     public var image: [ScreenImage]?
+    /// Zones et curseur ; nil : le profil ne les touche pas.
+    public var wide: WideSettings?
 
-    public init(id: UUID = UUID(), name: String, arrangement: Arrangement, automatic: Bool = false, image: [ScreenImage]? = nil) {
+    public init(id: UUID = UUID(), name: String, arrangement: Arrangement, automatic: Bool = false, image: [ScreenImage]? = nil,
+                wide: WideSettings? = nil) {
         self.id = id; self.name = name; self.arrangement = arrangement; self.automatic = automatic; self.image = image
+        self.wide = wide
     }
 }
