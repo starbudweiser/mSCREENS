@@ -1,0 +1,41 @@
+# mSCREENS
+
+🇬🇧 English · 🇫🇷 [Français](#français)
+
+## About
+
+mSCREENS is a macOS app for people who work with several screens, for instance a wide screen next to a portrait one. It is made by Starbudweiser & Claude Code (Anthropic), part of the **DESKTOP MAC TOOLKIT**, MIT license, © 2026 Starbudweiser. Provided as is, without warranty. "About mSCREENS" is in the app menu and in the menu bar icon menu.
+
+It is a companion to [mDESK](https://github.com/starbudweiser/mDESK), which remembers windows and desktop icons. mSCREENS does not do that.
+
+## What it does today
+
+- **Arrangement**: drag the screens to scale, choose the main screen, align them. A change reverts after 15 seconds unless you keep it.
+- **Profiles**: save an arrangement and apply it with one click, or when its screens are connected.
+- **Misplaced menus**: on macOS 27, after the active menu bar changes screen, some icons can be drawn in one place while their app believes they are elsewhere, so their menu opens far away. mSCREENS moves the menu bar briefly to resynchronise them. The Accessibility permission lets it check first and report which icons were off. It cannot close another app's stuck tooltip.
+- **Session service**: starts at login, is relaunched by macOS after a crash, and lives in the menu bar, in the Dock, both or neither.
+- Automatic updates from GitHub releases (signature and notarization checked). French, English, Spanish and Italian.
+
+Planned: brightness, contrast, volume and input over DDC; cursor alignment and window zones for wide plus portrait setups; Dock lock; extra resolutions. Prototype results are in [prototypes/RESULTATS.md](prototypes/RESULTATS.md).
+
+## Build
+
+```bash
+swift test
+./build.sh dev   # development copy in build/, separate identifier and data
+./build.sh       # signs and installs mSCREENS.app
+```
+
+Requires macOS 14 or later. Data: `~/Library/Application Support/mSCREENS/profiles.json`.
+
+## Français
+
+mSCREENS s'adresse à qui travaille avec plusieurs écrans, par exemple un large et un portrait. Il gère la disposition (avec retour automatique au bout de 15 secondes sans confirmation), des profils, la resynchronisation des menus mal placés sous macOS 27 et son lancement en service de session. Il complète mDESK, qui mémorise les fenêtres et les icônes du bureau.
+
+À venir : réglages d'image et de son par DDC, alignement du curseur et zones de fenêtres pour le duo large et portrait, verrou du Dock, résolutions supplémentaires.
+
+## Support / Soutenir
+
+This app is free. If it is useful to you, you can support the project (optional, no reward expected): [GitHub Sponsors](https://github.com/sponsors/starbudweiser).
+
+Cette appli est gratuite. Si elle vous est utile, vous pouvez soutenir le projet (facultatif, sans contrepartie) : [GitHub Sponsors](https://github.com/sponsors/starbudweiser).

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>mSCREENS · Maquettes (comparaison des designs)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--rr:20}
+body{font:13px/1.4 -apple-system,"SF Pro Text",system-ui,sans-serif;background:#0b0b0d;color:#eee;-webkit-font-smoothing:antialiased}
+.top{padding:14px 24px 4px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.top h1{font-size:19px;font-weight:700}.top .s{color:#999}
+.tabs{display:flex;gap:6px;padding:8px 24px;flex-wrap:wrap;align-items:center}
+.tabs button,.seg button{border:0;font:inherit;cursor:pointer;color:#eee}
+.tabs>button{background:#222;padding:7px 15px;border-radius:999px;font-weight:500}
+.tabs>button.on{background:#7dd3fc;color:#08222f}
+.seg{display:inline-flex;background:#222;border-radius:999px;padding:3px}
+.seg button{background:none;padding:4px 13px;border-radius:999px}.seg button.on{background:#444}
+.tools{display:flex;align-items:center;gap:14px;padding:2px 24px 8px;color:#aaa;flex-wrap:wrap}
+.tools input[type=range]{width:200px;accent-color:#7dd3fc}
+.tools output{color:#fff;font-weight:600;min-width:28px}
+.legend{color:#999;padding:0 24px 10px}
+.stage{padding:0 24px 24px;overflow:hidden}
+.scene{width:1560px;display:flex;gap:24px;align-items:flex-start;transform-origin:top left}
+
+.win,.pop{background:var(--bg);color:var(--t);border-radius:var(--rw);box-shadow:var(--sh);overflow:hidden}
+.pop>.h{text-transform:none;font-size:13px}
+.win{width:1180px;height:812px;display:grid;grid-template-columns:200px 1fr;grid-template-rows:auto 1fr}
+.bar{grid-column:1/3;display:flex;align-items:center;gap:12px;padding:11px 16px;border-bottom:var(--bd)}
+.lights{display:flex;gap:7px}.lights i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.lights i:nth-child(2){background:#febc2e}.lights i:nth-child(3){background:#28c840}
+.brand{font-weight:700;font-size:15px;margin-left:8px}.brand b,.m{color:var(--m)}
+.state{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--t2);font-size:12px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent)}
+.btn{background:var(--ctl);color:var(--t);border-radius:var(--rc);padding:5px 11px;font-weight:500;white-space:nowrap;display:inline-block}
+.btn.pri{background:var(--acc);color:var(--onacc)}
+.side{padding:12px;display:flex;flex-direction:column;gap:3px;border-right:var(--bd)}
+.nav{padding:8px 10px;border-radius:var(--rc);display:flex;gap:9px;align-items:center;color:var(--t2)}
+.nav i{width:var(--ni);height:var(--ni);border-radius:var(--rc);display:grid;place-items:center;font-style:normal;background:var(--nib);color:var(--nic);font-size:12px}
+.nav.on{background:var(--ctl);color:var(--t);font-weight:600}
+.h{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--t2);margin-bottom:7px;display:flex;justify-content:space-between;gap:8px}
+.h em{font-style:normal;text-transform:none;letter-spacing:0;font-weight:500}
+.main{padding:var(--gap);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr auto;gap:var(--gap);min-height:0}
+.box{background:var(--card);border:var(--bd);border-radius:var(--rb);padding:var(--pad);box-shadow:var(--shc)}
+.wide{grid-column:1/3}
+.arr{display:grid;grid-template-columns:1fr 240px;gap:14px}
+.canvas{position:relative;height:218px;background:var(--well);border-radius:var(--rc)}
+.scr{position:absolute;border:2px solid var(--s);background:color-mix(in srgb,var(--s) 22%,transparent);border-radius:calc(var(--rc)*.6);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:11.5px;color:var(--t2)}
+.scr b{color:var(--t);font-size:13px}
+.s1{--s:var(--c1);left:26px;top:50px;width:340px;height:142px}
+.s2{--s:var(--c2);left:372px;top:12px;width:117px;height:190px}
+.pass{position:absolute;left:366px;top:50px;width:6px;height:142px;background:var(--ok);border-radius:3px}
+.menu{position:absolute;left:0;right:0;top:0;height:7px;background:var(--s);opacity:.7}
+.dock{position:absolute;bottom:5px;width:110px;height:9px;background:var(--t2);border-radius:var(--rch);opacity:.7}
+.tagc{position:absolute;left:500px;top:100px;font-size:11px;color:var(--t2);width:96px;line-height:1.3}
+.profiles{display:flex;flex-direction:column;gap:6px}
+.prof{display:flex;justify-content:space-between;align-items:center;background:var(--ctl);border-radius:var(--rc);padding:7px 10px}
+.prof small{color:var(--t2)}
+.prof.on{background:var(--acc);color:var(--onacc);font-weight:600}.prof.on small{color:inherit;opacity:.8}
+.sl{display:grid;grid-template-columns:78px 1fr 40px;gap:10px;align-items:center;padding:3.5px 0}
+.sl span:first-child{color:var(--t2)}.sl b{text-align:right}
+.tr{height:var(--th);border-radius:var(--rch);background:var(--ctl);position:relative}
+.tr i{position:absolute;left:0;top:0;bottom:0;width:var(--v);background:var(--c,var(--acc));border-radius:inherit}
+.tr u{position:absolute;left:var(--v);top:50%;width:14px;height:14px;margin:-7px;background:#fff;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.dotc{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px}
+.opt{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:5px 0}
+.opt+.opt{border-top:var(--sep)}
+.opt small{display:block;color:var(--t2);font-size:11.5px}
+.sw{flex:none;width:32px;height:19px;border-radius:var(--rch);background:var(--ctl);position:relative}
+.sw::after{content:"";position:absolute;width:15px;height:15px;top:2px;left:2px;background:#fff;border-radius:var(--rch);box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.sw.on{background:var(--ok)}.sw.on::after{left:15px}
+.zones{display:flex;gap:8px;align-items:center;margin-top:8px;color:var(--t2);font-size:12px}
+.z{width:24px;height:38px;border-radius:calc(var(--rc)*.5);background:var(--ctl);display:grid;gap:2px;padding:2px}
+.z i{background:var(--t2);opacity:.45;border-radius:2px}.z.on{outline:2px solid var(--acc)}.z.on i{background:var(--acc);opacity:1}
+.foot{display:flex;gap:10px;color:var(--t2);font-size:12px;align-items:center;flex-wrap:wrap}
+
+.right{width:332px;display:flex;flex-direction:column;gap:14px}
+.mbar{display:flex;justify-content:flex-end;gap:14px;align-items:center;background:#1b1b1f;border-radius:8px;padding:6px 14px;color:#ddd;font-size:12.5px}
+.mi{display:grid;place-items:center;width:28px;height:21px;border-radius:5px;background:#ffffff2b}
+.mi svg{width:18px;height:16px}
+.pop{padding:var(--pad);display:flex;flex-direction:column;gap:10px}
+.pop .sl{grid-template-columns:62px 1fr 36px}
+.li{display:flex;justify-content:space-between;padding:5px 2px;border-top:var(--sep)}.li span:last-child{color:var(--t2)}
+.caption{color:#999;font-size:12px}
+
+/* 1. Flat Round */
+[data-d=round]{--rw:calc(var(--rr)*1px + 6px);--rb:calc(var(--rr)*1px);--rc:calc(var(--rr)*.6px);--rch:calc(var(--rr)*1px);--m:#38bdf8;--ok:#2fb36a;--warn:#e08a00;--c1:#7c6cff;--c2:#ff7a59;--pad:14px;--gap:12px;--th:7px;--ni:24px;--nib:var(--c);--nic:#fff;--bd:none;--sep:1px solid color-mix(in srgb,var(--t) 8%,transparent);--shc:none;--sh:0 24px 60px rgba(0,0,0,.35)}
+[data-d=round][data-th=sombre]{--bg:#131316;--card:#232327;--ctl:#303036;--well:#1a1a1e;--t:#f5f5f7;--t2:#a0a0a8;--acc:#0a84ff;--onacc:#fff;--ok:#30d158;--warn:#ff9f0a}
+[data-d=round][data-th=clair]{--bg:#f1f1f5;--card:#fff;--ctl:#e8e8ef;--well:#f1f1f5;--t:#1c1c22;--t2:#6b6b78;--acc:#6a5af0;--onacc:#fff;--m:#0284c7;--sh:0 24px 60px rgba(0,0,0,.18)}
+[data-d=round] .side,[data-d=round] .bar{border:0}
+[data-d=round] .nav:nth-child(1) i{--c:#7c6cff}[data-d=round] .nav:nth-child(2) i{--c:#f5a524}[data-d=round] .nav:nth-child(3) i{--c:#2fb36a}[data-d=round] .nav:nth-child(4) i{--c:#ff7a59}[data-d=round] .nav:nth-child(5) i{--c:#19a7ce}[data-d=round] .nav:nth-child(6) i{--c:#e0558a}[data-d=round] .nav:nth-child(7) i{--c:#8b8b96}[data-d=round] .nav:nth-child(8) i{--c:#8b8b96}
+/* 2. Socle standard */
+[data-d=socle]{--rw:8px;--rb:6px;--rc:4px;--rch:4px;--bg:#131316;--card:#1c1c1f;--ctl:#2c2c31;--well:#131316;--t:#f5f5f7;--t2:#98989f;--acc:#0a84ff;--onacc:#fff;--m:#38bdf8;--ok:#30d158;--warn:#ff9f0a;--c1:#0a84ff;--c2:#98989f;--pad:10px;--gap:10px;--th:4px;--ni:18px;--nib:none;--nic:#38bdf8;--bd:1px solid #303035;--sep:1px solid #2a2a2f;--shc:none;--sh:0 20px 50px rgba(0,0,0,.5);font-size:12.5px}
+/* 3. Flat Mat */
+[data-d=mat]{--rw:12px;--rb:12px;--rc:8px;--rch:999px;--m:#d9622b;--c1:#d9622b;--c2:#3f6f8f;--pad:13px;--gap:12px;--th:6px;--ni:22px;--nib:var(--ctl);--nic:var(--t);--shc:none}
+[data-d=mat][data-th=clair]{--bg:#f4f1ec;--card:#fff;--ctl:#ebe6de;--well:#f4f1ec;--t:#26231e;--t2:#7b756a;--acc:#26231e;--onacc:#f4f1ec;--ok:#3f8f5a;--warn:#b7791f;--sh:0 18px 50px rgba(60,40,10,.18);--bd:1px solid #e3ddd2;--sep:1px solid #eee9e0}
+[data-d=mat][data-th=sombre]{--bg:#181715;--card:#232220;--ctl:#33312d;--well:#181715;--t:#f4f1ec;--t2:#a19b90;--acc:#f4f1ec;--onacc:#181715;--m:#f08a52;--c1:#f08a52;--c2:#7db0d1;--ok:#4fae70;--warn:#e0a13c;--sh:0 18px 50px rgba(0,0,0,.5);--bd:1px solid #36332e;--sep:1px solid #302e2a}
+/* 4. Verre */
+[data-d=verre]{--rw:22px;--rb:18px;--rc:12px;--rch:999px;--acc:#0a84ff;--onacc:#fff;--m:#7dd3fc;--ok:#34c759;--warn:#ffb340;--pad:13px;--gap:12px;--th:6px;--ni:22px;--nib:linear-gradient(135deg,#ffffff55,#ffffff18);--nic:var(--t)}
+[data-d=verre][data-th=sombre]{--bg:linear-gradient(135deg,#2a1f5c,#0e4a6b 55%,#14383a);--card:rgba(255,255,255,.10);--ctl:rgba(255,255,255,.15);--well:rgba(0,0,0,.18);--t:#f5f5f7;--t2:rgba(235,235,245,.66);--c1:#b4a7ff;--c2:#7de3d0;--sh:0 30px 70px rgba(0,0,0,.5);--shc:inset 0 1px 0 rgba(255,255,255,.18);--bd:1px solid rgba(255,255,255,.14);--sep:1px solid rgba(255,255,255,.10)}
+[data-d=verre][data-th=clair]{--bg:linear-gradient(135deg,#d9d4ff,#cdeeff 55%,#d6f5e8);--card:rgba(255,255,255,.58);--ctl:rgba(20,30,70,.09);--well:rgba(255,255,255,.45);--t:#1c1c28;--t2:rgba(30,30,50,.64);--m:#0369a1;--c1:#6a5af0;--c2:#0d9488;--sh:0 30px 70px rgba(40,50,100,.25);--shc:inset 0 1px 0 #fff;--bd:1px solid rgba(255,255,255,.75);--sep:1px solid rgba(20,30,70,.08)}
+[data-d=verre] .box{backdrop-filter:blur(24px) saturate(1.4)}
+[data-d=verre] .side{background:rgba(255,255,255,.05)}
+</style></head><body>
+<div class="top"><h1><span style="color:#7dd3fc">m</span>SCREENS · Maquettes</h1><span class="s">Même écran dans les 4 designs, avec tes deux écrans réels, et la forme réduite en barre de menus</span></div>
+<nav class="tabs" id="tabs">
+ <button data-d="round" class="on">Flat Round</button><button data-d="socle">Socle standard</button><button data-d="mat">Flat Mat</button><button data-d="verre">Apple Stephan (verre)</button>
+</nav>
+<div class="tools">
+ <span class="seg" id="seg"><button data-th="sombre" class="on">Sombre</button><button data-th="clair">Clair</button></span>
+ <label class="rad">Arrondis</label><input class="rad" type="range" id="rr" min="0" max="32" value="18"><output class="rad" id="rrv">18</output>
+ <span class="seg rad" id="presets"><button data-v="0">Carré</button><button data-v="10">Doux</button><button data-v="18" class="on">Rond</button><button data-v="30">Très rond</button></span>
+</div>
+<div class="legend" id="legend"></div>
+<div class="stage" id="stage"><div class="scene" id="scene">
+
+<div class="win th" data-d="round" data-th="sombre">
+ <div class="bar"><div class="lights"><i></i><i></i><i></i></div><div class="brand"><b>m</b>SCREENS</div>
+  <div class="state"><span class="dot"></span>Service actif depuis l'ouverture de session · 2 écrans<span class="btn">Réduire en icône</span><span class="btn">⚙</span></div></div>
+ <div class="side">
+  <div class="nav on"><i>▦</i>Disposition</div><div class="nav"><i>☀</i>Image et son</div><div class="nav"><i>◫</i>Fenêtres</div><div class="nav"><i>⇆</i>Large + Portrait</div><div class="nav"><i>▤</i>Menus et Dock</div><div class="nav"><i>★</i>Profils</div><div class="nav"><i>⌘</i>Raccourcis</div><div class="nav"><i>⚙</i>Service</div>
+ </div>
+ <div class="main">
+  <div class="box wide"><div class="h">Disposition des écrans<em>glisser pour déplacer · échelle physique réelle</em></div>
+   <div class="arr">
+    <div class="canvas">
+     <div class="scr s1"><div class="menu"></div><b>BenQ PD3420Q</b>34" · 3440 × 1440 · 60 Hz<br>Principal<div class="dock"></div></div>
+     <div class="pass"></div>
+     <div class="scr s2"><div class="menu"></div><b>Legion 24-15</b>1080 × 1920<br>240 Hz · 90°</div>
+     <div class="tagc"><b style="color:var(--ok)">Passage corrigé</b><br>le curseur sort à la même hauteur réelle</div>
+    </div>
+    <div class="profiles">
+     <div class="prof on">Bureau<small>actif</small></div><div class="prof">Montage vidéo<small>⌃⌥2</small></div><div class="prof">Jeu<small>⌃⌥3</small></div><div class="prof">Soirée<small>21 h</small></div><div class="prof">＋ Enregistrer l'état</div>
+    </div>
+   </div></div>
+
+  <div class="box"><div class="h"><span><span class="dotc" style="background:var(--c1)"></span>BenQ PD3420Q</span><em>DDC/CI</em></div>
+   <div class="sl"><span>Luminosité</span><div class="tr" style="--v:62%"><i></i><u></u></div><b>62 %</b></div>
+   <div class="sl"><span>Contraste</span><div class="tr" style="--v:50%"><i></i><u></u></div><b>50 %</b></div>
+   <div class="sl"><span>Volume</span><div class="tr" style="--v:30%"><i></i><u></u></div><b>30 %</b></div>
+   <div class="pills"><span class="btn pri">USB-C</span><span class="btn">HDMI 1</span><span class="btn">DisplayPort</span><span class="btn">3440 × 1440 ▾</span></div></div>
+  <div class="box"><div class="h"><span><span class="dotc" style="background:var(--c2)"></span>Legion 24-15</span><em>portrait</em></div>
+   <div class="sl"><span>Luminosité</span><div class="tr" style="--v:48%"><i></i><u></u></div><b>48 %</b></div>
+   <div class="sl"><span>Contraste</span><div class="tr" style="--v:50%"><i></i><u></u></div><b>50 %</b></div>
+   <div class="sl"><span>Chaleur</span><div class="tr" style="--v:20%;--c:var(--warn)"><i></i><u></u></div><b>20 %</b></div>
+   <div class="pills"><span class="btn pri">240 Hz</span><span class="btn">120 Hz</span><span class="btn">Rotation 90° ▾</span><span class="btn">Éteindre</span></div></div>
+
+  <div class="box"><div class="h">Duo large + portrait<em>corrections actives</em></div>
+   <div class="opt"><div>Alignement physique du curseur<small>Compense 110 ppp / 92 ppp et les hauteurs différentes</small></div><span class="sw on"></span></div>
+   <div class="opt"><div>Fenêtres adaptées au portrait<small>Moitiés et tiers empilés au lieu de côte à côte</small></div><span class="sw on"></span></div>
+   <div class="opt"><div>Restaurer après veille ou rebranchement<small>Chaque fenêtre revient sur son écran</small></div><span class="sw on"></span></div>
+   <div class="zones"><div class="z on" style="grid-template-rows:1fr 1fr"><i></i><i></i></div><div class="z" style="grid-template-rows:1fr 1fr 1fr"><i></i><i></i><i></i></div><div class="z" style="grid-template-rows:2fr 1fr"><i></i><i></i></div>Zones du portrait</div></div>
+  <div class="box"><div class="h">Menus et Dock<em>problèmes de ta capture</em></div>
+   <div class="opt"><div>Menus ouverts loin de leur icône<small>Détecter et rouvrir sous l'icône (à prototyper)</small></div><span class="sw on"></span></div>
+   <div class="opt"><div>Infobulles restées affichées<small>2 détectées : mSPACES, qNOTES</small></div><span class="btn">Effacer</span></div>
+   <div class="opt"><div>Verrouiller le Dock sur le BenQ<small>Il ne saute plus sur le portrait</small></div><span class="sw on"></span></div>
+   <div class="opt"><div>Barre de menus sur le portrait<small>Masquer les icônes qui débordent</small></div><span class="sw"></span></div></div>
+
+  <div class="foot wide"><span class="dot"></span>Service en arrière-plan · lancement à l'ouverture de session<span class="btn" style="margin-left:auto">Barre de menus</span><span class="btn">Dock</span><span class="btn pri">Les deux</span><span class="btn">Aucune icône</span></div>
+ </div>
+</div>
+
+<div class="right">
+ <div class="mbar"><span>◔ 56 %</span><span class="mi"><svg viewBox="0 0 18 16" fill="none" stroke="#fff" stroke-width="1.6"><rect x="1" y="4" width="10" height="7" rx="1.5"/><rect x="12" y="1" width="5" height="12" rx="1.5"/><path d="M3.5 14h5"/></svg></span><span>Dim. 29 nov. 13:05</span></div>
+ <div class="pop th" data-d="round" data-th="sombre">
+  <div class="h" style="margin:0"><span><span class="m">m</span>SCREENS</span><em>Bureau</em></div>
+  <div class="box"><div class="h"><span><span class="dotc" style="background:var(--c1)"></span>BenQ</span></div>
+   <div class="sl"><span>Lumin.</span><div class="tr" style="--v:62%"><i></i><u></u></div><b>62 %</b></div>
+   <div class="sl"><span>Volume</span><div class="tr" style="--v:30%"><i></i><u></u></div><b>30 %</b></div></div>
+  <div class="box"><div class="h"><span><span class="dotc" style="background:var(--c2)"></span>Legion</span></div>
+   <div class="sl"><span>Lumin.</span><div class="tr" style="--v:48%"><i></i><u></u></div><b>48 %</b></div></div>
+  <div class="pills" style="margin:0"><span class="btn pri">Bureau</span><span class="btn">Montage</span><span class="btn">Jeu</span><span class="btn">Soirée</span></div>
+  <div class="box"><div class="opt"><div>Corrections large + portrait</div><span class="sw on"></span></div><div class="opt"><div>Ranger les fenêtres</div><span class="btn">⌃⌥R</span></div></div>
+  <div><div class="li"><span>Ouvrir mSCREENS</span><span>⌘O</span></div><div class="li"><span>Réglages…</span><span>⌘,</span></div><div class="li"><span>Suspendre le service</span><span></span></div><div class="li"><span>Quitter mSCREENS</span><span>⌘Q</span></div></div>
+ </div>
+ <div class="caption">Forme réduite : fenêtre fermée, le service continue et ce panneau s'ouvre sous l'icône.</div>
+</div>
+</div></div>
+<script>
+const $=s=>document.querySelectorAll(s),th=$('.th'),rr=document.getElementById('rr'),rrv=document.getElementById('rrv');
+const L={round:'Flat Round : mat, arrondi, coloré, clair ou sombre, arrondis réglables.',
+socle:'Socle standard : sombre, plat, dense, coins presque droits, un seul accent bleu.',
+mat:'Flat Mat : crème ou charbon, aplats sobres, bordures fines (style SOCiALS).',
+verre:'Design Apple Stephan : cartes en verre translucide sur fond dégradé.'};
+function theme(t){th.forEach(e=>e.dataset.th=t);$('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.th===t))}
+function set(d){th.forEach(e=>e.dataset.d=d);$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.d===d));$('.rad').forEach(e=>e.style.display=d==='round'?'':'none');document.getElementById('seg').style.display=d==='socle'?'none':'';theme(d==='socle'?'sombre':d==='mat'?'clair':'sombre');document.getElementById('legend').textContent=L[d]}
+function rad(v){th.forEach(e=>e.style.setProperty('--rr',v));rr.value=v;rrv.textContent=v;$('#presets button').forEach(b=>b.classList.toggle('on',+b.dataset.v===+v))}
+function fit(){const s=document.getElementById('scene'),st=document.getElementById('stage'),k=Math.min(1,(innerWidth-48)/1560);s.style.transform=`scale(${k})`;st.style.height=(s.offsetHeight*k+24)+'px'}
+$('#tabs button').forEach(b=>b.onclick=()=>{set(b.dataset.d);fit()});
+$('#seg button').forEach(b=>b.onclick=()=>theme(b.dataset.th));
+$('#presets button').forEach(b=>b.onclick=()=>rad(b.dataset.v));rr.oninput=()=>rad(rr.value);
+onresize=fit;set(location.hash.slice(1)||'round');rad(18);fit();
+</script></body></html>

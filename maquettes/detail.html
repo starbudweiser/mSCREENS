@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>mSCREENS · Maquettes détaillées (Flat Mat)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:13px/1.4 -apple-system,"SF Pro Text",system-ui,sans-serif;background:#0b0b0d;color:#eee;-webkit-font-smoothing:antialiased}
+.top{padding:12px 24px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.top h1{font-size:18px}.top span{color:#999}
+.top .seg{display:inline-flex;background:#222;border-radius:999px;padding:3px}
+.top button{border:0;background:none;color:#eee;font:inherit;padding:4px 13px;border-radius:999px;cursor:pointer}.top button.on{background:#444}
+.stage{padding:0 24px 24px;overflow:hidden}.scene{width:1100px;transform-origin:top left}
+[data-th=clair]{--bg:#f4f1ec;--card:#fff;--ctl:#ebe6de;--t:#26231e;--t2:#7b756a;--acc:#26231e;--onacc:#f4f1ec;--m:#d9622b;--c1:#d9622b;--c2:#3f6f8f;--ok:#3f8f5a;--warn:#a76d12;--bd:#e3ddd2;--sep:#eee9e0}
+[data-th=sombre]{--bg:#181715;--card:#232220;--ctl:#33312d;--t:#f4f1ec;--t2:#a19b90;--acc:#f4f1ec;--onacc:#181715;--m:#f08a52;--c1:#f08a52;--c2:#7db0d1;--ok:#4fae70;--warn:#e0a13c;--bd:#36332e;--sep:#302e2a}
+.win{width:1100px;height:740px;display:grid;grid-template-columns:196px 1fr;grid-template-rows:49px 1fr;overflow:hidden;background:var(--bg);color:var(--t);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.bar{grid-column:1/3;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--bd)}
+.lights{display:flex;gap:7px}.lights i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.lights i:nth-child(2){background:#febc2e}.lights i:nth-child(3){background:#28c840}
+.brand{font-weight:700;font-size:15px;margin-left:8px}.m{color:var(--m)}
+.state{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--t2);font-size:12px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block}
+.side{padding:12px;display:flex;flex-direction:column;gap:3px;border-right:1px solid var(--bd)}
+.nav{padding:7px 9px;border-radius:8px;display:flex;gap:9px;align-items:center;color:var(--t2);cursor:pointer}
+.nav i{width:22px;height:22px;border-radius:8px;display:grid;place-items:center;font-style:normal;background:var(--ctl);color:var(--t);font-size:12px}
+.nav.on{background:var(--ctl);color:var(--t);font-weight:600}.nav.on i{background:var(--card)}
+.side .foot{margin-top:auto;color:var(--t2);font-size:11.5px;padding:6px}
+.main{padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start;overflow:auto}
+.title{grid-column:1/3;display:flex;align-items:baseline;gap:12px}.title h2{font-size:19px}.title span{color:var(--t2)}.title .btn{margin-left:auto}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:13px;min-width:0}
+.wide{grid-column:1/3}
+.h{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--t2);margin-bottom:7px;display:flex;justify-content:space-between;gap:8px}
+.h em{font-style:normal;text-transform:none;letter-spacing:0;font-weight:500}
+.btn{background:var(--ctl);color:var(--t);border-radius:8px;padding:5px 11px;font-weight:500;white-space:nowrap;display:inline-block}.pri{background:var(--acc);color:var(--onacc)}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.opt{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:4.5px 0}.pop .box{padding:9px}.pop .sl{padding:2px 0}.opt+.opt{border-top:1px solid var(--sep)}
+.opt small{display:block;color:var(--t2);font-size:11.5px}
+.sw{flex:none;width:32px;height:19px;border-radius:999px;background:var(--ctl);position:relative}
+.sw::after{content:"";position:absolute;width:15px;height:15px;top:2px;left:2px;background:#fff;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.sw.on{background:var(--ok)}.sw.on::after{left:15px}
+.sl{display:grid;grid-template-columns:110px 1fr 54px;gap:10px;align-items:center;padding:5px 0}.sl>span{color:var(--t2)}.sl b{text-align:right}
+.tr{height:6px;border-radius:999px;background:var(--ctl);position:relative}
+.tr i{position:absolute;left:0;top:0;bottom:0;width:var(--v);background:var(--acc);border-radius:inherit}
+.tr u{position:absolute;left:var(--v);top:50%;width:14px;height:14px;margin:-7px;background:#fff;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:5.5px 6px;border-top:1px solid var(--sep)}th{color:var(--t2);font-size:11px;font-weight:600;border:0}
+tr.cur td{background:var(--ctl);font-weight:600}
+.tag{font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--ctl);color:var(--t2)}
+.tag.ok{color:var(--ok)}.tag.warn{color:var(--warn)}
+.sq{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px}
+.canvas{position:relative;height:300px;background:var(--bg);border-radius:8px}
+.scr{position:absolute;border:2px solid var(--s);background:color-mix(in srgb,var(--s) 20%,transparent);border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:11.5px;color:var(--t2)}.scr b{color:var(--t);font-size:13px}
+.a{--s:var(--c1)}.b{--s:var(--c2)}
+.edge{position:absolute;width:6px;border-radius:3px;background:var(--ok)}
+.zones{display:flex;gap:14px;flex-wrap:wrap}
+.zone{text-align:center;color:var(--t2);font-size:11.5px}
+.z{width:52px;height:92px;border-radius:8px;background:var(--ctl);display:grid;gap:3px;padding:3px;margin:0 auto 5px}
+.z.l{width:150px;height:63px}
+.z i{background:var(--t2);opacity:.35;border-radius:4px}.zone.on .z{outline:2px solid var(--acc)}.zone.on .z i{opacity:.8;background:var(--c2)}
+.note{grid-column:1/3;color:var(--t2);font-size:12px;border:1px dashed var(--bd);border-radius:12px;padding:9px 13px}
+.popwrap{grid-column:1/3;display:flex;gap:24px;align-items:flex-start}
+.mbar{display:flex;justify-content:flex-end;gap:14px;align-items:center;background:#1b1b1f;border-radius:8px;padding:6px 14px;color:#fff}
+.mi{display:grid;place-items:center;width:28px;height:21px;border-radius:5px;background:#ffffff2b}
+.pop{width:320px;display:flex;flex-direction:column;gap:10px;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.pop .sl{grid-template-columns:62px 1fr 36px}
+</style></head><body>
+<div class="top"><h1><span style="color:#f08a52">m</span>SCREENS · Maquettes détaillées</h1><span>Flat Mat · clique les rubriques de la barre latérale</span>
+<span class="seg" id="seg"><button data-th="clair" class="on">Clair</button><button data-th="sombre">Sombre</button></span></div>
+<div class="stage" id="stage"><div class="scene" id="scene"><div class="win" id="win" data-th="clair">
+<div class="bar"><div class="lights"><i></i><i></i><i></i></div><div class="brand"><span class="m">m</span>SCREENS</div><div class="state"><span class="dot"></span>Service actif · 2 écrans<span class="btn">Réduire en icône</span></div></div>
+<div class="side" id="side"></div><div class="main" id="main"></div>
+</div></div></div>
+<script>
+const box=(t,e,b,c='')=>`<div class="box ${c}"><div class="h"><span>${t}</span><em>${e||''}</em></div>${b}</div>`;
+const opt=(t,s,on,btn)=>`<div class="opt"><div>${t}${s?`<small>${s}</small>`:''}</div>${btn?`<span class="btn">${btn}</span>`:`<span class="sw ${on?'on':''}"></span>`}</div>`;
+const sl=(l,v,txt)=>`<div class="sl"><span>${l}</span><div class="tr" style="--v:${v}%"><i></i><u></u></div><b>${txt||v+' %'}</b></div>`;
+const pills=(a,on=0)=>`<div class="pills">${a.map((x,i)=>`<span class="btn ${i===on?'pri':''}">${x}</span>`).join('')}</div>`;
+const A='<span class="sq" style="background:var(--c1)"></span>BenQ PD3420Q',B='<span class="sq" style="background:var(--c2)"></span>Legion 24-15';
+const title=(t,s,b)=>`<div class="title"><h2>${t}</h2><span>${s}</span>${b?`<span class="btn pri">${b}</span>`:''}</div>`;
+const note=t=>`<div class="note">${t}</div>`;
+const zone=(n,css,k,on,l='')=>`<div class="zone ${on?'on':''}"><div class="z ${l}" style="${css}">${'<i></i>'.repeat(k)}</div>${n}</div>`;
+const P=[
+['▦','Disposition',()=>title('Disposition','Positions, écran principal, échelle réelle','Appliquer')+
+ box('Écrans','glisser pour déplacer',`<div class="canvas"><div class="scr a" style="left:150px;top:70px;width:430px;height:180px"><b>BenQ PD3420Q</b>34" · 3440 × 1440 · 60 Hz<br>Principal</div><div class="scr b" style="left:588px;top:47px;width:135px;height:240px"><b>Legion 24-15</b>1080 × 1920<br>240 Hz · 90°</div><div class="edge" style="left:581px;top:70px;height:180px"></div></div>`,'wide')+
+ box(A,'principal',opt('Position','x 0 · y 0',0,'Modifier')+opt('Dimensions réelles','80,2 × 33,9 cm · 109 ppp',0,'Calibrer'))+
+ box(B,'à droite',opt('Position','x 3440 · y -184',0,'Modifier')+opt('Dimensions réelles','28,9 × 53,0 cm · 95 ppp',0,'Calibrer'))+
+ box('Alignement rapide','',pills(['Centrer selon la taille réelle','Aligner les bas','Aligner les hauts','Inverser gauche / droite']),'wide')],
+['☀','Image et son',()=>title('Image et son','Réglages matériels par DDC/CI, repli logiciel sinon')+
+ [[A,62,50,30,['USB-C','HDMI 1','DisplayPort']],[B,48,50,0,['DisplayPort','HDMI']]].map(s=>box(s[0],'<span class="tag warn">DDC à vérifier</span>',sl('Luminosité',s[1])+sl('Contraste',s[2])+sl('Volume',s[3])+sl('Sous le minimum',0)+sl('Chaleur',20)+'<div class="h" style="margin-top:8px">Entrée vidéo</div>'+pills(s[4]))).join('')+
+ box('Synchronisation','',opt('Lier la luminosité des deux écrans','Écart conservé : -14 %',1)+opt('Touches de luminosité et de volume du clavier','Agissent sur l\'écran où se trouve le curseur',1)+opt('Indicateur à l\'écran lors d\'un réglage','',1),'wide')+
+ box('Horaires','',opt('21 h 00 → Soirée','Luminosité 30 %, chaleur 45 %',1)+opt('08 h 00 → Journée','Luminosité 62 %, chaleur 0 %',1),'wide')],
+['◱','Résolutions',()=>title('Résolutions','Modes, fréquences, rotation, écrans virtuels')+
+ box(A,'',`<table><tr><th>Résolution</th><th>Fréquence</th><th></th></tr><tr class="cur"><td>3440 × 1440</td><td>60 Hz</td><td>native</td></tr><tr><td>2752 × 1152</td><td>60 Hz</td><td><span class="tag ok">HiDPI</span></td></tr><tr><td>2560 × 1080</td><td>60 Hz</td><td><span class="tag ok">HiDPI</span></td></tr><tr><td>1720 × 720</td><td>60 Hz</td><td><span class="tag ok">HiDPI</span></td></tr></table>`)+
+ box(B,'',`<table><tr><th>Résolution</th><th>Fréquence</th><th></th></tr><tr class="cur"><td>1080 × 1920</td><td>240 Hz</td><td>native</td></tr><tr><td>1080 × 1920</td><td>120 Hz</td><td></td></tr><tr><td>900 × 1600</td><td>240 Hz</td><td></td></tr><tr><td>720 × 1280</td><td>240 Hz</td><td><span class="tag ok">HiDPI</span></td></tr></table>`)+
+ box('Rotation du Legion','',pills(['0°','90°','180°','270°'],1)+opt('Confirmation obligatoire','Retour automatique après 15 s sans réponse',1))+
+ box('HiDPI sur écran non Retina','',opt('Activer les modes HiDPI supplémentaires','Via un écran virtuel miroir (à prototyper)',0))+
+ box('Écrans virtuels et extinction','',opt('Créer un écran virtuel','Partage d\'écran, capture à taille fixe',0,'Créer…')+opt('Éteindre le Legion sans le débrancher','Les fenêtres reviennent sur le BenQ',0,'Éteindre'),'wide')],
+['⇆','Large + Portrait',()=>title('Large + Portrait','Corriger le passage et ranger les fenêtres')+
+ box('Passage du curseur','taille physique',`<div class="canvas" style="height:190px"><div class="scr a" style="left:40px;top:40px;width:240px;height:105px"><b>Large</b>33,9 cm</div><div class="scr b" style="left:288px;top:10px;width:90px;height:165px"><b>Portrait</b>53 cm</div><div class="edge" style="left:281px;top:40px;height:105px"></div></div>`+opt('Alignement physique du curseur','Même hauteur réelle de part et d\'autre',1)+opt('Zones hors passage','Haut et bas du portrait : glisser vers le bord proche',1)+opt('Résistance au bord','Évite de passer sur le portrait par mégarde',0)+sl('Seuil',35,'35 px'))+
+ box('Zones du portrait','empilées',`<div class="zones">${zone('Moitiés','grid-template-rows:1fr 1fr',2,1)}${zone('Tiers','grid-template-rows:1fr 1fr 1fr',3)}${zone('2/3 + 1/3','grid-template-rows:2fr 1fr',2)}${zone('Plein','',1)}</div><div class="h" style="margin-top:14px">Zones du large</div><div class="zones">${zone('Tiers','grid-template-columns:1fr 1fr 1fr',3,1,'l')}${zone('1/4 · 1/2 · 1/4','grid-template-columns:1fr 2fr 1fr',3,0,'l')}</div>`+opt('Aimanter en glissant une fenêtre','Les zones suivent l\'orientation de l\'écran',1)+opt('Envoyer sur l\'autre écran et adapter la zone','⌃⌥→',1))+
+ box('Règles par application','à l\'ouverture',`<table><tr><th>Application</th><th>Écran</th><th>Zone</th></tr><tr><td>Terminal</td><td>Legion</td><td>Tiers bas</td></tr><tr><td>Discord</td><td>Legion</td><td>Tiers haut</td></tr><tr><td>DaVinci Resolve</td><td>BenQ</td><td>Plein</td></tr></table>`,'wide')+
+ note('Complément de <b><span class="m">m</span>DESK</b> : mSCREENS place les fenêtres en direct (zones, règles). Mémoriser et restaurer les fenêtres et les icônes du bureau reste le rôle de mDESK.')],
+['▤','Menus et Dock',()=>title('Menus et Dock','Les problèmes de ta capture et le comportement multi-écrans')+
+ box('Menus ouverts loin de leur icône','<span class="tag warn">à prototyper</span>',opt('Surveiller l\'ouverture des menus','Écart mesuré aujourd\'hui : environ 950 points',1)+opt('Corriger automatiquement','Refermer puis rouvrir sous l\'icône, si macOS le permet',1)+`<table><tr><th>Application</th><th>Écart</th><th>Dernier</th></tr><tr><td>wCLAUDE</td><td>950 pt</td><td>13:05</td></tr></table>`)+
+ box('Infobulles restées affichées','<span class="tag warn">2 détectées</span>',opt('mSPACES','« Cmd + glisser pour déplacer »',0,'Effacer')+opt('qNOTES','« Notes rapides »',0,'Effacer')+opt('Effacer automatiquement','Au-delà de 8 s, curseur ailleurs',1))+
+ box('Dock','',opt('Verrouiller le Dock sur le BenQ','Il ne se déplace plus sur le portrait',1)+opt('Autoriser le déplacement avec ⌥','',1))+
+ box('Barre de menus','',opt('Signaler les icônes masquées faute de place','Surtout sur le portrait (1080 pt)',1)+opt('Raccourci « icônes masquées »','Liste sous l\'icône de mSCREENS',0))],
+['★','Profils',()=>title('Profils','Un ensemble de réglages d\'écrans appliqué d\'un geste','Enregistrer l\'état actuel')+
+ box('Mes profils','',`<table><tr><th>Nom</th><th>Luminosité</th><th>Entrées</th><th>Zones</th><th>Déclencheur</th></tr><tr class="cur"><td>Bureau</td><td>62 / 48</td><td>USB-C · DP</td><td>Moitiés</td><td>2 écrans branchés</td></tr><tr><td>Montage vidéo</td><td>55 / 40</td><td>USB-C · DP</td><td>2/3 + 1/3</td><td>⌃⌥2 · ouverture de Resolve</td></tr><tr><td>Jeu</td><td>80 / éteint</td><td>USB-C</td><td>aucune</td><td>⌃⌥3</td></tr><tr><td>Soirée</td><td>30 / 25</td><td>inchangé</td><td>Moitiés</td><td>21 h 00</td></tr></table>`,'wide')+
+ box('Contenu du profil « Bureau »','',['Disposition et écran principal','Résolutions, fréquences, rotation','Luminosité, contraste, volume, entrées','Zones, curseur, Dock'].map(x=>opt(x,'',1)).join(''),'wide')+
+ note('Les profils ne mémorisent ni fenêtres ni icônes : quand un profil change la disposition, <b><span class="m">m</span>DESK</b> détecte le changement et restaure les siennes, si tu as activé cette option.')],
+['⚙','Service',()=>title('Service et réglages','Présence, lancement, autorisations')+
+ box('Service','<span class="tag ok">actif</span>',opt('Lancer à l\'ouverture de session','Agent système enregistré auprès de macOS',1)+opt('Relancer en cas d\'arrêt inattendu','',1)+opt('Fermer la fenêtre réduit en icône','Le service continue',1)+opt('Suspendre toutes les corrections','⌃⌥⎋ en cas de gêne',0))+
+ box('Présence','',pills(['Barre de menus','Dock','Les deux','Aucune icône'],0)+'<div style="color:var(--t2);font-size:11.5px;margin-top:8px">Sans icône : relancer mSCREENS rouvre la fenêtre.</div>')+
+ box('Autorisations macOS','',opt('Accessibilité','Curseur, zones, menus, Dock',0,'<span class="tag ok">accordée</span>')+opt('Surveillance de la saisie','Touches de luminosité et de volume',0,'Ouvrir…'))+
+ box('Mises à jour','version 1.0',opt('Installer automatiquement','Recherche quotidienne, signature vérifiée',1)+opt('Rechercher maintenant','',0,'Vérifier'))],
+['◉','Icône réduite',()=>title('Icône réduite','Barre de menus, silhouette monochrome')+
+ `<div class="popwrap"><div style="display:flex;flex-direction:column;gap:10px"><div class="mbar"><span>56 %</span><span class="mi"><svg width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="#fff" stroke-width="1.6"><rect x="1" y="4" width="10" height="7" rx="1.5"/><rect x="12" y="1" width="5" height="12" rx="1.5"/><path d="M3.5 14h5"/></svg></span><span>13:05</span></div><div class="pop">${box(A,'',sl('Lumin.',62)+sl('Volume',30))}${box(B,'',sl('Lumin.',48))}${pills(['Bureau','Montage','Jeu','Soirée'])}${box('Rapide','',opt('Corrections large + portrait','',1)+opt('Effacer les infobulles','',0,'Effacer'))}${box('','',opt('Ouvrir mSCREENS','',0,'⌘O')+opt('Suspendre le service','',0,'⏸')+opt('À propos de mSCREENS','',0,'ⓘ')+opt('Quitter mSCREENS','',0,'⌘Q'))}</div></div><div style="color:var(--t2);max-width:300px">Le panneau s'ouvre toujours sous l'icône, sur l'écran où tu cliques. mSCREENS le positionne lui-même, sans <code>statusItem.menu</code>.</div></div>`]];
+const side=document.getElementById('side'),main=document.getElementById('main'),win=document.getElementById('win');
+side.innerHTML=P.map((p,i)=>`<div class="nav" data-i="${i}"><i>${p[0]}</i>${p[1]}</div>`).join('')+'<div class="foot"><span class="dot"></span> Profil : Bureau</div>';
+function go(i){main.innerHTML=P[i][2]();main.scrollTop=0;side.querySelectorAll('.nav').forEach(n=>n.classList.toggle('on',+n.dataset.i===i))}
+side.onclick=e=>{const n=e.target.closest('.nav');if(n)go(+n.dataset.i)};
+document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{win.dataset.th=b.dataset.th;document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x===b))});
+function fit(){const s=document.getElementById('scene'),k=Math.min(1,(innerWidth-48)/1100);s.style.transform=`scale(${k})`;document.getElementById('stage').style.height=(740*k+24)+'px'}
+onresize=fit;go(0);fit();
+</script></body></html>

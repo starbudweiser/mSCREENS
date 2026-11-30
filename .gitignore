@@ -1,0 +1,8 @@
+.build/
+build/
+dist/
+.DS_Store
+Icon?
+*.app
+PASSATION_*.md
+.claude/
