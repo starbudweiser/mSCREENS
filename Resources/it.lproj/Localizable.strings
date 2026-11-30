@@ -8,11 +8,6 @@
 "about.tagline" = "Gestisce più schermi: disposizione, profili e menu della barra.";
 "about.version" = "Versione %@ (%@)";
 "about.version.short" = "versione %@";
-"align.bottom" = "Allinea in basso";
-"align.center" = "Centra in base alle dimensioni reali";
-"align.swapSides" = "Inverti sinistra / destra";
-"align.title" = "Allineamento rapido";
-"align.top" = "Allinea in alto";
 "calibrate.height" = "Altezza (cm)";
 "calibrate.help" = "Misura il pannello con un righello se le dimensioni indicate sono errate.";
 "calibrate.reset" = "Ripristina";

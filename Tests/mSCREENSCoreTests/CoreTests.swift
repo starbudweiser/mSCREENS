@@ -15,13 +15,6 @@ private let tall = DisplayInfo(id: "B", name: "Legion", x: 3440, y: -184, width:
         #expect(tall.isPortrait && !wide.isPortrait)
     }
 
-    @Test func quickAlignments() {
-        #expect(Geometry.align([wide, tall], .top)[1].y == 0)
-        #expect(Geometry.align([wide, tall], .bottom)[1].y == -480)
-        #expect(Geometry.align([wide, tall], .center)[1].y == -240)
-        #expect(Geometry.align([wide, tall], .swapSides)[1].x == -1080)
-    }
-
     @Test func settingMainKeepsRelativePositions() {
         let result = Geometry.setMain([wide, tall], id: "B")
         #expect(result[1].x == 0 && result[1].y == 0 && result[1].isMain)
@@ -70,7 +63,8 @@ private let tall = DisplayInfo(id: "B", name: "Legion", x: 3440, y: -184, width:
     }
 
     @Test func automaticProfileOnlyWhenScreensMatchAndDiffer() {
-        let swapped = Geometry.align([wide, tall], .swapSides)
+        var swapped = [wide, tall]
+        swapped[1].x = -tall.width
         let profile = Profile(name: "Gauche", arrangement: Arrangement(swapped), automatic: true)
         #expect(ProfileStore.automatic(in: [profile], for: [wide, tall]) == profile)
         #expect(ProfileStore.automatic(in: [profile], for: swapped) == nil)

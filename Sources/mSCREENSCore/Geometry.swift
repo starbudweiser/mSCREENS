@@ -1,28 +1,6 @@
 import Foundation
 
-public enum QuickAlignment: String, CaseIterable, Sendable {
-    /// Centres à la même hauteur : le meilleur décalage unique entre deux écrans de tailles réelles différentes.
-    case center, bottom, top, swapSides
-}
-
 public enum Geometry {
-    /// Déplace les écrans secondaires par rapport à l'écran principal.
-    public static func align(_ displays: [DisplayInfo], _ mode: QuickAlignment) -> [DisplayInfo] {
-        guard let main = displays.first(where: \.isMain) else { return displays }
-        return displays.map { display in
-            guard !display.isMain else { return display }
-            var d = display
-            switch mode {
-            case .top: d.y = main.y
-            case .bottom: d.y = main.maxY - d.height
-            case .center: d.y = main.y + (main.height - d.height) / 2
-            case .swapSides:
-                if d.x >= main.maxX { d.x = main.x - d.width } else if d.maxX <= main.x { d.x = main.maxX }
-            }
-            return d
-        }
-    }
-
     /// Fait de `id` l'écran principal : il passe à l'origine, les autres gardent leur position relative.
     public static func setMain(_ displays: [DisplayInfo], id: String) -> [DisplayInfo] {
         guard let target = displays.first(where: { $0.id == id }) else { return displays }

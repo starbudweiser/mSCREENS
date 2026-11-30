@@ -79,8 +79,7 @@ const P=[
 ['▦','Disposition',()=>title('Disposition','Positions, écran principal, échelle réelle','Appliquer')+
  box('Écrans','glisser pour déplacer',`<div class="canvas"><div class="scr a" style="left:150px;top:70px;width:430px;height:180px"><b>BenQ PD3420Q</b>34" · 3440 × 1440 · 60 Hz<br>Principal</div><div class="scr b" style="left:588px;top:47px;width:135px;height:240px"><b>Legion 24-15</b>1080 × 1920<br>240 Hz · 90°</div><div class="edge" style="left:581px;top:70px;height:180px"></div></div>`,'wide')+
  box(A,'principal',opt('Position','x 0 · y 0',0,'Modifier')+opt('Dimensions réelles','80,2 × 33,9 cm · 109 ppp',0,'Calibrer'))+
- box(B,'à droite',opt('Position','x 3440 · y -184',0,'Modifier')+opt('Dimensions réelles','28,9 × 53,0 cm · 95 ppp',0,'Calibrer'))+
- box('Alignement rapide','',pills(['Centrer selon la taille réelle','Aligner les bas','Aligner les hauts','Inverser gauche / droite']),'wide')],
+ box(B,'à droite',opt('Position','x 3440 · y -184',0,'Modifier')+opt('Dimensions réelles','28,9 × 53,0 cm · 95 ppp',0,'Calibrer'))],
 ['☀','Image et son',()=>title('Image et son','Réglages matériels par DDC/CI, repli logiciel sinon')+
  [[A,62,50,30,['USB-C','HDMI 1','DisplayPort']],[B,48,50,0,['DisplayPort','HDMI']]].map(s=>box(s[0],'<span class="tag warn">DDC à vérifier</span>',sl('Luminosité',s[1])+sl('Contraste',s[2])+sl('Volume',s[3])+sl('Sous le minimum',0)+sl('Chaleur',20)+'<div class="h" style="margin-top:8px">Entrée vidéo</div>'+pills(s[4]))).join('')+
  box('Synchronisation','',opt('Lier la luminosité des deux écrans','Écart conservé : -14 %',1)+opt('Touches de luminosité et de volume du clavier','Agissent sur l\'écran où se trouve le curseur',1)+opt('Indicateur à l\'écran lors d\'un réglage','',1),'wide')+

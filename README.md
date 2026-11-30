@@ -10,7 +10,7 @@ It is a companion to [mDESK](https://github.com/starbudweiser/mDESK), which reme
 
 ## What it does today
 
-- **Arrangement**: drag the screens to scale, choose the main screen, align them. A change reverts after 15 seconds unless you keep it.
+- **Arrangement**: drag the screens to scale (they snap to each other's edges and centre), choose the main screen. A change reverts after 15 seconds unless you keep it.
 - **Profiles**: save an arrangement and apply it with one click, or when its screens are connected.
 - **Misplaced menus**: on macOS 27, after the active menu bar changes screen, some icons can be drawn in one place while their app believes they are elsewhere, so their menu opens far away. mSCREENS moves the menu bar briefly to resynchronise them. The Accessibility permission lets it check first and report which icons were off. It cannot close another app's stuck tooltip.
 - **Session service**: starts at login, is relaunched by macOS after a crash, and lives in the menu bar, in the Dock, both or neither.

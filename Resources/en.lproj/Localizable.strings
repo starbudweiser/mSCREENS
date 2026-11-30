@@ -8,11 +8,6 @@
 "about.tagline" = "Manages multiple screens: arrangement, profiles and menu bar menus.";
 "about.version" = "Version %@ (%@)";
 "about.version.short" = "version %@";
-"align.bottom" = "Align bottoms";
-"align.center" = "Center by physical size";
-"align.swapSides" = "Swap left / right";
-"align.title" = "Quick alignment";
-"align.top" = "Align tops";
 "calibrate.height" = "Height (cm)";
 "calibrate.help" = "Measure the panel with a ruler if the reported size is wrong.";
 "calibrate.reset" = "Reset";

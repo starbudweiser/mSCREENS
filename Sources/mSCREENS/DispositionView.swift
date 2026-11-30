@@ -22,16 +22,6 @@ struct DispositionView: View {
                 if model.failed { Text(L("error.generic")).font(.system(size: 12)).foregroundStyle(Theme.warn).padding(.top, 6) }
             }
             cards
-            if model.draft.count > 1 {
-                Box(title: L("align.title")) {
-                    HStack(spacing: 6) {
-                        ForEach(Array(QuickAlignment.allCases.enumerated()), id: \.element) { index, mode in
-                            Button(L("align.\(mode.rawValue)")) { model.draft = Geometry.align(model.draft, mode) }
-                                .buttonStyle(Btn(primary: index == 0))
-                        }
-                    }
-                }
-            }
         }
     }
 

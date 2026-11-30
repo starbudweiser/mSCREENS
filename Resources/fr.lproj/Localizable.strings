@@ -8,11 +8,6 @@
 "about.tagline" = "Gère plusieurs écrans : disposition, profils et menus de la barre de menus.";
 "about.version" = "Version %@ (%@)";
 "about.version.short" = "version %@";
-"align.bottom" = "Aligner les bas";
-"align.center" = "Centrer selon la taille réelle";
-"align.swapSides" = "Inverser gauche / droite";
-"align.title" = "Alignement rapide";
-"align.top" = "Aligner les hauts";
 "calibrate.height" = "Hauteur (cm)";
 "calibrate.help" = "Mesurez la dalle à la règle si les dimensions annoncées sont fausses.";
 "calibrate.reset" = "Rétablir";
