@@ -81,7 +81,7 @@ T = {
     "about.version": ("Version %@ (%@)", "Version %@ (%@)", "Versión %@ (%@)", "Versione %@ (%@)"),
     "about.version.short": ("version %@", "version %@", "versión %@", "versione %@"),
     "about.collection": ("Fait partie du DESKTOP MAC TOOLKIT", "Part of the DESKTOP MAC TOOLKIT", "Forma parte del DESKTOP MAC TOOLKIT", "Fa parte del DESKTOP MAC TOOLKIT"),
-    "about.tagline": ("Gère plusieurs écrans : disposition, image et son, profils et menus de la barre de menus.", "Manages multiple screens: arrangement, picture and sound, profiles and menu bar menus.", "Gestiona varias pantallas: disposición, imagen y sonido, perfiles y menús de la barra.", "Gestisce più schermi: disposizione, immagine e audio, profili e menu della barra."),
+    "about.tagline": ("Gère plusieurs écrans : disposition, image et son, zones de fenêtres, profils et menus.", "Manages multiple screens: arrangement, picture and sound, window zones, profiles and menus.", "Gestiona varias pantallas: disposición, imagen y sonido, zonas, perfiles y menús.", "Gestisce più schermi: disposizione, immagine e audio, zone, profili e menu."),
     "about.authors": ("Starbudweiser & Claude Code (Anthropic)",) * 4,
     "about.license": ("Licence MIT. © 2026 Starbudweiser.", "MIT License. © 2026 Starbudweiser.", "Licencia MIT. © 2026 Starbudweiser.", "Licenza MIT. © 2026 Starbudweiser."),
     "about.disclaimer": ("Fourni en l'état, sans garantie.", "Provided as is, without warranty.", "Se proporciona tal cual, sin garantía.", "Fornito così com'è, senza garanzia."),

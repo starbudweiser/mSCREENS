@@ -118,7 +118,7 @@ def esc(s):
 
 
 class Doc:
-    def __init__(self, key, title, kind, cover_art, version="1.1", date=("30 novembre 2026", "November 30, 2026")):
+    def __init__(self, key, title, kind, cover_art, version="1.2", date=("30 novembre 2026", "November 30, 2026")):
         self.key, self.title, self.kind, self.cover_art, self.version, self.date = key, title, kind, cover_art, version, date
         self.pages = []
         self.n = 0

@@ -53,10 +53,10 @@ def swatches(i):
 d.add(title(("Couleurs", "Colours"), ("Deux thèmes", "Two themes")) + bi(swatches(0), swatches(1)) +
       note(("Le thème suit celui de macOS.", "The theme follows macOS.")), ("Couleurs", "Colours"))
 
-d.add(title(("Charpente", "Frame"), ("Une fenêtre, cinq pages", "One window, five pages")) +
+d.add(title(("Charpente", "Frame"), ("Une fenêtre, six pages", "One window, six pages")) +
       annotated("disposition", [(8, 3.3), (15, 14.5), (89.5, 10.4), (50, 30), (30, 88), (12, 96.5)],
                 [("Boutons de la fenêtre et nom, sur le même axe ; à droite, l'état du service.", "Window buttons and name on one axis; service state on the right."),
-                 ("Barre latérale : cinq pages.", "Sidebar: five pages."),
+                 ("Barre latérale : six pages.", "Sidebar: six pages."),
                  ("Action principale de la page.", "The page's main action."),
                  ("Écrans à l'échelle et passage du curseur.", "Screens to scale and pointer crossing."),
                  ("Une carte par écran, avec sa couleur.", "One card per screen, in its colour."),
@@ -71,6 +71,15 @@ d.add(title(("Image et son", "Picture and sound"), ("Curseurs et pastilles", "Sl
                  ("Interrupteurs de synchronisation.", "Syncing switches."),
                  ("Horaires : un clic sur la ligne ouvre ses réglages.", "Schedules: click a row to edit it.")],
                 ("Page « Image et son ».", "“Picture and sound” page.")), ("Image et son", "Picture and sound"))
+
+d.add(title(("Large + Portrait", "Wide + Portrait"), ("Dessin, vignettes, règles", "Drawing, thumbnails, rules")) +
+      annotated("wide", [(35, 31), (50.5, 47), (86, 25), (92.5, 43), (29, 91.5)],
+                [("Écrans à leur taille réelle ; le portrait se glisse de haut en bas.", "Screens at their real size; the portrait drags up and down."),
+                 ("Interrupteurs du passage et seuil.", "Crossing switches and threshold."),
+                 ("Zones du portrait ; la choisie entourée de bleu.", "Portrait zones; the chosen one outlined in blue."),
+                 ("Zones du large.", "Wide zones."),
+                 ("Règles par application et bouton « Ajouter… ».", "Per-app rules and the “Add…” button.")],
+                ("Page « Large + Portrait ».", "“Wide + Portrait” page.")), ("Large + Portrait", "Wide + Portrait"))
 
 d.add(title(("Menus et profils", "Menus and profiles"), ("Listes et états", "Lists and states")) +
       pair("menus", ("Menus : surveillance, correction, détections.", "Menus: watching, correction, detections."), "98mm") +

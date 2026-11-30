@@ -4,7 +4,7 @@
 
 **Vos écrans, réglés depuis le Mac.**
 
-mSCREENS est une application macOS pour qui travaille avec plusieurs écrans, par exemple un écran large et un second en portrait. Elle les place, règle leur image et leur son, remet les menus à leur place et garde le tout dans des profils. Elle vit dans la barre de menus et peut démarrer avec la session.
+mSCREENS est une application macOS pour qui travaille avec plusieurs écrans, par exemple un écran large et un second en portrait. Elle les place, règle leur image et leur son, facilite le passage de l'un à l'autre, remet les menus à leur place et garde le tout dans des profils. Elle vit dans la barre de menus et peut démarrer avec la session.
 
 ### Disposer les écrans
 
@@ -19,13 +19,22 @@ Les écrans apparaissent à l'échelle et se déplacent à la souris, avec une a
 - Touches de luminosité et de volume du clavier pour l'écran où se trouve le curseur.
 - Deux horaires quotidiens, un pour la soirée et un pour la journée.
 
+### Passer d'un large à un portrait
+
+- Le curseur entre sur l'autre écran à la même hauteur réelle, une fois la place du portrait réglée dans le dessin.
+- En haut et en bas du portrait, il rejoint le bord le plus proche au lieu de buter.
+- Une résistance réglable évite d'y passer par mégarde.
+- Glissez une fenêtre avec ⇧ pour la ranger dans une zone : moitiés ou tiers sur le portrait, colonnes sur le large.
+- ⌃⌥→ envoie la fenêtre active sur l'autre écran, dans la zone correspondante.
+- Une règle place une application dans sa zone à son ouverture.
+
 ### Retrouver ses menus
 
 Sous macOS 27, avec plusieurs écrans, le menu d'une icône de la barre peut s'ouvrir loin d'elle. mSCREENS repère ce décalage quand l'écran actif change ou au réveil et remet les icônes à leur place. Vous pouvez aussi lancer la correction à la main.
 
 ### Enregistrer des profils
 
-Un profil garde la disposition, l'écran principal et les réglages d'image et de son. Vous l'appliquez d'un clic depuis le panneau, ou mSCREENS le fait au branchement de ses écrans.
+Un profil garde la disposition, l'écran principal, les réglages d'image et de son, les zones et le curseur. Vous l'appliquez d'un clic depuis le panneau, ou mSCREENS le fait au branchement de ses écrans.
 
 ### À savoir
 
@@ -33,8 +42,8 @@ Un profil garde la disposition, l'écran principal et les réglages d'image et d
 - L'autorisation Accessibilité sert à mesurer les menus décalés et à utiliser les touches du clavier.
 - Les réglages matériels dépendent de l'écran et du câble : sur la machine d'essai, un écran sur deux répond en DDC.
 - Une infobulle restée affichée par une autre application ne peut pas être fermée depuis mSCREENS.
-- Le changement d'entrée vidéo, les touches du clavier et les horaires restent à essayer en conditions réelles.
-- À venir : alignement du curseur, zones de fenêtres, verrou du Dock, résolutions supplémentaires.
+- Le changement d'entrée vidéo, les touches du clavier, les horaires, le passage du curseur, le glissement avec ⇧ et les règles restent à essayer en conditions réelles.
+- À venir : verrou du Dock, résolutions supplémentaires.
 
 mSCREENS complète mDESK, qui mémorise les fenêtres et les icônes du bureau. Elle fait partie du DESKTOP MAC TOOLKIT, en français, anglais, espagnol et italien, sous licence MIT.
 
@@ -42,7 +51,7 @@ mSCREENS complète mDESK, qui mémorise les fenêtres et les icônes du bureau. 
 
 **Your screens, set from the Mac.**
 
-mSCREENS is a macOS app for people who work with several screens, for instance a wide one with a second in portrait. It arranges them, sets their picture and sound, puts menus back where they belong and keeps it all in profiles. It lives in the menu bar and can start with your session.
+mSCREENS is a macOS app for people who work with several screens, for instance a wide one with a second in portrait. It arranges them, sets their picture and sound, eases the move from one to the other, puts menus back where they belong and keeps it all in profiles. It lives in the menu bar and can start with your session.
 
 ### Arrange your screens
 
@@ -57,13 +66,22 @@ Screens are drawn to scale and move with the mouse, snapping to edges and centre
 - Keyboard brightness and volume keys for the screen under the pointer.
 - Two daily schedules, one for the evening and one for daytime.
 
+### Move between a wide and a portrait screen
+
+- The pointer enters the other screen at the same real height, once you have placed the portrait screen in the drawing.
+- At the top and bottom of the portrait screen, it slides to the nearest edge instead of getting stuck.
+- An adjustable resistance stops accidental crossings.
+- Drag a window with ⇧ to drop it into a zone: halves or thirds on the portrait screen, columns on the wide one.
+- ⌃⌥→ sends the active window to the other screen, into the matching zone.
+- A rule puts an app in its zone when it launches.
+
 ### Get your menus back
 
 On macOS 27 with several screens, a menu bar icon can open its menu far away from itself. mSCREENS spots the offset when the active screen changes or on wake and puts the icons back. You can also run the correction by hand.
 
 ### Save profiles
 
-A profile keeps the arrangement, the main screen and the picture and sound settings. Apply it with one click from the panel, or let mSCREENS apply it when its screens connect.
+A profile keeps the arrangement, the main screen, picture and sound settings, zones and pointer. Apply it with one click from the panel, or let mSCREENS apply it when its screens connect.
 
 ### Good to know
 
@@ -71,7 +89,7 @@ A profile keeps the arrangement, the main screen and the picture and sound setti
 - The Accessibility permission is used to measure misplaced menus and to handle the keyboard keys.
 - Hardware settings depend on the screen and the cable: on the test machine, one screen out of two answers over DDC.
 - A tooltip left on screen by another app cannot be closed from mSCREENS.
-- Video input switching, keyboard keys and schedules still need testing in real use.
-- Planned: pointer alignment, window zones, Dock lock, extra resolutions.
+- Video input switching, keyboard keys, schedules, pointer crossing, ⇧ dragging and rules still need testing in real use.
+- Planned: Dock lock, extra resolutions.
 
 mSCREENS is a companion to mDESK, which remembers windows and desktop icons. It is part of the DESKTOP MAC TOOLKIT, in French, English, Spanish and Italian, under the MIT license.

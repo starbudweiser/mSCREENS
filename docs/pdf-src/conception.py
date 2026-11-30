@@ -31,6 +31,8 @@ d.add(title(("Modules", "Modules"), ("Qui fait quoi", "Who does what")) +
              (["ImageController", "Réglages, écritures en file, gamma, entrées, horaires"], ["ImageController", "Settings, queued writes, gamma, inputs, schedules"]),
              (["MediaKeys", "Touches de luminosité et de volume (CGEventTap)"], ["MediaKeys", "Brightness and volume keys (CGEventTap)"]),
              (["MenuResync", "Lecture de la barre et resynchronisation"], ["MenuResync", "Menu bar reading and resync"]),
+             (["WideController · CursorTap", "Passage du curseur, zones, raccourci, règles"], ["WideController · CursorTap", "Pointer crossing, zones, shortcut, rules"]),
+             (["Windows", "Fenêtres des autres applis (Accessibilité)"], ["Windows", "Other apps' windows (Accessibility)"]),
              (["Presence", "Icône, panneau, menu"], ["Presence", "Icon, panel, menu"]),
              (["Service", "Agent de session (SMAppService)"], ["Service", "Session agent (SMAppService)"]),
              (["Updater", "Mises à jour signées et notariées"], ["Updater", "Signed and notarized updates"]),
@@ -60,6 +62,17 @@ d.add(title(("Logiciel", "Software"), ("Gamma, liaison, horaires", "Gamma, linki
       note(("Mesuré : une atténuation de 20 % fait passer le maximum de la table de 1,00 à 0,83 sur les deux écrans, puis retour à 1,00.", "Measured: 20% dimming moves the table maximum from 1.00 to 0.83 on both screens, then back to 1.00.")),
       ("Logiciel", "Software"))
 
+d.add(title(("Curseur et zones", "Pointer and zones"), ("Géométrie réelle", "Real geometry")) +
+      text(["Chaque écran reçoit une hauteur sur le bureau, en millimètres sous le haut de l'écran principal. Au passage, la position du curseur est convertie en millimètres puis dans les points de l'écran d'arrivée. Une interception des déplacements impose cette position.",
+            "Les zones sont des parts de la surface utile de l'écran. Les fenêtres des autres applis sont déplacées par l'Accessibilité."],
+           ["Each screen gets a height on the desk, in millimetres below the top of the main screen. At the crossing, the pointer position is converted to millimetres, then into the destination screen's points. A tap on pointer moves enforces that position.",
+            "Zones are shares of the screen's usable area. Other apps' windows are moved through Accessibility."], tags=True) +
+      table((["Mesure du 30/11/2026", "Résultat"], ["Measured on 30/11/2026", "Result"]),
+            [(["Large y = 28 vers le portrait (calcul)", "arrivée y = 131"], ["Wide y = 28 to portrait (computed)", "lands at y = 131"]),
+             (["Haut du portrait, hors passage (calcul)", "arrivée y = 0 sur le large"], ["Top of portrait, outside (computed)", "lands at y = 0 on the wide screen"]),
+             (["Fenêtre d'essai placée puis envoyée", "voulu et obtenu à 1 point près"], ["Test window placed, then sent", "wanted and obtained within 1 point"])]),
+      ("Curseur et zones", "Pointer and zones"))
+
 d.add(title(("Menus", "Menus"), ("Cause et remède", "Cause and cure")) +
       text(["Sous macOS 27, <code>MenuBarAgent</code> dessine un groupe par icône (position affichée) qui contient le bouton de l'appli (position crue). Le 29/11/2026, quatre icônes sur 24 étaient décalées de 1095 à 1351 points ; le menu s'ouvrait sous la position crue.",
             "L'essai de correction ajoute une icône temporaire, l'élargit de 24 à 90 points, la rétrécit et la retire : 0 icône décalée ensuite. Un seul essai concluant à ce jour."],
@@ -75,7 +88,7 @@ d.add(title(("Menus", "Menus"), ("Cause et remède", "Cause and cure")) +
 d.add(title(("Sécurités", "Safeguards"), ("Toujours pouvoir revenir", "Always a way back")) +
       cards([("Disposition", "Retour automatique après 15 s sans confirmation, aussi quand on ferme la fenêtre.", "Arrangement", "Automatic revert after 15 s without confirmation, also when the window closes."),
              ("Entrée vidéo", "Même délai ; le canal de l'écran est gardé pour pouvoir redemander l'ancienne entrée.", "Video input", "Same delay; the screen's channel is kept so the previous input can be requested again."),
-             ("Suspension", "⌃⌥⎋ arrête corrections, touches, horaires et gamma.", "Pause", "⌃⌥⎋ stops corrections, keys, schedules and gamma."),
+             ("Suspension", "⌃⌥⎋ arrête corrections, touches, horaires, gamma, curseur et zones. Une interception du curseur coupée par macOS reste coupée.", "Pause", "⌃⌥⎋ stops corrections, keys, schedules, gamma, pointer and zones. A pointer tap disabled by macOS stays off."),
              ("Clavier", "Seules les touches de luminosité et de volume prises en charge sont retenues.", "Keyboard", "Only the handled brightness and volume keys are held back."),
              ("Profils", "Un fichier illisible est mis de côté, jamais écrasé.", "Profiles", "An unreadable file is set aside, never overwritten."),
              ("Mises à jour", "Signature Developer ID et notarisation vérifiées avant remplacement, jamais pendant une confirmation.", "Updates", "Developer ID signature and notarization checked before replacing, never during a confirmation.")]),
@@ -83,13 +96,13 @@ d.add(title(("Sécurités", "Safeguards"), ("Toujours pouvoir revenir", "Always 
 
 d.add(title(("Qualité et limites", "Quality and limits"), ("Ce qui est vérifié", "What is verified")) +
       table((["Vérifié", "Comment"], ["Verified", "How"]),
-            [(["Logique", "23 tests automatiques (swift test)"], ["Logic", "23 automated tests (swift test)"]),
+            [(["Logique", "30 tests automatiques (swift test)"], ["Logic", "30 automated tests (swift test)"]),
              (["Écrans réels", "<code>--imagetest</code> : écriture DDC et gamma, puis rétablissement"], ["Real screens", "<code>--imagetest</code>: DDC and gamma writes, then restore"]),
              (["Interface", "Captures de la vraie fenêtre comparées à la maquette"], ["Interface", "Real window captures compared with the mock-up"]),
              (["Diffusion", "Signature Developer ID, notarisation Apple"], ["Release", "Developer ID signature, Apple notarization"])]) +
       h3(("Pas encore vérifié", "Not verified yet")) +
-      text("Changement réel d'entrée vidéo, touches du clavier, horaires à l'heure dite, application d'un profil qui déplace les écrans, lancement par le service, resynchronisation d'un décalage réel depuis l'appli, mise à jour depuis le dépôt privé.",
-           "A real video input switch, keyboard keys, schedules at their time, applying a profile that moves screens, start through the service, resync of a real misplacement from the app, update from the private repository.") +
+      text("Changement réel d'entrée vidéo, touches du clavier, horaires à l'heure dite, application d'un profil qui déplace les écrans, lancement par le service, passage réel du curseur, glissement avec ⇧, ⌃⌥→ au clavier, règles à l'ouverture, resynchronisation d'un décalage réel depuis l'appli, mise à jour depuis le dépôt privé.",
+           "A real video input switch, keyboard keys, schedules at their time, applying a profile that moves screens, start through the service, a real pointer crossing, ⇧ dragging, ⌃⌥→ from the keyboard, rules at launch, resync of a real misplacement from the app, update from the private repository.") +
       note(("Les API privées (IOAVService, lecture de MenuBarAgent) peuvent changer avec une version de macOS.", "Private APIs (IOAVService, reading MenuBarAgent) may change with a macOS release.")),
       ("Qualité", "Quality"))
 

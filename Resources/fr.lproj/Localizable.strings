@@ -5,7 +5,7 @@
 "about.license" = "Licence MIT. © 2026 Starbudweiser.";
 "about.menu" = "À propos de mSCREENS";
 "about.support" = "Soutenir le projet";
-"about.tagline" = "Gère plusieurs écrans : disposition, image et son, profils et menus de la barre de menus.";
+"about.tagline" = "Gère plusieurs écrans : disposition, image et son, zones de fenêtres, profils et menus.";
 "about.version" = "Version %@ (%@)";
 "about.version.short" = "version %@";
 "calibrate.height" = "Hauteur (cm)";

@@ -13,10 +13,10 @@ def side(name, fr, en, width="46mm", theme="sombre"):
 
 
 d = Doc("documentation", "Documentation", ("Documentation", "Documentation"), "../img/cover-doc.jpg")
-d.cover(("Le guide d'utilisation : disposer ses écrans, régler l'image et le son, remettre les menus à leur place, enregistrer des profils.",
-         "The user guide: arrange your screens, set picture and sound, put menus back where they belong, save profiles."))
+d.cover(("Le guide d'utilisation : disposer ses écrans, régler l'image et le son, passer d'un large à un portrait, remettre les menus à leur place, enregistrer des profils.",
+         "The user guide: arrange your screens, set picture and sound, work between a wide and a portrait screen, put menus back where they belong, save profiles."))
 d.toc([("1", ("Prise en main", "Getting started"), "3"), ("2", ("Disposition", "Arrangement"), "5"), ("3", ("Image et son", "Picture and sound"), "6"),
-       ("4", ("Menus", "Menus"), "10"), ("5", ("Profils", "Profiles"), "11"), ("6", ("Service et panneau", "Service and panel"), "12"), ("7", ("Dépannage et limites", "Troubleshooting and limits"), "13")])
+       ("4", ("Large + Portrait", "Wide + Portrait"), "10"), ("5", ("Menus", "Menus"), "12"), ("6", ("Profils", "Profiles"), "13"), ("7", ("Service et panneau", "Service and panel"), "14"), ("8", ("Dépannage et limites", "Troubleshooting and limits"), "15")])
 
 d.opener("1", ("Prise en main", "Getting started"),
          ("mSCREENS s'adresse à qui travaille avec plusieurs écrans sur un Mac, par exemple un écran large et un écran en portrait.",
@@ -80,6 +80,26 @@ d.add(title(("Clavier et horaires", "Keys and schedules"), ("Agir sans ouvrir la
       note(("Les deux horaires sont désactivés au départ. Un clic sur la ligne change l'heure et les valeurs. Après une veille, seul le dernier horaire passé s'applique.", "Both schedules are off at first. Click a row to change the time and values. After sleep, only the latest passed schedule applies.")),
       ("Image et son", "Picture and sound"))
 
+d.add(title(("Passage du curseur", "Pointer crossing"), ("D'un écran à l'autre", "From one screen to the other")) +
+      fig(shot("wide"), ("La page « Large + Portrait ». Les réglages montrés sont des exemples.", "The “Wide + Portrait” page. The settings shown are examples."), width="104mm") +
+      text(["Faites glisser le portrait dans le dessin « taille physique » jusqu'à sa vraie hauteur sur le bureau. <b>Alignement physique</b> fait alors entrer le curseur à la même hauteur réelle. <b>Zones hors passage</b> : en haut et en bas du portrait, il rejoint le bord le plus proche du large.",
+            "<b>Résistance au bord</b> demande une petite poussée, réglée par « Seuil », avant d'entrer sur le portrait. Elle ne s'applique pas pendant un glissement."],
+           ["Drag the portrait screen in the “physical size” drawing to its real height on your desk. <b>Physical alignment</b> then makes the pointer enter at the same real height. <b>Outside the crossing</b>: at the top and bottom of the portrait, it slides to the nearest edge of the wide screen.",
+            "<b>Edge resistance</b> asks for a small push, set by “Threshold”, before entering the portrait. It does not apply while dragging."], tags=True),
+      ("Large + Portrait", "Wide + Portrait"))
+
+overlay = lambda l: f'<div style="background:#6a6a74;border-radius:8px;padding:2mm;width:30mm"><img src="../img/zones-sombre-{l}.png" style="width:100%;display:block"></div>'
+d.add(title(("Zones et règles", "Zones and rules"), ("Ranger les fenêtres", "Tidying windows")) +
+      bi2(f"<figure>{overlay('fr')}<figcaption>Les zones d'un portrait pendant un glissement.</figcaption></figure>", f"<figure>{overlay('en')}<figcaption>A portrait screen's zones during a drag.</figcaption></figure>") +
+      text(["Choisissez une disposition de zones pour le portrait et une pour le large. Avec « Aimanter », glissez une fenêtre en maintenant <kbd>⇧</kbd> et lâchez-la sur la zone voulue.",
+            "<kbd>⌃⌥→</kbd> envoie la fenêtre active sur l'écran suivant ; une fenêtre rangée prend la zone de même rang. D'autres outils de placement utilisent parfois ce raccourci.",
+            "<b>Règles par application</b> : « Ajouter… » associe une appli ouverte à un écran et une zone, appliqués à son prochain lancement. Les règles se taisent dix secondes après un changement d'écrans, le temps que mDESK replace ses fenêtres."],
+           ["Pick one zone layout for the portrait screen and one for the wide screen. With “Snap” on, drag a window while holding <kbd>⇧</kbd> and drop it on the zone you want.",
+            "<kbd>⌃⌥→</kbd> sends the active window to the next screen; a tidied window takes the zone of the same rank. Other window tools sometimes use this shortcut.",
+            "<b>Per-app rules</b>: “Add…” links a running app to a screen and a zone, applied the next time it launches. Rules stay quiet for ten seconds after screens change, so mDESK can restore its windows."], tags=True) +
+      note(("Tout est désactivé au départ. <kbd>⌃⌥⎋</kbd> suspend l'ensemble.", "Everything is off at first. <kbd>⌃⌥⎋</kbd> pauses it all.")),
+      ("Large + Portrait", "Wide + Portrait"))
+
 d.add(title(("Menus", "Menus"), ("Le menu sous son icône", "The menu under its icon")) +
       fig(shot("menus"), ("La page « Menus et Dock ».", "The “Menus and Dock” page."), width="96mm") +
       text(["Avec plusieurs écrans, macOS 27 peut afficher une icône de la barre de menus à un endroit et laisser sa fenêtre ailleurs : son menu s'ouvre alors loin d'elle. mSCREENS le détecte quand l'écran actif change ou au réveil, puis fait bouger brièvement la barre, ce qui remet les icônes à leur place.",
@@ -90,9 +110,9 @@ d.add(title(("Menus", "Menus"), ("Le menu sous son icône", "The menu under its 
 
 d.add(title(("Profils", "Profiles"), ("Un réglage complet d'un geste", "A whole setup in one move")) +
       fig(shot("profiles"), ("Les profils enregistrés et le contenu de celui qui est choisi.", "Saved profiles and the contents of the selected one."), width="100mm") +
-      text(["« Enregistrer l'état actuel » garde la disposition, l'écran principal, la luminosité, le contraste, le volume et les entrées. Un profil peut s'appliquer seul au branchement de ses écrans ; un seul profil automatique par ensemble d'écrans.",
+      text(["« Enregistrer l'état actuel » garde la disposition, l'écran principal, la luminosité, le contraste, le volume, les entrées, les zones et le curseur. Un profil peut s'appliquer seul au branchement de ses écrans ; un seul profil automatique par ensemble d'écrans.",
             "Les fenêtres et les icônes du bureau ne sont pas mémorisées : c'est le rôle de mDESK."],
-           ["“Save the current state” keeps the arrangement, main screen, brightness, contrast, volume and inputs. A profile can apply itself when its screens connect; one automatic profile per set of screens.",
+           ["“Save the current state” keeps the arrangement, main screen, brightness, contrast, volume, inputs, zones and pointer settings. A profile can apply itself when its screens connect; one automatic profile per set of screens.",
             "Windows and desktop icons are not stored: that is mDESK's job."], tags=True),
       ("Profils", "Profiles"))
 
@@ -107,10 +127,12 @@ d.add(title(("Dépannage", "Troubleshooting"), ("Les cas connus", "Known cases")
             [(["« DDC à vérifier »", "Activez DDC/CI dans le menu de l'écran, essayez un autre câble ou un autre port. La luminosité reste réglable en logiciel."], ["“Check DDC”", "Turn on DDC/CI in the screen's menu, try another cable or port. Brightness still works in software."]),
              (["Touches sans effet", "Vérifiez l'autorisation Accessibilité et que l'interrupteur est activé."], ["Keys do nothing", "Check the Accessibility permission and that the switch is on."]),
              (["Menu toujours décalé", "Lancez « Resynchroniser les menus »."], ["Menu still misplaced", "Run “Resync menus”."]),
+             (["Curseur gênant", "Suspendez le service (<kbd>⌃⌥⎋</kbd>) ou coupez les trois réglages du passage."], ["Pointer gets in the way", "Pause the service (<kbd>⌃⌥⎋</kbd>) or turn the three crossing settings off."]),
+             (["Fenêtre hors zone", "Vérifiez l'Accessibilité et maintenez <kbd>⇧</kbd> jusqu'au lâcher."], ["Window misses the zone", "Check Accessibility and hold <kbd>⇧</kbd> until you drop."]),
              (["Couleurs étranges", "Suspendez le service (<kbd>⌃⌥⎋</kbd>) ou remettez la chaleur à 0."], ["Odd colours", "Pause the service (<kbd>⌃⌥⎋</kbd>) or set warmth back to 0."])]) +
       h3(("Pas encore là", "Not there yet")) +
-      text("Alignement physique du curseur et zones de fenêtres pour le duo large et portrait, verrou du Dock, résolutions et rotation, écrans virtuels.",
-           "Physical pointer alignment and window zones for wide plus portrait setups, Dock lock, resolutions and rotation, virtual screens.") +
+      text("Verrou du Dock, résolutions et rotation, écrans virtuels.",
+           "Dock lock, resolutions and rotation, virtual screens.") +
       note(("mSCREENS est gratuit, sous licence MIT, fourni en l'état. Vous pouvez soutenir le projet : github.com/sponsors/starbudweiser.", "mSCREENS is free, under the MIT license, provided as is. You can support the project: github.com/sponsors/starbudweiser.")),
       ("Dépannage", "Troubleshooting"))
 
