@@ -158,6 +158,13 @@ enum Headless {
             // Sans réponse : le retour doit venir tout seul.
             wait(14); modes.refresh(Displays.current()); print("après 20 s :", state())
         }
+        // Quoi qu'il arrive, l'essai rend l'orientation de départ.
+        if screen.canRotate, DisplayModes.orientation(screen.number) != screen.rotation {
+            print("orientation non rendue par l'appli : correction")
+            _ = DisplayModes.rotate(screen.number, to: screen.rotation)
+            wait(4)
+        }
+        print("orientation finale :", DisplayModes.orientation(screen.number) ?? -1, "attendue", screen.rotation)
         Displays.apply(places, permanent: true)
         modes.confirmRotation = confirm
         print("échec :", modes.failed)

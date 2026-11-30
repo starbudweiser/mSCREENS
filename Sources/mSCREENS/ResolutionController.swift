@@ -55,6 +55,12 @@ enum DisplayModes {
         return (display.value(forKey: "canChangeOrientation") as? NSNumber)?.boolValue ?? false
     }
 
+    /// Orientation lue en direct : `CGDisplayRotation` peut rester en retard après une rotation.
+    static func orientation(_ id: CGDirectDisplayID) -> Int? {
+        guard let display = panel(id), display.responds(to: NSSelectorFromString("orientation")) else { return nil }
+        return (display.value(forKey: "orientation") as? NSNumber)?.intValue
+    }
+
     static func rotate(_ id: CGDirectDisplayID, to degrees: Int) -> Bool {
         guard canRotate(id), let display = panel(id) else { return false }
         let selector = NSSelectorFromString("setOrientation:")
@@ -101,7 +107,8 @@ final class ResolutionController: ObservableObject {
             guard let number = numbers[display.id] else { return nil }
             let current = DisplayModes.current(number)
             return ModeScreen(id: display.id, name: display.name, number: number, isMain: display.isMain, current: current,
-                              rows: Modes.rows(DisplayModes.list(number), current: current), rotation: display.rotation,
+                              rows: Modes.rows(DisplayModes.list(number), current: current),
+                              rotation: DisplayModes.orientation(number) ?? display.rotation,
                               canRotate: DisplayModes.canRotate(number))
         }
     }
@@ -138,7 +145,8 @@ final class ResolutionController: ObservableObject {
     private func apply(_ targets: [ScreenMode], permanent: Bool, then: (@MainActor () -> Void)? = nil) {
         var rotated = false
         for target in targets {
-            guard let screen = screens.first(where: { $0.id == target.id }), screen.rotation != target.rotation else { continue }
+            guard let screen = screens.first(where: { $0.id == target.id }),
+                  (DisplayModes.orientation(screen.number) ?? screen.rotation) != target.rotation else { continue }
             if DisplayModes.rotate(screen.number, to: target.rotation) { rotated = true } else { failed = true }
         }
         let finish: @MainActor () -> Void = { [weak self] in
