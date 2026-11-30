@@ -134,7 +134,8 @@ enum Headless {
     }
 
     /// Essai visible avec le code de l'appli : résolution puis rotation du premier écran secondaire, chacune annulée.
-    static func modeTest() {
+    /// `rotationOnly` : la résolution n'est pas touchée.
+    static func modeTest(rotationOnly: Bool) {
         let modes = ResolutionController()
         let confirm = modes.confirmRotation
         modes.confirmRotation = true
@@ -147,16 +148,18 @@ enum Headless {
         }
         let places = Arrangement(Displays.current())
         print("avant :", state())
-        if let other = screen.rows.first(where: { $0.width == before.width * 5 / 6 && $0.height == before.height * 5 / 6 }) {
+        if !rotationOnly, let other = screen.rows.first(where: { $0.width == before.width * 5 / 6 && $0.height == before.height * 5 / 6 }) {
             modes.setMode(other, of: screen.id)
             wait(5); print("résolution :", state(), "compte à rebours", modes.countdown ?? -1)
             modes.revert(); wait(4); print("annulée :", state())
         }
         if screen.canRotate {
             modes.setRotation((screen.rotation + 180) % 360, of: screen.id)
-            wait(6); print("rotation :", state(), "compte à rebours", modes.countdown ?? -1)
+            wait(6); print("rotation :", state(), "en direct", DisplayModes.orientation(screen.number) ?? -1,
+                           "compte à rebours", modes.countdown ?? -1)
             // Sans réponse : le retour doit venir tout seul.
-            wait(14); modes.refresh(Displays.current()); print("après 20 s :", state())
+            wait(14); modes.refresh(Displays.current())
+            print("après 20 s :", state(), "en direct", DisplayModes.orientation(screen.number) ?? -1)
         }
         // Quoi qu'il arrive, l'essai rend l'orientation de départ.
         if screen.canRotate, DisplayModes.orientation(screen.number) != screen.rotation {
@@ -274,7 +277,7 @@ MainActor.assumeIsolated {
     if arguments.contains("--modetest") {
         // Sans NSApplication, macOS ne rafraîchit pas l'orientation lue après une rotation.
         _ = NSApplication.shared
-        Headless.modeTest()
+        Headless.modeTest(rotationOnly: arguments.contains("--rotation"))
         exit(0)
     }
     if let index = arguments.firstIndex(of: "--windowtest"), index + 1 < arguments.count {
