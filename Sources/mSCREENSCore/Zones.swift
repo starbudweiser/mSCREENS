@@ -90,10 +90,12 @@ public struct WideSettings: Codable, Equatable, Sendable {
     public var landscape: ZoneLayout
     public var pointer: PointerSettings
     public var snap: Bool
+    /// Verrou du Dock ; renseigné dans les profils seulement.
+    public var dock: DockLockSettings?
 
     public init(portrait: ZoneLayout = .halves, landscape: ZoneLayout = .columns, pointer: PointerSettings = PointerSettings(),
-                snap: Bool = false) {
-        self.portrait = portrait; self.landscape = landscape; self.pointer = pointer; self.snap = snap
+                snap: Bool = false, dock: DockLockSettings? = nil) {
+        self.portrait = portrait; self.landscape = landscape; self.pointer = pointer; self.snap = snap; self.dock = dock
     }
 
     public func layout(for display: DisplayInfo) -> ZoneLayout { display.isPortrait ? portrait : landscape }

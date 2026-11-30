@@ -90,6 +90,17 @@ enum Headless {
             let to = back.move(from: from, dx: right ? -8 : 8, dy: 0)
             print("retour \(other.name) y=\(Int(from.y)) → \(main.name) y=\(to.map { Int($0.y) } ?? -9999)")
         }
+        let bar = BarController()
+        bar.displays = displays
+        var done = false
+        bar.scanHidden { done = true }
+        for _ in 0 ..< 40 where !done { wait(0.25) }
+        for report in bar.hidden {
+            print("masquées sur \(report.name) : \(report.total) → \(report.apps.map { "\($0.name) \($0.count)" }.joined(separator: ", "))")
+        }
+        if bar.hidden.isEmpty { print("aucune icône masquée") }
+        print("info-bulles candidates : \(BarController.tooltipWindows(displays).map { BarController.name($0.owner) })")
+        print("touche M : \(HotKey.keyCode(for: "m") ?? 999)")
         let tap = CursorTap()
         tap.configure(settings: PointerSettings(), displays: displays, tops: [:])
         print("interception du curseur possible :", tap.start())
@@ -143,6 +154,9 @@ enum Headless {
     static func capture(into folder: String) {
         let model = AppModel(live: false)
         waitForScreens(model.image)
+        var scanned = false
+        model.bar.scanHidden { scanned = true }
+        for _ in 0 ..< 40 where !scanned { wait(0.25) }
         Socle.brand("mSCREENS", color: Theme.brand)
         let main = MainWindow(model: model)
         // La comparaison avec la maquette se fait à sa taille, même si le pointeur est sur le portrait.
@@ -166,7 +180,7 @@ enum Headless {
                 wait(page == .menus ? 2.5 : 0.8)
                 shoot(main.window, "\(page.rawValue)-\(suffix)")
             }
-            let host = NSHostingView(rootView: PanelView(model: model, image: model.image, wide: model.wide, open: { _ in }, about: {}))
+            let host = NSHostingView(rootView: PanelView(model: model, image: model.image, wide: model.wide, bar: model.bar, open: { _ in }, about: {}))
             let panel = NSWindow(contentRect: NSRect(origin: .zero, size: host.fittingSize), styleMask: [.borderless],
                                  backing: .buffered, defer: false)
             panel.isOpaque = false

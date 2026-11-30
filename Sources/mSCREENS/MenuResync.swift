@@ -7,21 +7,21 @@ import mSCREENSCore
 enum MenuBarInspector {
     static var trusted: Bool { AXIsProcessTrusted() }
 
-    private static func value(_ e: AXUIElement, _ name: String) -> CFTypeRef? {
+    static func value(_ e: AXUIElement, _ name: String) -> CFTypeRef? {
         var v: CFTypeRef?
         return AXUIElementCopyAttributeValue(e, name as CFString, &v) == .success ? v : nil
     }
 
-    private static func children(_ e: AXUIElement) -> [AXUIElement] { value(e, kAXChildrenAttribute) as? [AXUIElement] ?? [] }
+    static func children(_ e: AXUIElement) -> [AXUIElement] { value(e, kAXChildrenAttribute) as? [AXUIElement] ?? [] }
 
-    private static func frame(_ e: AXUIElement) -> CGRect {
+    static func frame(_ e: AXUIElement) -> CGRect {
         var origin = CGPoint.zero, size = CGSize.zero
         if let v = value(e, kAXPositionAttribute) { AXValueGetValue(v as! AXValue, .cgPoint, &origin) }
         if let v = value(e, kAXSizeAttribute) { AXValueGetValue(v as! AXValue, .cgSize, &size) }
         return CGRect(origin: origin, size: size)
     }
 
-    private static func pid(_ e: AXUIElement) -> pid_t { var p: pid_t = 0; AXUIElementGetPid(e, &p); return p }
+    static func pid(_ e: AXUIElement) -> pid_t { var p: pid_t = 0; AXUIElementGetPid(e, &p); return p }
 
     static func icons() -> [IconPosition] {
         var found: [IconPosition] = []

@@ -51,6 +51,7 @@ struct TableRow: View {
 struct MenusView: View {
     @ObservedObject var model: AppModel
     @ObservedObject var resync: MenuResync
+    @ObservedObject var bar: BarController
     @State private var trusted = MenuBarInspector.trusted
     private let refresh = Timer.publish(every: 3, on: .main, in: .common).autoconnect()
 
@@ -59,8 +60,14 @@ struct MenusView: View {
             PageTitle(title: L("page.menus"), detail: L("menus.detail")) {}
             HStack(alignment: .top, spacing: M.gap) {
                 misplaced
-                Color.clear.frame(maxWidth: .infinity, maxHeight: 0)
+                tooltips
             }
+            .fixedSize(horizontal: false, vertical: true)
+            HStack(alignment: .top, spacing: M.gap) {
+                dock
+                menuBar
+            }
+            .fixedSize(horizontal: false, vertical: true)
         }
         .onAppear { update() }
         .onReceive(refresh) { _ in update() }
@@ -69,10 +76,13 @@ struct MenusView: View {
     private func update() {
         trusted = MenuBarInspector.trusted
         if model.watchMenus, !model.suspended { resync.refresh() }
+        bar.readTooltips()
+        // La page ouverte relit aussi les icônes masquées.
+        if bar.signalHidden { bar.scanHidden() }
     }
 
     private var misplaced: some View {
-        Box(title: L("menus.card"), detail: {
+        Box(title: L("menus.card"), fill: true, detail: {
             Tag(text: resync.detections.isEmpty ? L("menus.tag.none") : L("menus.tag.count", resync.detections.count),
                 color: resync.detections.isEmpty ? Theme.ok : Theme.warn)
         }) {
@@ -93,6 +103,60 @@ struct MenusView: View {
                 ForEach(resync.detections) { d in
                     TableRow(cells: [d.app, L("table.points", Int(d.offset)), d.date.formatted(date: .omitted, time: .shortened)])
                 }
+            }
+        }
+    }
+
+    private var tooltips: some View {
+        Box(title: L("bar.tooltips"), fill: true, detail: {
+            Tag(text: bar.stuck.isEmpty ? L("bar.tooltips.tag.none") : L("bar.tooltips.tag.count", bar.stuck.count),
+                color: bar.stuck.isEmpty ? Theme.ok : Theme.warn)
+        }) {
+            if bar.stuck.isEmpty {
+                Opt(title: L("bar.tooltips.none"), small: L("bar.tooltips.help")) {}
+            }
+            ForEach(bar.stuck) { tip in
+                if tip.id != bar.stuck.first?.id { Sep() }
+                let name = BarController.name(tip.owner)
+                Opt(title: name,
+                    small: L("bar.tooltips.since", tip.since.formatted(date: .omitted, time: .shortened))) {
+                    if BarController.canRelaunch(tip.owner) {
+                        Button(L("bar.relaunch")) { bar.relaunch(tip.owner) }.buttonStyle(Btn())
+                    }
+                }
+            }
+            if bar.relaunchFailed {
+                Text(L("bar.relaunch.failed")).font(.system(size: 11.5)).foregroundStyle(Theme.warn)
+                    .fixedSize(horizontal: false, vertical: true).padding(.top, 6)
+            }
+        }
+    }
+
+    private var dock: some View {
+        let main = ScreenName.short(model.displays.first(where: \.isMain)?.name ?? "")
+        let portrait = model.displays.contains { !$0.isMain && $0.isPortrait }
+        let title = L("bar.dock.lock", main)
+        return Box(title: L("bar.dock"), fill: true) {
+            Opt(title: title, small: L(portrait ? "bar.dock.lock.portrait" : "bar.dock.lock.others")) {
+                Switch(label: title, isOn: $bar.dock.locked)
+            }
+            Sep()
+            Opt(title: L("bar.dock.option")) { Switch(label: L("bar.dock.option"), isOn: $bar.dock.allowOption) }
+        }
+    }
+
+    private var menuBar: some View {
+        let narrow = model.displays.map(\.width).min() ?? 0
+        let counts = bar.hidden.map { L("bar.hidden.count", $0.total, $0.portrait ? L("bar.portrait") : $0.name) }
+        return Box(title: L("bar.menubar"), fill: true) {
+            Opt(title: L("bar.signal"),
+                small: bar.signalHidden && !counts.isEmpty ? counts.joined(separator: ", ")
+                    : L("bar.signal.detail", narrow)) {
+                Switch(label: L("bar.signal"), isOn: $bar.signalHidden)
+            }
+            Sep()
+            Opt(title: L("bar.shortcut"), small: L("bar.shortcut.detail")) {
+                Switch(label: L("bar.shortcut"), isOn: $bar.shortcut)
             }
         }
     }

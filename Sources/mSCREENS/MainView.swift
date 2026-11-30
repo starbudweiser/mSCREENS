@@ -75,7 +75,7 @@ struct MainView: View {
         case .disposition: DispositionView(model: model)
         case .image: ImageView(model: model, image: model.image)
         case .wide: WideView(model: model, wide: model.wide)
-        case .menus: MenusView(model: model, resync: model.resync)
+        case .menus: MenusView(model: model, resync: model.resync, bar: model.bar)
         case .profiles: ProfilesView(model: model)
         case .service: ServiceView(model: model)
         }

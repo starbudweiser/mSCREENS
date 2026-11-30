@@ -20,6 +20,13 @@ final class Presence: NSObject, NSWindowDelegate {
 
     init(model: AppModel) { self.model = model }
 
+    /// Ouvre un menu sous l'icône ; sous le curseur quand il n'y a pas d'icône.
+    func pop(_ menu: NSMenu) {
+        closePanel()
+        if let item { item.socleShow(menu) }
+        else { menu.popUp(positioning: nil, at: NSEvent.mouseLocation, in: nil) }
+    }
+
     var screenKey: String { item?.button?.window?.screen.map { "\(Displays.number($0))" } ?? "" }
 
     func apply(_ mode: IconMode) {
@@ -73,7 +80,7 @@ final class Presence: NSObject, NSWindowDelegate {
 
     private func showPanel() {
         guard let (anchor, screen) = item?.socleAnchor() else { return }
-        let view = PanelView(model: model, image: model.image, wide: model.wide,
+        let view = PanelView(model: model, image: model.image, wide: model.wide, bar: model.bar,
                              open: { [weak self] page in self?.closePanel(); self?.open(page) },
                              about: { [weak self] in self?.closePanel(); self?.about() })
         let host = NSHostingView(rootView: view)

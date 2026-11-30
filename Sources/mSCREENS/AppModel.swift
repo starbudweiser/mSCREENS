@@ -56,6 +56,7 @@ final class AppModel: ObservableObject {
             updateResync()
             image.suspended = suspended
             wide.suspended = suspended
+            bar.suspended = suspended
             updateKeys()
         }
     }
@@ -71,6 +72,7 @@ final class AppModel: ObservableObject {
     let resync = MenuResync()
     let image = ImageController()
     let wide = WideController()
+    let bar = BarController()
     private lazy var mediaKeys = MediaKeys { [weak self] screen, key, fine in self?.pressed(key, on: screen, fine: fine) }
     /// Volume d'avant la coupure du son, par écran.
     private var muted: [String: Int] = [:]
@@ -105,6 +107,8 @@ final class AppModel: ObservableObject {
         wide.live = live
         wide.suspended = suspended
         wide.screensChanged(displays)
+        bar.displays = displays
+        bar.suspended = suspended
     }
 
     // MARK: Image et son
@@ -117,7 +121,9 @@ final class AppModel: ObservableObject {
         }
         .store(in: &watchers)
         image.startSchedules()
+        bar.onDock = { [weak self] settings in self?.wide.dock = settings }
         wide.start()
+        bar.start()
         updateKeys()
     }
 
@@ -208,6 +214,7 @@ final class AppModel: ObservableObject {
         reload()
         if displays != old { image.refresh(displays, reset: true) } else { image.applyGamma() }
         wide.screensChanged(displays)
+        bar.displays = displays
         resync.force()
         if Set(displays.map(\.id)) != before, countdown == nil,
            let profile = ProfileStore.automatic(in: profiles, for: displays) { apply(profile) }
@@ -227,7 +234,10 @@ final class AppModel: ObservableObject {
             // Une entrée à confirmer sans déplacement : la page qui porte le bandeau s'ouvre.
             if !moves, image.inputCountdown != nil { onOpenWindow?(); page = .image }
         }
-        if let settings = profile.wide { wide.settings = settings }
+        if let settings = profile.wide {
+            wide.settings = settings
+            if let dock = settings.dock { bar.dock = dock }
+        }
         objectWillChange.send()
     }
 
@@ -276,7 +286,7 @@ final class AppModel: ObservableObject {
     func addProfile(named name: String) {
         let trimmed = name.trimmingCharacters(in: .whitespaces)
         guard !trimmed.isEmpty else { return }
-        profiles.append(Profile(name: trimmed, arrangement: Arrangement(displays), image: image.snapshot(), wide: wide.settings))
+        profiles.append(Profile(name: trimmed, arrangement: Arrangement(displays), image: image.snapshot(), wide: wideSnapshot))
         Prefs.defaults.set(profiles.last?.id.uuidString, forKey: "lastProfile")
         save()
     }
@@ -304,8 +314,14 @@ final class AppModel: ObservableObject {
 
     func setIncludesWide(_ profile: Profile, _ on: Bool) {
         guard let index = profiles.firstIndex(where: { $0.id == profile.id }) else { return }
-        profiles[index].wide = on ? wide.settings : nil
+        profiles[index].wide = on ? wideSnapshot : nil
         save()
+    }
+
+    private var wideSnapshot: WideSettings {
+        var settings = wide.settings
+        settings.dock = bar.dock
+        return settings
     }
 
     private func save() {

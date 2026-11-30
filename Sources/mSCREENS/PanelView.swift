@@ -6,6 +6,7 @@ struct PanelView: View {
     @ObservedObject var model: AppModel
     @ObservedObject var image: ImageController
     @ObservedObject var wide: WideController
+    @ObservedObject var bar: BarController
     var open: (Page) -> Void
     var about: () -> Void
 
@@ -30,6 +31,20 @@ struct PanelView: View {
             PanelBox(title: L("panel.quick")) {
                 Opt(title: L("panel.wide")) { Switch(label: L("panel.wide"), isOn: $wide.enabled) }
                 Sep()
+                if bar.signalHidden && bar.hiddenTotal > 0 {
+                    Opt(title: L("panel.hidden", bar.hiddenTotal)) {
+                        Button(L("panel.show")) { bar.showHidden() }.buttonStyle(Btn())
+                    }
+                    Sep()
+                }
+                ForEach(bar.stuck) { tip in
+                    Opt(title: L("panel.tooltip", BarController.name(tip.owner))) {
+                        if BarController.canRelaunch(tip.owner) {
+                            Button(L("bar.relaunch")) { bar.relaunch(tip.owner) }.buttonStyle(Btn())
+                        }
+                    }
+                    Sep()
+                }
                 Opt(title: L("panel.correct")) { Switch(label: L("panel.correct"), isOn: $model.resyncEnabled) }
                 Sep()
                 Opt(title: L("menus.now")) {

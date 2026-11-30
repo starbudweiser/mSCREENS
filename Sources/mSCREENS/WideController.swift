@@ -16,6 +16,8 @@ final class WideController: ObservableObject {
     @Published private(set) var tops: [String: Double] = [:]
 
     var suspended = false { didSet { if suspended != oldValue { update() } } }
+    /// Verrou du Dock, indépendant de l'interrupteur « large + portrait » ; il partage l'interception du curseur.
+    var dock = DockLockSettings() { didSet { update() } }
     /// Faux pour les essais sans fenêtre : aucune interception ni déplacement.
     var live = true
     private var started = false
@@ -88,7 +90,7 @@ final class WideController: ObservableObject {
 
     private func update() {
         guard started, live else { return }
-        cursor.configure(settings: settings.pointer, displays: displays, tops: tops)
+        cursor.configure(settings: active ? settings.pointer : PointerSettings(), displays: displays, tops: tops, dock: dockGuard)
         startCursor()
         if active && settings.snap {
             if monitor == nil {
@@ -115,7 +117,13 @@ final class WideController: ObservableObject {
     private func startCursor() {
         guard started, live else { return }
         let sideBySide = displays.contains { a in displays.contains { a.maxX == $0.x } }
-        if active && settings.pointer.isActive && sideBySide { cursor.start() } else { cursor.stop() }
+        if (active && settings.pointer.isActive && sideBySide) || dockGuard != nil { cursor.start() } else { cursor.stop() }
+    }
+
+    private var dockGuard: DockGuard? {
+        guard dock.locked, !suspended, displays.count > 1, let main = displays.first(where: \.isMain) else { return nil }
+        let side = CFPreferencesCopyAppValue("orientation" as CFString, "com.apple.dock" as CFString) as? String
+        return DockGuard(keep: main.id, edge: DockEdge(rawValue: side ?? "") ?? .bottom, allowOption: dock.allowOption)
     }
 
     // MARK: Glisser avec ⇧

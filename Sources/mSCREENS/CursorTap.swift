@@ -1,20 +1,29 @@
 import AppKit
 import mSCREENSCore
 
+/// Écran qui garde le Dock.
+struct DockGuard: Sendable {
+    var keep: String
+    var edge: DockEdge
+    var allowOption: Bool
+}
+
 /// Suit les déplacements du curseur sur un fil dédié et le replace au passage d'un écran à l'autre. Aucune autre
 /// information n'est lue. Si macOS coupe l'interception parce qu'elle ne répond plus, elle reste coupée.
 final class CursorTap: @unchecked Sendable {
     private let lock = NSLock()
     private var router = CursorRouter()
+    private var guardian: DockGuard?
     private var last: CGPoint?
     private var tap: CFMachPort?
     private var loop: CFRunLoop?
 
     var running: Bool { lock.withLock { tap != nil } }
 
-    func configure(settings: PointerSettings, displays: [DisplayInfo], tops: [String: Double]) {
+    func configure(settings: PointerSettings, displays: [DisplayInfo], tops: [String: Double], dock: DockGuard? = nil) {
         lock.withLock {
             router = CursorRouter(settings: settings, displays: displays, tops: tops)
+            guardian = dock
             last = nil
         }
     }
@@ -61,11 +70,16 @@ final class CursorTap: @unchecked Sendable {
     private func handle(_ type: CGEventType, _ event: CGEvent) {
         if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput { stop(); return }
         let dx = event.getDoubleValueField(.mouseEventDeltaX), dy = event.getDoubleValueField(.mouseEventDeltaY)
+        let option = event.flags.contains(.maskAlternate)
         let forced = lock.withLock { () -> CGPoint? in
             // Un autre programme a pu déplacer le curseur : une position mémorisée trop loin est oubliée.
             let before = CGPoint(x: event.location.x - dx, y: event.location.y - dy)
             let from = last.map { hypot($0.x - before.x, $0.y - before.y) < 500 ? $0 : before } ?? before
-            let forced = router.move(from: from, dx: dx, dy: dy, dragging: type != .mouseMoved)
+            var forced = router.move(from: from, dx: dx, dy: dy, dragging: type != .mouseMoved)
+            if let dock = guardian, !(dock.allowOption && option),
+               let held = DockLock.clamp(forced ?? event.location, displays: router.displays, keep: dock.keep, edge: dock.edge) {
+                forced = held
+            }
             last = forced ?? event.location
             return forced
         }

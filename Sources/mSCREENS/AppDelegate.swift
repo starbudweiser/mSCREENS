@@ -27,6 +27,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         presence.open = { [weak self] page in self?.model.page = page; self?.showWindow() }
         presence.about = { About.show() }
         presence.apply(model.iconMode)
+        model.bar.showMenu = { [weak self] menu in self?.presence.pop(menu) }
         model.resync.statusItemScreen = { [weak self] in self?.presence.screenKey ?? "" }
         model.updateResync()
         model.image.showIndicator = { [weak self] screen, setting, value in self?.indicator.show(screen, setting, value) }
