@@ -17,8 +17,11 @@ Avant de livrer : `--capture` (vraie fenêtre) et comparaison avec la maquette �
 
 ## État
 
-Étapes 1 à 4 faites (30/11/2026) : disposition, profils, service, présence, resynchronisation des menus, image et son,
+Étapes 1 à 5 faites (30/11/2026) : disposition, profils, service, présence, resynchronisation des menus, image et son,
 large + portrait (`--windowtest <bundle id>` place la première fenêtre de cette appli puis la remet).
 Menus et Dock : une infobulle ne se ferme pas de l'extérieur (bouton « Relancer »).
 DDC : le BenQ répond, le Legion non (repli par table gamma). `--imagetest` écrit brièvement sur les écrans puis rétablit.
-Reste : résolutions avancées.
+Résolutions : modes et rotation faits (`--modetest` les essaie puis les annule, visible à l'écran : demander avant).
+Les PDF de `docs/` décrivent la 1.3 : à compléter avant la prochaine publication.
+Reste, après prototypes (`prototypes/affichage.swift virtuel|extinction`, avec accord) : HiDPI par écran virtuel, écrans
+virtuels, extinction d'un écran.

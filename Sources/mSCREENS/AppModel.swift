@@ -4,12 +4,13 @@ import mSCREENSCore
 import SwiftUI
 
 enum Page: String, CaseIterable {
-    case disposition, image, wide, menus, profiles, service
+    case disposition, image, resolutions, wide, menus, profiles, service
     /// Pictogrammes de la maquette.
     var glyph: String {
         switch self {
         case .disposition: "▦"
         case .image: "☀"
+        case .resolutions: "◱"
         case .wide: "⇆"
         case .menus: "▤"
         case .profiles: "★"
@@ -73,6 +74,7 @@ final class AppModel: ObservableObject {
     let image = ImageController()
     let wide = WideController()
     let bar = BarController()
+    let modes = ResolutionController()
     private lazy var mediaKeys = MediaKeys { [weak self] screen, key, fine in self?.pressed(key, on: screen, fine: fine) }
     /// Volume d'avant la coupure du son, par écran.
     private var muted: [String: Int] = [:]
@@ -104,6 +106,8 @@ final class AppModel: ObservableObject {
         image.live = live
         image.suspended = suspended
         image.refresh(displays)
+        modes.live = live
+        modes.refresh(displays)
         wide.live = live
         wide.suspended = suspended
         wide.screensChanged(displays)
@@ -215,6 +219,7 @@ final class AppModel: ObservableObject {
         if displays != old { image.refresh(displays, reset: true) } else { image.applyGamma() }
         wide.screensChanged(displays)
         bar.displays = displays
+        modes.refresh(displays)
         resync.force()
         if Set(displays.map(\.id)) != before, countdown == nil,
            let profile = ProfileStore.automatic(in: profiles, for: displays) { apply(profile) }
@@ -224,16 +229,21 @@ final class AppModel: ObservableObject {
 
     func applyDraft() { apply(Arrangement(draft)) }
 
+    /// Positions relevées avant que le profil en cours ne change les résolutions.
+    private var beforeProfile: Arrangement?
+
     func apply(_ profile: Profile) {
-        guard countdown == nil, profile.arrangement.matches(displays) else { return }
+        guard countdown == nil, modes.countdown == nil, profile.arrangement.matches(displays) else { return }
         Prefs.defaults.set(profile.id.uuidString, forKey: "lastProfile")
-        let moves = !profile.arrangement.isApplied(to: displays)
-        apply(profile.arrangement)
-        if let values = profile.image {
-            image.apply(values)
-            // Une entrée à confirmer sans déplacement : la page qui porte le bandeau s'ouvre.
-            if !moves, image.inputCountdown != nil { onOpenWindow?(); page = .image }
-        }
+        beforeProfile = Arrangement(displays)
+        // Résolutions et rotation d'abord : les positions dépendent de la taille des écrans. Un seul bandeau confirme tout.
+        let resizing = profile.modes.map { wanted in
+            modes.change(wanted, confirm: true, ownBanner: false) { [weak self] in
+                self?.reload()
+                self?.arrange(profile, resized: true)
+            }
+        } ?? false
+        if !resizing { arrange(profile, resized: false) }
         if let settings = profile.wide {
             wide.settings = settings
             if let dock = settings.dock { bar.dock = dock }
@@ -241,11 +251,22 @@ final class AppModel: ObservableObject {
         objectWillChange.send()
     }
 
+    private func arrange(_ profile: Profile, resized: Bool) {
+        let moves = resized || !profile.arrangement.isApplied(to: displays)
+        apply(profile.arrangement, resized: resized)
+        if let values = profile.image {
+            image.apply(values)
+            // Une entrée à confirmer sans déplacement : la page qui porte le bandeau s'ouvre.
+            if !moves, image.inputCountdown != nil { onOpenWindow?(); page = .image }
+        }
+    }
+
     /// Applique puis demande confirmation : sans réponse en 15 secondes, la disposition précédente revient.
-    private func apply(_ target: Arrangement) {
-        guard countdown == nil, !target.isApplied(to: displays) else { return }
-        let before = Arrangement(displays)
-        guard Displays.apply(target, permanent: false) else { failed = true; return }
+    /// `resized` : des résolutions viennent de changer, la confirmation est due même si les positions conviennent.
+    private func apply(_ target: Arrangement, resized: Bool = false) {
+        guard countdown == nil, resized || !target.isApplied(to: displays) else { return }
+        let before = resized ? beforeProfile ?? Arrangement(displays) : Arrangement(displays)
+        guard Displays.apply(target, permanent: false) else { failed = true; if resized { modes.revert() }; return }
         failed = false
         previous = before
         pending = target
@@ -264,6 +285,7 @@ final class AppModel: ObservableObject {
     }
 
     func keep() {
+        modes.keep()
         image.keepInput()
         if let pending { Displays.apply(pending, permanent: true) }
         endConfirmation()
@@ -271,7 +293,13 @@ final class AppModel: ObservableObject {
 
     func revert() {
         image.revertInput()
-        if let previous { Displays.apply(previous, permanent: false) }
+        let positions = previous
+        modes.revert()
+        if let positions {
+            Displays.apply(positions, permanent: false)
+            // Après un changement de rotation, les écrans reprennent leur taille en un instant.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) { MainActor.assumeIsolated { _ = Displays.apply(positions, permanent: false) } }
+        }
         endConfirmation()
     }
 
@@ -286,7 +314,8 @@ final class AppModel: ObservableObject {
     func addProfile(named name: String) {
         let trimmed = name.trimmingCharacters(in: .whitespaces)
         guard !trimmed.isEmpty else { return }
-        profiles.append(Profile(name: trimmed, arrangement: Arrangement(displays), image: image.snapshot(), wide: wideSnapshot))
+        profiles.append(Profile(name: trimmed, arrangement: Arrangement(displays), image: image.snapshot(), wide: wideSnapshot,
+                                modes: modes.snapshot()))
         Prefs.defaults.set(profiles.last?.id.uuidString, forKey: "lastProfile")
         save()
     }
@@ -309,6 +338,12 @@ final class AppModel: ObservableObject {
             else if on, Set(p.arrangement.placements.map(\.id)) == screens { p.automatic = false }
             return p
         }
+        save()
+    }
+
+    func setIncludesModes(_ profile: Profile, _ on: Bool) {
+        guard let index = profiles.firstIndex(where: { $0.id == profile.id }) else { return }
+        profiles[index].modes = on ? modes.snapshot() : nil
         save()
     }
 

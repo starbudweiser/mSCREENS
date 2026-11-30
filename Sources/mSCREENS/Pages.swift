@@ -233,6 +233,11 @@ struct ProfilesView: View {
                 Switch(label: L("profiles.layout"), isOn: .constant(true)).allowsHitTesting(false)
             }
             Sep()
+            Opt(title: L("profiles.modes")) {
+                Switch(label: L("profiles.modes"),
+                       isOn: Binding(get: { profile.modes != nil }, set: { model.setIncludesModes(profile, $0) }))
+            }
+            Sep()
             Opt(title: L("profiles.image")) {
                 Switch(label: L("profiles.image"),
                        isOn: Binding(get: { profile.image != nil }, set: { model.setIncludesImage(profile, $0) }))
@@ -254,8 +259,8 @@ struct ProfilesView: View {
                     }
                     .buttonStyle(Btn())
                     Button(L("profiles.apply")) { model.apply(profile) }.buttonStyle(Btn(primary: true))
-                        .opacity(!plugged || (active && profile.image == nil && profile.wide == nil) ? 0.45 : 1)
-                        .disabled(!plugged || (active && profile.image == nil && profile.wide == nil) || model.countdown != nil)
+                        .opacity(!plugged || (active && profile.image == nil && profile.wide == nil && profile.modes == nil) ? 0.45 : 1)
+                        .disabled(!plugged || (active && profile.image == nil && profile.wide == nil && profile.modes == nil) || model.countdown != nil)
                 }
             }
         }

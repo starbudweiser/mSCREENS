@@ -133,6 +133,36 @@ enum Headless {
         Windows.setFrame(window, start)
     }
 
+    /// Essai visible avec le code de l'appli : résolution puis rotation du premier écran secondaire, chacune annulée.
+    static func modeTest() {
+        let modes = ResolutionController()
+        let confirm = modes.confirmRotation
+        modes.confirmRotation = true
+        modes.refresh(Displays.current())
+        guard let screen = modes.screens.first(where: { !$0.isMain }), let before = screen.current else { return }
+        func state() -> String {
+            guard let s = modes.screens.first(where: { $0.id == screen.id }), let m = s.current else { return "absent" }
+            let place = Displays.current().first { $0.id == screen.id }
+            return "\(m.width)×\(m.height) \(Int(m.refresh.rounded())) Hz rot \(s.rotation) @\(place?.x ?? 0),\(place?.y ?? 0)"
+        }
+        let places = Arrangement(Displays.current())
+        print("avant :", state())
+        if let other = screen.rows.first(where: { $0.width == before.width * 5 / 6 && $0.height == before.height * 5 / 6 }) {
+            modes.setMode(other, of: screen.id)
+            wait(5); print("résolution :", state(), "compte à rebours", modes.countdown ?? -1)
+            modes.revert(); wait(4); print("annulée :", state())
+        }
+        if screen.canRotate {
+            modes.setRotation((screen.rotation + 180) % 360, of: screen.id)
+            wait(6); print("rotation :", state(), "compte à rebours", modes.countdown ?? -1)
+            // Sans réponse : le retour doit venir tout seul.
+            wait(14); modes.refresh(Displays.current()); print("après 20 s :", state())
+        }
+        Displays.apply(places, permanent: true)
+        modes.confirmRotation = confirm
+        print("échec :", modes.failed)
+    }
+
     static func selfTest() {
         let image = ImageController()
         image.live = false
@@ -140,6 +170,10 @@ enum Headless {
         waitForScreens(image)
         for screen in image.screens { print(describe(screen)) }
         print("surveillance de la saisie :", MediaKeys.allowed)
+        let modes = ResolutionController()
+        modes.live = false
+        modes.refresh(Displays.current())
+        for s in modes.screens { print("\(s.name) : \(s.rows.count) modes, rotation possible \(s.canRotate)") }
         routes()
         for d in Displays.current() {
             print("écran \(d.name) \(d.width)×\(d.height) x=\(d.x) y=\(d.y) \(d.pointsPerInch ?? 0) ppp principal=\(d.isMain)")
@@ -230,6 +264,12 @@ MainActor.assumeIsolated {
     let arguments = CommandLine.arguments
     if arguments.contains("--selftest") { Headless.selfTest(); exit(0) }
     if arguments.contains("--imagetest") { Headless.imageTest(); exit(0) }
+    if arguments.contains("--modetest") {
+        // Sans NSApplication, macOS ne rafraîchit pas l'orientation lue après une rotation.
+        _ = NSApplication.shared
+        Headless.modeTest()
+        exit(0)
+    }
     if let index = arguments.firstIndex(of: "--windowtest"), index + 1 < arguments.count {
         Headless.windowTest(arguments[index + 1]); exit(0)
     }

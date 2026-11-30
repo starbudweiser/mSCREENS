@@ -69,10 +69,13 @@ public struct Profile: Codable, Equatable, Identifiable, Sendable {
     public var image: [ScreenImage]?
     /// Zones et curseur ; nil : le profil ne les touche pas.
     public var wide: WideSettings?
+    /// Résolutions, fréquences et rotation ; nil : le profil ne les touche pas.
+    public var modes: [ScreenMode]?
 
     public init(id: UUID = UUID(), name: String, arrangement: Arrangement, automatic: Bool = false, image: [ScreenImage]? = nil,
-                wide: WideSettings? = nil) {
+                wide: WideSettings? = nil, modes: [ScreenMode]? = nil) {
         self.id = id; self.name = name; self.arrangement = arrangement; self.automatic = automatic; self.image = image
         self.wide = wide
+        self.modes = modes
     }
 }

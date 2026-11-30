@@ -16,10 +16,11 @@ It is a companion to [mDESK](https://github.com/starbudweiser/mDESK), which reme
 - **Picture and sound**: brightness, contrast, volume and video input over DDC/CI, a software fallback (brightness, extra dimming, warmth) for screens that do not answer, linked brightness, keyboard brightness and volume keys for the screen under the pointer, an on-screen indicator and two daily schedules. A new video input reverts after 15 seconds unless you keep it.
 - **Wide and portrait**: pointer crossing at the same physical height, sliding to the nearest edge outside the shared part, optional edge resistance, window zones shown while you drag with ⇧, ⌃⌥→ to send a window to the other screen, and per-app rules applied at launch. Everything is off until you turn it on.
 - **Dock and menu bar**: keep the Dock on the main screen (⌥ can be allowed to move it), list tooltips left on screen and relaunch the app at fault, report menu bar icons hidden for lack of room and open their menu from a list (⌃⌥M).
+- **Resolutions**: resolution and refresh rate per screen and rotation of secondary screens, reverted after 15 seconds unless you keep them, and stored in profiles. Extra HiDPI modes, virtual screens and switching a screen off are not there yet.
 - **Session service**: starts at login, is relaunched by macOS after a crash, and lives in the menu bar, in the Dock, both or neither.
 - Automatic updates from GitHub releases (signature and notarization checked). French, English, Spanish and Italian.
 
-Planned: extra resolutions. Prototype results are in [prototypes/RESULTATS.md](prototypes/RESULTATS.md).
+Planned: extra HiDPI modes, virtual screens, switching a screen off. Prototype results are in [prototypes/RESULTATS.md](prototypes/RESULTATS.md).
 
 ## Documentation
 
@@ -41,7 +42,9 @@ mSCREENS s'adresse à qui travaille avec plusieurs écrans, par exemple un large
 
 Elle sait aussi garder le Dock sur l'écran principal, signaler les infobulles bloquées et les icônes masquées faute de place.
 
-À venir : résolutions supplémentaires.
+Les résolutions, les fréquences et la rotation se règlent aussi, avec retour automatique.
+
+À venir : modes HiDPI supplémentaires, écrans virtuels, extinction d'un écran.
 
 ## Support / Soutenir
 

@@ -74,6 +74,7 @@ struct MainView: View {
         switch model.page {
         case .disposition: DispositionView(model: model)
         case .image: ImageView(model: model, image: model.image)
+        case .resolutions: ResolutionView(model: model, modes: model.modes)
         case .wide: WideView(model: model, wide: model.wide)
         case .menus: MenusView(model: model, resync: model.resync, bar: model.bar)
         case .profiles: ProfilesView(model: model)

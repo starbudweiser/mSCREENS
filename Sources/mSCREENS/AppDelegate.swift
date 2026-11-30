@@ -43,7 +43,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let updates = UpdateEngine.shared
         updates.configure(repo: "mSCREENS", lang: { Language.code }, brandName: "mSCREENS")
         updates.autoInstall = { Prefs.defaults.bool(forKey: Prefs.autoInstall) }
-        updates.canInstall = { [weak model] in model?.countdown == nil && model?.image.inputCountdown == nil }
+        updates.canInstall = { [weak model] in
+            model?.countdown == nil && model?.modes.countdown == nil && model?.image.inputCountdown == nil
+        }
         if Bundle.main.bundleIdentifier?.hasSuffix(".dev") != true { updates.start() }
         if !quiet { showWindow() }
     }
@@ -57,6 +59,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationWillTerminate(_ notification: Notification) {
         if model.countdown != nil { model.revert() }
+        model.modes.revert()
         model.image.shutDown()
     }
 
@@ -77,6 +80,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 // Fermer pendant une confirmation revient à la disposition précédente.
                 if model.countdown != nil { model.revert() }
                 model.image.revertInput()
+                model.modes.revert()
                 if !model.closeToIcon { NSApp.terminate(nil) }
             }
             main = window
