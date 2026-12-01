@@ -7,10 +7,10 @@ struct MainView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            bar.frame(height: M.bar - 1)
+            bar.frame(height: M.bar - 1).background(Theme.chrome)
             Theme.border.frame(height: 1)
             HStack(spacing: 0) {
-                sidebar.frame(width: M.side - 1)
+                sidebar.frame(width: M.side - 1).background(Theme.chrome, ignoresSafeAreaEdges: [])
                 Theme.border.frame(width: 1)
                 // La page occupe au moins la hauteur disponible : la disposition y étire son dessin.
                 GeometryReader { proxy in

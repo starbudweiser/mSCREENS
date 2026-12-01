@@ -18,6 +18,8 @@ enum Theme {
     // --bg, --card, --ctl, --sel, --t, --t2, --acc, --onacc, --bd, --sep, --ok, --okt, --warn, --m, --c1, --c2
     static let bgNS = dynNS(dark: hex(0x131316), light: hex(0xece3d0))
     static let cardNS = dynNS(dark: hex(0x1c1c1f), light: hex(0xf7f1e3))
+    /// Barre du haut et barre latérale : surface claire du sable ; le sombre garde le fond.
+    static let chromeNS = dynNS(dark: hex(0x131316), light: hex(0xf7f1e3))
     static let borderNS = dynNS(dark: hex(0x303035), light: hex(0xd6c9ab))
     static let textNS = dynNS(dark: hex(0xf5f5f7), light: hex(0x2b2619))
     static let text2NS = dynNS(dark: hex(0x98989f), light: hex(0x5c533d))
@@ -28,12 +30,13 @@ enum Theme {
 
     static let bg = Color(nsColor: bgNS)
     static let card = Color(nsColor: cardNS)
+    static let chrome = Color(nsColor: chromeNS)
     static let control = Color(nsColor: dynNS(dark: hex(0x2c2c31), light: hex(0xe1d6bd)))
     /// Ligne choisie : rubrique de la barre latérale, ligne courante d'un tableau.
     static let selected = Color(nsColor: dynNS(dark: hex(0x2c2c31), light: hex(0xdbcdae)))
     static let text = Color(nsColor: textNS)
     static let text2 = Color(nsColor: text2NS)
-    static let accent = dyn(0x0a84ff, 0x007aff)
+    static let accent = dyn(0x0a84ff, 0x0369a1)
     static let onAccent = Color.white
     static let border = Color(nsColor: borderNS)
     static let separator = Color(nsColor: dynNS(dark: hex(0xffffff, 0.09), light: hex(0x2b2619, 0.13)))
