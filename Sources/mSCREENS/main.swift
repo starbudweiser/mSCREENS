@@ -207,7 +207,33 @@ enum Headless {
         if let area = NSScreen.screens.first?.visibleFrame {
             main.window.setFrame(NSRect(origin: area.origin, size: M.window), display: false)
         }
+        // MSCREENS_CAPTURE_SCALE=2 : rendu direct de la vue à 2×, pour les docs (les écrans de ce Mac sont en 1×).
+        let scale = ProcessInfo.processInfo.environment["MSCREENS_CAPTURE_SCALE"].flatMap(Double.init) ?? 1
         func shoot(_ window: NSWindow, _ name: String) {
+            if scale > 1, let view = window.contentView?.superview ?? window.contentView {
+                let size = view.bounds.size
+                guard let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(size.width * scale), pixelsHigh: Int(size.height * scale),
+                                                 bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+                                                 colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0) else { return }
+                rep.size = size
+                guard let drawing = NSGraphicsContext(bitmapImageRep: rep) else { return }
+                view.displayIgnoringOpacity(view.bounds, in: drawing)
+                var png = rep
+                if window.styleMask.contains(.titled), let out = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: rep.pixelsWide, pixelsHigh: rep.pixelsHigh,
+                                                                                  bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+                                                                                  colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0) {
+                    out.size = size
+                    guard let context = NSGraphicsContext(bitmapImageRep: out) else { return }
+                    NSGraphicsContext.saveGraphicsState()
+                    NSGraphicsContext.current = context
+                    NSBezierPath(roundedRect: NSRect(origin: .zero, size: size), xRadius: 16, yRadius: 16).addClip()
+                    rep.draw(in: NSRect(origin: .zero, size: size))
+                    NSGraphicsContext.restoreGraphicsState()
+                    png = out
+                }
+                try? png.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: "\(folder)/\(name).png"))
+                return
+            }
             let task = Process()
             task.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
             task.arguments = ["-x", "-o", "-l", "\(window.windowNumber)", "\(folder)/\(name).png"]
