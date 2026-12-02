@@ -1,0 +1,15 @@
+{
+  "nom": "mSCREENS",
+  "lettre": 0,
+  "accent": "#c4531e",
+  "version": "1.4.2",
+  "date": ["2 décembre 2026", "December 2, 2026"],
+  "collection": "DESKTOP MAC TOOLKIT",
+  "auteurs": "Starbudweiser & Claude Code (Anthropic)",
+  "licence": "MIT",
+  "depot": "github.com/starbudweiser/mSCREENS",
+  "icone": "../../assets/icon.png",
+  "img": "../img",
+  "sortie": "../pdf",
+  "documents": ["documentation", "interface", "conception"]
+}

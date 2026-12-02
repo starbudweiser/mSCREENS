@@ -1,22 +1,29 @@
-"""mSCREENS : dossier de conception (FR | EN)."""
-from lib import *
+"""mSCREENS, document « Conception » (FR | EN) : architecture, protocoles, mesures sur machine, sécurités et limites."""
+from socle_pdf import *
 
 
-def box(t, sub, color="#ffffff", ink="#1d1d1f"):
-    return f'<div style="background:{color};color:{ink};border:.6pt solid #c9c9cf;border-radius:8px;padding:6px 8px;text-align:center;font-size:9.6pt;line-height:1.3"><b style="display:block;font-size:11pt">{t}</b>{sub}</div>'
+def box(t, sub, color="#fffdf9", ink="#26231e"):
+    return f'<div style="background:{color};color:{ink};border:.6pt solid #ddd5c8;border-radius:8px;padding:6px 8px;text-align:center;font-size:9.6pt;line-height:1.3"><b style="display:block;font-size:11pt">{t}</b>{sub}</div>'
 
 
 def diagram():
-    arrow = '<div style="text-align:center;color:#d9622b;font-size:15pt;line-height:1.2">↓</div>'
+    arrow = '<div style="text-align:center;color:var(--accent);font-size:15pt;line-height:1.2">↓</div>'
     events = "".join(box(*b) for b in [("Écrans · Screens", "branchement, réveil"), ("Clavier · Keys", "interception"), ("Horaires · Schedules", "chaque jour"), ("Interface · UI", "fenêtre, panneau")])
     modules = "".join(box(*b) for b in [("Displays", "CoreGraphics"), ("ImageController", "DDC/CI · gamma"), ("MenuResync", "Accessibilité"), ("Service", "SMAppService")])
-    return (f'<div class="grid4">{events}</div>{arrow}{box("AppModel", "état observable · observable state", "#1d1d1f", "#f5f5f7")}{arrow}<div class="grid4">{modules}</div>{arrow}'
-            f'{box("mSCREENSCore", "logique pure et testée · pure, tested logic : géométrie, profils, trames DDC, gamma, horaires, resynchronisation", "#fdeee6")}')
+    return (f'<div class="grid4">{events}</div>{arrow}{box("AppModel", "état observable · observable state", "#26231e", "#f6f2ea")}{arrow}<div class="grid4">{modules}</div>{arrow}'
+            f'{box("mSCREENSCore", "logique pure et testée · pure, tested logic : géométrie, profils, trames DDC, gamma, horaires, resynchronisation", "#f1e2d6")}')
 
 
-d = Doc("conception", "Conception", ("Conception", "Design file"), "../img/cover-conception.jpg")
+d = Doc("conception", ("Conception", "Design file"), "cover-conception.jpg")
 d.cover(("Le dossier de conception : architecture, protocoles, mesures sur machine, sécurités et limites.",
          "The design file: architecture, protocols, measures on real hardware, safeguards and limits."))
+
+d.toc()
+
+d.opener("1", ("Architecture", "Architecture"),
+         ("Swift et SwiftUI, une logique pure et testée au centre, des modules qui parlent aux écrans, au clavier et à macOS.",
+          "Swift and SwiftUI, pure tested logic at the centre, modules that talk to screens, keyboard and macOS."),
+         "cover-conception.jpg", ("Architecture", "Architecture"))
 
 d.add(title(("Architecture", "Architecture"), ("Des événements aux écrans", "From events to screens")) +
       full_fig(diagram(), ("Flux principal", "Main flow"), width="190mm") +
@@ -42,6 +49,7 @@ d.add(title(("Modules", "Modules"), ("Qui fait quoi", "Who does what")) +
       note(("Partage des rôles : mSCREENS agit sur les écrans ; mDESK mémorise les fenêtres et les icônes du bureau.", "Split of roles: mSCREENS acts on screens; mDESK remembers windows and desktop icons.")),
       ("Modules", "Modules"))
 
+d.chapter("2", ("Image, son et résolutions", "Picture, sound and resolutions"))
 d.add(title(("DDC/CI", "DDC/CI"), ("Parler à l'écran", "Talking to the screen")) +
       text("Sur Apple Silicon, le bus passe par <code>IOAVService</code>, une API privée aussi utilisée par MonitorControl. Les échanges se font un par un sur une file dédiée ; pendant un glissement, seule la dernière valeur part.",
            "On Apple Silicon the bus goes through <code>IOAVService</code>, a private API also used by MonitorControl. Exchanges run one at a time on a dedicated queue; while dragging, only the latest value is sent.", tags=True) +
@@ -74,6 +82,7 @@ d.add(title(("Résolutions", "Resolutions"), ("Pouvoir toujours revenir", "Alway
              (["Rotation 90° → 270°", "retour seul à 90° après 15 s"], ["Rotation 90° → 270°", "back to 90° on its own after 15 s"])]),
       ("Résolutions", "Resolutions"))
 
+d.chapter("3", ("Curseur, menus et Dock", "Pointer, menus and Dock"))
 d.add(title(("Curseur et zones", "Pointer and zones"), ("Géométrie réelle", "Real geometry")) +
       text(["Chaque écran reçoit une hauteur sur le bureau, en millimètres sous le haut de l'écran principal. Au passage, la position du curseur est convertie en millimètres puis dans les points de l'écran d'arrivée. Une interception des déplacements impose cette position.",
             "Les zones sont des parts de la surface utile de l'écran. Les fenêtres des autres applis sont déplacées par l'Accessibilité."],
@@ -106,6 +115,7 @@ d.add(title(("Dock et barre", "Dock and bar"), ("Lire sans toucher", "Reading wi
       note(("Mesuré le 30/11/2026 : 17 icônes comptées masquées sur un portrait de 1080 points. Ce compte n'a pas été comparé à l'œil.", "Measured on 30/11/2026: 17 icons counted as hidden on a 1080-point portrait screen. That count was not checked by eye.")),
       ("Dock et barre", "Dock and bar"))
 
+d.chapter("4", ("Sécurités et qualité", "Safeguards and quality"))
 d.add(title(("Sécurités", "Safeguards"), ("Toujours pouvoir revenir", "Always a way back")) +
       cards([("Disposition", "Retour automatique après 15 s sans confirmation, aussi quand on ferme la fenêtre.", "Arrangement", "Automatic revert after 15 s without confirmation, also when the window closes."),
              ("Entrée vidéo", "Même délai ; le canal de l'écran est gardé pour pouvoir redemander l'ancienne entrée.", "Video input", "Same delay; the screen's channel is kept so the previous input can be requested again."),
@@ -122,11 +132,7 @@ d.add(title(("Qualité et limites", "Quality and limits"), ("Ce qui est vérifi�
              (["Interface", "Captures de la vraie fenêtre comparées à la maquette"], ["Interface", "Real window captures compared with the mock-up"]),
              (["Diffusion", "Signature Developer ID, notarisation Apple"], ["Release", "Developer ID signature, Apple notarization"])]) +
       h3(("Pas encore vérifié", "Not verified yet")) +
-      text("Changement réel d'entrée vidéo, touches du clavier, horaires à l'heure dite, application d'un profil qui déplace les écrans, lancement par le service, passage réel du curseur, glissement avec ⇧, ⌃⌥→ au clavier, règles à l'ouverture, verrou du Dock, relance d'une appli, liste ⌃⌥M, profil qui change résolution ou rotation, resynchronisation d'un décalage réel depuis l'appli, mise à jour depuis le dépôt privé.",
-           "A real video input switch, keyboard keys, schedules at their time, applying a profile that moves screens, start through the service, a real pointer crossing, ⇧ dragging, ⌃⌥→ from the keyboard, rules at launch, Dock lock, relaunching an app, the ⌃⌥M list, a profile that changes resolution or rotation, resync of a real misplacement from the app, update from the private repository.") +
+      text("Changement réel d'entrée vidéo, touches du clavier, horaires à l'heure dite, application d'un profil qui déplace les écrans, lancement par le service, passage réel du curseur, glissement avec ⇧, ⌃⌥→ au clavier, règles à l'ouverture, verrou du Dock, relance d'une appli, liste ⌃⌥M, profil qui change résolution ou rotation, resynchronisation d'un décalage réel depuis l'appli, mise à jour automatique depuis une release GitHub.",
+           "A real video input switch, keyboard keys, schedules at their time, applying a profile that moves screens, start through the service, a real pointer crossing, ⇧ dragging, ⌃⌥→ from the keyboard, rules at launch, Dock lock, relaunching an app, the ⌃⌥M list, a profile that changes resolution or rotation, resync of a real misplacement from the app, automatic update from a GitHub release.") +
       note(("Les API privées (IOAVService, lecture de MenuBarAgent) peuvent changer avec une version de macOS.", "Private APIs (IOAVService, reading MenuBarAgent) may change with a macOS release.")),
       ("Qualité", "Quality"))
-
-if __name__ == "__main__":
-    import os
-    print(d.to_pdf(os.path.join(HERE, "..", "pdf")))
