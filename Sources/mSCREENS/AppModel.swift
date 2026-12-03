@@ -89,6 +89,7 @@ final class AppModel: ObservableObject {
 
     /// `live` faux : essais sans aucune écriture sur les écrans.
     init(live: Bool = true) {
+        let live = live && !Demo.on
         let folder = ProcessInfo.processInfo.environment["MSCREENS_DATA_DIR"].map { URL(fileURLWithPath: $0) }
             ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
                 .appendingPathComponent(Bundle.main.bundleIdentifier?.hasSuffix(".dev") == true ? "mSCREENS-dev" : "mSCREENS")
@@ -100,7 +101,7 @@ final class AppModel: ObservableObject {
         relaunchOnCrash = Prefs.defaults.bool(forKey: Prefs.relaunch)
         closeToIcon = Prefs.defaults.bool(forKey: Prefs.closeToIcon)
         autoInstall = Prefs.defaults.bool(forKey: Prefs.autoInstall)
-        profiles = store.load()
+        profiles = Demo.on ? Demo.profiles : store.load()
         reload()
         refreshService()
         image.live = live
@@ -119,6 +120,7 @@ final class AppModel: ObservableObject {
 
     /// Branche les touches du clavier et les horaires ; réservé à l'appli en marche.
     func startImage() {
+        guard !Demo.on else { return }
         image.onKeys = { [weak self] in self?.updateKeys() }
         image.$screens.sink { [weak self] screens in
             self?.mediaKeys.setVolumeScreens(Set(screens.filter { $0.value(.volume) != nil }.map(\.number)))
@@ -164,6 +166,7 @@ final class AppModel: ObservableObject {
     }
 
     func updateResync() {
+        guard !Demo.on else { return }
         resync.corrects = { [weak self] in self?.resyncEnabled == true }
         if !suspended && (watchMenus || resyncEnabled) { resync.start() } else { resync.stop() }
     }
@@ -360,6 +363,7 @@ final class AppModel: ObservableObject {
     }
 
     private func save() {
+        guard !Demo.on else { return }
         do { try store.save(profiles); failed = false } catch { failed = true }
     }
 
@@ -371,6 +375,7 @@ final class AppModel: ObservableObject {
     }
 
     func setService(_ on: Bool) {
+        guard !Demo.on else { return }
         do { try Service.set(on, relaunch: relaunchOnCrash) } catch { failed = true }
         refreshService()
     }

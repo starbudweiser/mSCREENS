@@ -2,9 +2,25 @@ import AppKit
 import ColorSync
 import mSCREENSCore
 
+/// MSCREENS_DEMO=1 : écrans et profils fictifs (captures publiques), rien n'est appliqué au système.
+enum Demo {
+    static let on = ProcessInfo.processInfo.environment["MSCREENS_DEMO"] == "1"
+    static let displays = [
+        DisplayInfo(id: "DEMO-STUDIO", name: "Studio Display", x: 0, y: 0, width: 2560, height: 1440,
+                    millimetersWide: 600, millimetersHigh: 338, refresh: 60, isMain: true),
+        DisplayInfo(id: "DEMO-PORTRAIT", name: "Portrait 27\"", x: 2560, y: -560, width: 1440, height: 2560,
+                    millimetersWide: 338, millimetersHigh: 600, refresh: 60, rotation: 90),
+    ]
+    static let profiles = [
+        Profile(name: "Studio", arrangement: Arrangement(displays), automatic: true),
+        Profile(name: "Travel", arrangement: Arrangement([displays[0]])),
+    ]
+}
+
 /// Lecture et disposition des écrans (CoreGraphics).
 enum Displays {
     static func current() -> [DisplayInfo] {
+        if Demo.on { return Demo.displays }
         var count: UInt32 = 0
         guard CGGetActiveDisplayList(0, nil, &count) == .success, count > 0 else { return [] }
         var ids = [CGDirectDisplayID](repeating: 0, count: Int(count))
@@ -23,6 +39,7 @@ enum Displays {
 
     /// Numéro CoreGraphics de chaque écran actif, par identifiant stable.
     static func numbers() -> [String: CGDirectDisplayID] {
+        if Demo.on { return [:] }
         var count: UInt32 = 0
         var ids = [CGDirectDisplayID](repeating: 0, count: 16)
         guard CGGetActiveDisplayList(16, &ids, &count) == .success else { return [:] }
@@ -46,6 +63,7 @@ enum Displays {
     /// Applique une disposition. `permanent` : conservée après la fermeture de session.
     @discardableResult
     static func apply(_ arrangement: Arrangement, permanent: Bool) -> Bool {
+        if Demo.on { return true }
         var count: UInt32 = 0
         var ids = [CGDirectDisplayID](repeating: 0, count: 16)
         guard CGGetActiveDisplayList(16, &ids, &count) == .success else { return false }
