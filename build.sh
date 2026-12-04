@@ -45,7 +45,7 @@ plutil -replace Label -string "$ID.login" "$AGENTS/$ID.login.plist"
 plutil -remove KeepAlive "$AGENTS/$ID.login.plist"
 plutil -replace CFBundleIdentifier -string "$ID" "$APP/Contents/Info.plist"
 
-"$TOOLS/MAC/_tools/sign_app.sh" "$APP"
+"/Volumes/OWC 6To/TAF/DEV/_TOOLS/sign_app.sh" "$APP"
 
 if [ "$DEV" = 1 ]; then echo "Dev : $PWD/$APP"; exit 0; fi
 DEST="${INSTALL_DIR:-$HOME/Applications/Applications Personnelles}"

@@ -1,9 +1,9 @@
 #!/bin/bash
 # Publie la version de Resources/Info.plist : tests, compilation, notarisation, release GitHub vX.Y.Z (zip + sha256).
-# Notes : _tools/changelogs/mSCREENS_<version>.txt (4 langues). L'appli installée se met à jour depuis cette release.
+# Notes : DEV/_TOOLS/changelogs/mSCREENS_<version>.txt (4 langues). L'appli installée se met à jour depuis cette release.
 set -euo pipefail
 cd "$(dirname "$0")"
-TOOLS="/Volumes/SKYRIM/TOOLS/MAC/_tools"
+TOOLS="/Volumes/OWC 6To/TAF/DEV/_TOOLS"
 VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Resources/Info.plist)"
 TAG="v$VERSION"
 [ -z "$(git status --porcelain)" ] || { echo "Modifications non commitées : commitez d'abord." >&2; exit 1; }
