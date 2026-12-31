@@ -28,10 +28,11 @@ final class CursorTap: @unchecked Sendable {
         }
     }
 
-    /// Faux si macOS refuse l'interception (autorisation Accessibilité).
+    /// Faux si macOS refuse l'interception (accès au Mac manquant, ou limité à certaines apps).
     @discardableResult
     func start() -> Bool {
         if running { return true }
+        if SystemAccess.state == .partial { return false }      // macOS 27.3 : l'écoute démarrerait sans rien recevoir
         let types: [CGEventType] = [.mouseMoved, .leftMouseDragged, .rightMouseDragged, .otherMouseDragged]
         let mask = types.reduce(CGEventMask(0)) { $0 | 1 << $1.rawValue }
         let callback: CGEventTapCallBack = { _, type, event, info in

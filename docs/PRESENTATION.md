@@ -51,7 +51,7 @@ Un profil garde la disposition, l'écran principal, les résolutions et la rotat
 ### À savoir
 
 - macOS 14 ou plus récent. Essayée sur Apple Silicon avec macOS 27.
-- L'autorisation Accessibilité sert à mesurer les menus décalés et à utiliser les touches du clavier.
+- L'autorisation de contrôler le Mac sert à mesurer les menus décalés et à utiliser les touches du clavier.
 - Les réglages matériels dépendent de l'écran et du câble : sur la machine d'essai, un écran sur deux répond en DDC.
 - Une infobulle restée affichée ne se ferme qu'en relançant son application.
 - Le changement d'entrée vidéo, les touches du clavier, les horaires, le passage du curseur, le glissement avec ⇧, les règles, le verrou du Dock et la liste ⌃⌥M restent à essayer en conditions réelles.
@@ -110,7 +110,7 @@ A profile keeps the arrangement, the main screen, resolutions and rotation, pict
 ### Good to know
 
 - macOS 14 or later. Tried on Apple Silicon with macOS 27.
-- The Accessibility permission is used to measure misplaced menus and to handle the keyboard keys.
+- The permission to control the Mac is used to measure misplaced menus and to handle the keyboard keys.
 - Hardware settings depend on the screen and the cable: on the test machine, one screen out of two answers over DDC.
 - A tooltip left on screen only closes when its app is relaunched.
 - Video input switching, keyboard keys, schedules, pointer crossing, ⇧ dragging, rules, the Dock lock and the ⌃⌥M list still need testing in real use.

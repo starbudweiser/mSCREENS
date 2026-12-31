@@ -15,11 +15,11 @@ d.opener("1", ("Prise en main", "Getting started"),
 d.add(title(("Installation", "Installation"), ("En quatre étapes", "In four steps")) +
       cards([("1 · Télécharger", "Prenez le fichier <code>.zip</code> de la dernière version sur GitHub, page « Releases ».", "1 · Download", "Take the latest <code>.zip</code> from the GitHub “Releases” page."),
              ("2 · Installer", "Décompressez, puis glissez <b>mSCREENS.app</b> dans Applications.", "2 · Install", "Unzip, then drag <b>mSCREENS.app</b> into Applications."),
-             ("3 · Autoriser", "Dans la page Service, ouvrez les réglages pour l'autorisation Accessibilité.", "3 · Allow", "On the Service page, open Settings and grant the Accessibility permission."),
+             ("3 · Autoriser", "Dans la page Service, autorisez le contrôle du Mac et suivez les étapes affichées.", "3 · Allow", "On the Service page, allow control of the Mac and follow the steps on screen."),
              ("4 · Lancer au démarrage", "Activez « Lancer à l'ouverture de session » pour que mSCREENS soit toujours là.", "4 · Start at login", "Turn on “Start at login” to have mSCREENS always running.")]) +
       table((["Il vous faut", "Détail"], ["You need", "Detail"]),
             [(["Un Mac", "macOS 14 ou plus récent. Testé sur Apple Silicon avec macOS 27"], ["A Mac", "macOS 14 or later. Tested on Apple Silicon with macOS 27"]),
-             (["Accessibilité", "Pour mesurer les menus décalés et pour les touches du clavier"], ["Accessibility", "To measure misplaced menus and to use the keyboard keys"]),
+             (["Contrôle du Mac", "Pour mesurer les menus décalés et pour les touches du clavier"], ["Control of the Mac", "To measure misplaced menus and to use the keyboard keys"]),
              (["Surveillance de la saisie", "macOS peut la demander pour les touches"], ["Input Monitoring", "macOS may ask for it for the keys"]),
              (["Langues", "Français, anglais, espagnol, italien, selon la langue du Mac"], ["Languages", "French, English, Spanish, Italian, following the Mac's language"])]),
       ("Démarrer", "Start"))
@@ -132,7 +132,7 @@ d.add(title(("Dock et barre de menus", "Dock and menu bar"), ("Chacun à sa plac
              ("Infobulles bloquées", "Une infobulle restée affichée alors que le curseur est ailleurs depuis 8 secondes est signalée. Elle ne se ferme qu'en relançant son appli : « Relancer » la quitte puis la rouvre, sans la forcer.", "Stuck tooltips", "A tooltip still on screen after the pointer has been elsewhere for 8 seconds is reported. It only closes when its app is relaunched: “Relaunch” quits and reopens it, without forcing."),
              ("Icônes masquées", "Faute de place, macOS empile des icônes hors de vue, surtout sur un portrait. Leur nombre apparaît dans la page et le panneau.", "Hidden icons", "With too little room, macOS stacks icons out of sight, mostly on a portrait screen. Their number shows on the page and in the panel."),
              ("Raccourci ⌃⌥M", "La liste des icônes masquées s'ouvre sous l'icône de mSCREENS ; un choix ouvre le menu de l'appli, si macOS le permet.", "⌃⌥M shortcut", "The list of hidden icons opens under the mSCREENS icon; picking one opens that app's menu, if macOS allows it.")]) +
-      note(("Verrou, signalement et raccourci sont désactivés au départ. L'autorisation Accessibilité est nécessaire pour le verrou et les icônes masquées.", "Lock, report and shortcut are off at first. The Accessibility permission is needed for the lock and the hidden icons.")),
+      note(("Verrou, signalement et raccourci sont désactivés au départ. L'autorisation de contrôler le Mac est nécessaire pour le verrou et les icônes masquées.", "Lock, report and shortcut are off at first. The permission to control the Mac is needed for the lock and the hidden icons.")),
       ("Menus et Dock", "Menus and Dock"))
 
 # 7 -------------------------------------------------------------------------------------------------------------------------------
@@ -158,11 +158,11 @@ d.chapter("9", ("Dépannage et limites", "Troubleshooting and limits"))
 d.add(title(("Dépannage", "Troubleshooting"), ("Les cas connus", "Known cases")) +
       table((["Constat", "Que faire"], ["What you see", "What to do"]),
             [(["« DDC à vérifier »", "Activez DDC/CI dans le menu de l'écran, essayez un autre câble ou un autre port. La luminosité reste réglable en logiciel."], ["“Check DDC”", "Turn on DDC/CI in the screen's menu, try another cable or port. Brightness still works in software."]),
-             (["Touches sans effet", "Vérifiez l'autorisation Accessibilité et que l'interrupteur est activé."], ["Keys do nothing", "Check the Accessibility permission and that the switch is on."]),
+             (["Touches sans effet", "Vérifiez l'autorisation de contrôler le Mac et que l'interrupteur est activé."], ["Keys do nothing", "Check the permission to control the Mac and that the switch is on."]),
              (["Menu toujours décalé", "Lancez « Resynchroniser les menus »."], ["Menu still misplaced", "Run “Resync menus”."]),
              (["Curseur gênant", "Suspendez le service (<kbd>⌃⌥⎋</kbd>) ou coupez les trois réglages du passage."], ["Pointer gets in the way", "Pause the service (<kbd>⌃⌥⎋</kbd>) or turn the three crossing settings off."]),
-             (["Fenêtre hors zone", "Vérifiez l'Accessibilité et maintenez <kbd>⇧</kbd> jusqu'au lâcher."], ["Window misses the zone", "Check Accessibility and hold <kbd>⇧</kbd> until you drop."]),
-             (["Le Dock bouge encore", "Vérifiez l'Accessibilité, et que ⌥ n'est pas enfoncée."], ["The Dock still moves", "Check Accessibility, and that ⌥ is not held."]),
+             (["Fenêtre hors zone", "Vérifiez le contrôle du Mac et maintenez <kbd>⇧</kbd> jusqu'au lâcher."], ["Window misses the zone", "Check control of the Mac and hold <kbd>⇧</kbd> until you drop."]),
+             (["Le Dock bouge encore", "Vérifiez le contrôle du Mac, et que ⌥ n'est pas enfoncée."], ["The Dock still moves", "Check control of the Mac, and that ⌥ is not held."]),
              (["Couleurs étranges", "Suspendez le service (<kbd>⌃⌥⎋</kbd>) ou remettez la chaleur à 0."], ["Odd colours", "Pause the service (<kbd>⌃⌥⎋</kbd>) or set warmth back to 0."])]) +
       h3(("Pas encore là", "Not there yet")) +
       text("Modes HiDPI supplémentaires, écrans virtuels, extinction d'un écran.",

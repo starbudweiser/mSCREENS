@@ -9,7 +9,7 @@ def box(t, sub, color="#fffdf9", ink="#26231e"):
 def diagram():
     arrow = '<div style="text-align:center;color:var(--accent);font-size:15pt;line-height:1.2">↓</div>'
     events = "".join(box(*b) for b in [("Écrans · Screens", "branchement, réveil"), ("Clavier · Keys", "interception"), ("Horaires · Schedules", "chaque jour"), ("Interface · UI", "fenêtre, panneau")])
-    modules = "".join(box(*b) for b in [("Displays", "CoreGraphics"), ("ImageController", "DDC/CI · gamma"), ("MenuResync", "Accessibilité"), ("Service", "SMAppService")])
+    modules = "".join(box(*b) for b in [("Displays", "CoreGraphics"), ("ImageController", "DDC/CI · gamma"), ("MenuResync", "API AX"), ("Service", "SMAppService")])
     return (f'<div class="grid4">{events}</div>{arrow}{box("AppModel", "état observable · observable state", "#26231e", "#f6f2ea")}{arrow}<div class="grid4">{modules}</div>{arrow}'
             f'{box("mSCREENSCore", "logique pure et testée · pure, tested logic : géométrie, profils, trames DDC, gamma, horaires, resynchronisation", "#f1e2d6")}')
 
@@ -39,7 +39,7 @@ d.add(title(("Modules", "Modules"), ("Qui fait quoi", "Who does what")) +
              (["MediaKeys", "Touches de luminosité et de volume (CGEventTap)"], ["MediaKeys", "Brightness and volume keys (CGEventTap)"]),
              (["MenuResync", "Lecture de la barre et resynchronisation"], ["MenuResync", "Menu bar reading and resync"]),
              (["WideController · CursorTap", "Passage du curseur, zones, raccourci, règles"], ["WideController · CursorTap", "Pointer crossing, zones, shortcut, rules"]),
-             (["Windows", "Fenêtres des autres applis (Accessibilité)"], ["Windows", "Other apps' windows (Accessibility)"]),
+             (["Windows", "Fenêtres des autres applis (API AX)"], ["Windows", "Other apps' windows (AX API)"]),
              (["BarController", "Dock, infobulles, icônes masquées"], ["BarController", "Dock, tooltips, hidden icons"]),
              (["ResolutionController", "Modes et rotation, retour automatique"], ["ResolutionController", "Modes and rotation, automatic revert"]),
              (["Presence", "Icône, panneau, menu"], ["Presence", "Icon, panel, menu"]),
@@ -85,9 +85,9 @@ d.add(title(("Résolutions", "Resolutions"), ("Pouvoir toujours revenir", "Alway
 d.chapter("3", ("Curseur, menus et Dock", "Pointer, menus and Dock"))
 d.add(title(("Curseur et zones", "Pointer and zones"), ("Géométrie réelle", "Real geometry")) +
       text(["Chaque écran reçoit une hauteur sur le bureau, en millimètres sous le haut de l'écran principal. Au passage, la position du curseur est convertie en millimètres puis dans les points de l'écran d'arrivée. Une interception des déplacements impose cette position.",
-            "Les zones sont des parts de la surface utile de l'écran. Les fenêtres des autres applis sont déplacées par l'Accessibilité."],
+            "Les zones sont des parts de la surface utile de l'écran. Les fenêtres des autres applis sont déplacées par l'API d'accessibilité."],
            ["Each screen gets a height on the desk, in millimetres below the top of the main screen. At the crossing, the pointer position is converted to millimetres, then into the destination screen's points. A tap on pointer moves enforces that position.",
-            "Zones are shares of the screen's usable area. Other apps' windows are moved through Accessibility."], tags=True) +
+            "Zones are shares of the screen's usable area. Other apps' windows are moved through the accessibility API."], tags=True) +
       table((["Mesure du 30/11/2026", "Résultat"], ["Measured on 30/11/2026", "Result"]),
             [(["Large y = 28 vers le portrait (calcul)", "arrivée y = 131"], ["Wide y = 28 to portrait (computed)", "lands at y = 131"]),
              (["Haut du portrait, hors passage (calcul)", "arrivée y = 0 sur le large"], ["Top of portrait, outside (computed)", "lands at y = 0 on the wide screen"]),
@@ -103,7 +103,7 @@ d.add(title(("Menus", "Menus"), ("Cause et remède", "Cause and cure")) +
             [(["Écart signalé", "au-delà de 60 points"], ["Reported offset", "above 60 points"]),
              (["Après un changement d'écran actif", "1 s de stabilité, 5 s au moins entre deux passages"], ["After the active screen changes", "1 s settled, at least 5 s between runs"]),
              (["Pendant un clic ou un glissement", "rien ne bouge"], ["During a click or drag", "nothing moves"]),
-             (["Sans Accessibilité", "correction au retour sur l'écran principal"], ["Without Accessibility", "correction when returning to the main screen"])]),
+             (["Sans contrôle du Mac", "correction au retour sur l'écran principal"], ["Without control of the Mac", "correction when returning to the main screen"])]),
       ("Menus", "Menus"))
 
 d.add(title(("Dock et barre", "Dock and bar"), ("Lire sans toucher", "Reading without touching")) +

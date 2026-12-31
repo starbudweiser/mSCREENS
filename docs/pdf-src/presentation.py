@@ -67,7 +67,7 @@ d.add(title(("En bref", "At a glance"), ("Fiche technique", "Facts and limits"))
             [(["Version", "1.4.4 · licence MIT"], ["Version", "1.4.4 · MIT license"]),
              (["Système", "macOS 14 ou plus. Essayée sur Apple Silicon avec macOS 27"], ["System", "macOS 14 or later. Tried on Apple Silicon with macOS 27"]),
              (["Langues", "français, anglais, espagnol, italien"], ["Languages", "French, English, Spanish, Italian"]),
-             (["Autorisation", "Accessibilité, pour les menus, le Dock, les zones et les touches"], ["Permission", "Accessibility, for menus, Dock, zones and keys"]),
+             (["Autorisation", "Contrôle du Mac, pour les menus, le Dock, les zones et les touches"], ["Permission", "Control of the Mac, for menus, Dock, zones and keys"]),
              (["Apparence", "sombre ou clair sable, selon macOS"], ["Appearance", "dark or sand light, following macOS"])]) +
       h3(("À savoir", "Good to know")) +
       bullets([("Les réglages matériels dépendent de l'écran et du câble : sur la machine d'essai, un écran sur deux répond en DDC.", "Hardware settings depend on the screen and cable: on the test machine, one screen out of two answers over DDC."),

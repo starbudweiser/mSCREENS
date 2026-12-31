@@ -16,6 +16,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         Socle.brand("mSCREENS", color: Theme.brand)
+        SystemAccess.setUp(lang: { Language.code }, why: [L("access.why")])
         buildMainMenu()
         model.onIconMode = { [weak self] in
             guard let self else { return }

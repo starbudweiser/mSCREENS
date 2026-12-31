@@ -3,14 +3,6 @@ import Combine
 import mSCREENSCore
 import SwiftUI
 
-func openAccessibilitySettings() {
-    // La demande inscrit mSCREENS dans la liste, puis on ouvre le volet des réglages.
-    _ = AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary)
-    if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
-        NSWorkspace.shared.open(url)
-    }
-}
-
 private func openInputMonitoringSettings() {
     _ = CGRequestListenEventAccess()
     if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent") {
@@ -23,7 +15,7 @@ private struct Permission: View {
 
     var body: some View {
         if trusted { Tag(text: L("perm.granted"), color: Theme.okText) }
-        else { Button(L("perm.open")) { openAccessibilitySettings() }.buttonStyle(Btn()) }
+        else { Button(L("perm.open")) { SystemAccess.request(opensPane: true) }.buttonStyle(Btn()) }
     }
 }
 

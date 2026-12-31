@@ -8,6 +8,7 @@
 "about.tagline" = "Gestiona varias pantallas: disposición, imagen y sonido, zonas, perfiles y menús.";
 "about.version" = "Versión %@ (%@)";
 "about.version.short" = "versión %@";
+"access.why" = "mSCREENS lo usa para guiar el cursor, ordenar las ventanas y leer la barra de menús.";
 "bar.dock" = "Dock";
 "bar.dock.lock" = "Fijar el Dock en el %@";
 "bar.dock.lock.others" = "Ya no pasa a las otras pantallas";
@@ -60,7 +61,7 @@
 "image.input.confirm.detail" = "Se restaurará la anterior en %d s.";
 "image.keys" = "Teclas de brillo y volumen del teclado";
 "image.keys.detail" = "Actúan en la pantalla donde está el cursor";
-"image.keys.permission" = "Se necesita el permiso de Accesibilidad";
+"image.keys.permission" = "Hay que permitir el control del Mac";
 "image.link" = "Vincular el brillo de las pantallas";
 "image.link.current" = "Diferencia actual: %@";
 "image.link.kept" = "Diferencia conservada: %@";
@@ -141,7 +142,7 @@
 "panel.tooltip" = "Descripción de %@";
 "panel.wide" = "Correcciones ancho + vertical";
 "percent" = "%d %%";
-"perm.accessibility" = "Accesibilidad";
+"perm.accessibility" = "Control del Mac";
 "perm.accessibility.use" = "Cursor, zonas, menús, Dock";
 "perm.granted" = "concedido";
 "perm.input" = "Monitorización de entrada";

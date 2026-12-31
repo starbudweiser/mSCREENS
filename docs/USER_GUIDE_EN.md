@@ -8,10 +8,21 @@ mSCREENS is for working with several screens, for instance a wide one and a seco
 
 1. Download the `.zip` of the latest version from the GitHub “Releases” page.
 2. Unzip it, then drag `mSCREENS.app` into Applications.
-3. On the Service page, open the macOS settings and grant the Accessibility permission.
+3. On the Service page, allow control of the Mac (see below).
 4. Turn on “Start at login” if you want the app always running.
 
 macOS may also ask for Input Monitoring for the brightness and volume keys. The interface is available in French, English, Spanish and Italian.
+
+### Allow control of the Mac
+
+On macOS 27.3 or later, the "Open Settings…" button on the Service page shows the steps in a small panel and opens the "System & App Protection Override" pane.
+
+1. Click +, then mSCREENS under "Recently Requested".
+2. Choose "Override System Protections". "Choose Apps" is not enough: mSCREENS could neither guide the pointer nor read the menu bar.
+3. Accept each red warning, then click "Allow System & App Protection Override".
+4. Enter your password if macOS asks for it.
+
+Before macOS 27.3, turn mSCREENS on in System Settings > Privacy & Security > Accessibility. A permission given before updating to macOS 27.3 stays valid.
 
 ## The window
 
@@ -97,11 +108,11 @@ On the Service page you choose the presence (menu bar, Dock, both or no icon), s
 | What you see | What to do |
 | --- | --- |
 | “Check DDC” | Turn on DDC/CI in the screen's menu, try another cable or port. Brightness still works in software. |
-| Keys do nothing | Check the Accessibility permission and the keys switch. |
+| Keys do nothing | Check the permission to control the Mac and the keys switch. |
 | Menu still misplaced | Run “Resync menus”. |
 | Pointer gets in the way | Pause the service (⌃⌥⎋) or turn the crossing settings off. |
-| Window misses the zone | Check Accessibility and hold ⇧ until you drop. |
-| The Dock still moves | Check Accessibility, and that ⌥ is not held. |
+| Window misses the zone | Check the permission to control the Mac and hold ⇧ until you drop. |
+| The Dock still moves | Check the permission to control the Mac, and that ⌥ is not held. |
 | Odd colours | Pause the service or set warmth back to 0. |
 
 ## License

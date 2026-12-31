@@ -29,6 +29,7 @@ final class MediaKeys: @unchecked Sendable {
     @discardableResult
     func start() -> Bool {
         if running { return true }
+        if SystemAccess.state == .partial { return false }      // macOS 27.3 : l'écoute démarrerait sans rien recevoir
         let mask: CGEventMask = 1 << 14 | 1 << CGEventType.keyDown.rawValue | 1 << CGEventType.keyUp.rawValue
         let callback: CGEventTapCallBack = { _, type, event, info in
             let keys = Unmanaged<MediaKeys>.fromOpaque(info!).takeUnretainedValue()

@@ -8,10 +8,21 @@ mSCREENS sert à travailler avec plusieurs écrans, par exemple un écran large 
 
 1. Téléchargez le fichier `.zip` de la dernière version sur la page « Releases » de GitHub.
 2. Décompressez-le, puis glissez `mSCREENS.app` dans Applications.
-3. Sur la page Service, ouvrez les réglages de macOS et accordez l'autorisation Accessibilité.
+3. Sur la page Service, autorisez le contrôle du Mac (voir ci-dessous).
 4. Activez « Lancer à l'ouverture de session » si vous voulez que l'appli soit toujours là.
 
 macOS peut aussi demander la Surveillance de la saisie pour les touches de luminosité et de volume. L'interface existe en français, anglais, espagnol et italien.
+
+### Autoriser le contrôle du Mac
+
+Avec macOS 27.3 ou plus récent, le bouton « Ouvrir les réglages… » de la page Service affiche les étapes dans un petit panneau et ouvre le volet « Ignorer les protections du système et des apps ».
+
+1. Cliquez sur +, puis sur mSCREENS sous « Demande récente ».
+2. Choisissez « Ignorer les protections système ». « Choisir des apps » ne suffit pas : mSCREENS ne pourrait ni guider le curseur ni lire la barre des menus.
+3. Validez chaque avertissement rouge, puis cliquez sur « Permettre d'ignorer les protections du système et des apps ».
+4. Entrez votre mot de passe si macOS le demande.
+
+Avant macOS 27.3, activez mSCREENS dans Réglages Système > Confidentialité et sécurité > Accessibilité. Une autorisation donnée avant la mise à jour vers macOS 27.3 reste valable.
 
 ## La fenêtre
 
@@ -97,11 +108,11 @@ Sur la page Service, vous choisissez la présence (barre de menus, Dock, les deu
 | Constat | Que faire |
 | --- | --- |
 | « DDC à vérifier » | Activez DDC/CI dans le menu de l'écran, essayez un autre câble ou port. La luminosité reste réglable en logiciel. |
-| Touches sans effet | Vérifiez l'autorisation Accessibilité et l'interrupteur des touches. |
+| Touches sans effet | Vérifiez l'autorisation de contrôler le Mac et l'interrupteur des touches. |
 | Menu toujours décalé | Lancez « Resynchroniser les menus ». |
 | Curseur gênant | Suspendez le service (⌃⌥⎋) ou coupez les réglages du passage. |
-| Fenêtre hors zone | Vérifiez l'Accessibilité et maintenez ⇧ jusqu'au lâcher. |
-| Le Dock bouge encore | Vérifiez l'Accessibilité et que ⌥ n'est pas enfoncée. |
+| Fenêtre hors zone | Vérifiez l'autorisation de contrôler le Mac et maintenez ⇧ jusqu'au lâcher. |
+| Le Dock bouge encore | Vérifiez l'autorisation de contrôler le Mac et que ⌥ n'est pas enfoncée. |
 | Couleurs étranges | Suspendez le service ou remettez la chaleur à 0. |
 
 ## Licence

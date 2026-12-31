@@ -188,7 +188,7 @@ enum Headless {
         for d in Displays.current() {
             print("écran \(d.name) \(d.width)×\(d.height) x=\(d.x) y=\(d.y) \(d.pointsPerInch ?? 0) ppp principal=\(d.isMain)")
         }
-        print("accessibilité :", MenuBarInspector.trusted)
+        print("contrôle du Mac :", SystemAccess.state)
         let icons = MenuBarInspector.icons()
         print("icônes lues : \(icons.count), décalées : \(Resync.desynced(icons).map(\.app))")
     }

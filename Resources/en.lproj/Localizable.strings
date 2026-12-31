@@ -8,6 +8,7 @@
 "about.tagline" = "Manages multiple screens: arrangement, picture and sound, window zones, profiles and menus.";
 "about.version" = "Version %@ (%@)";
 "about.version.short" = "version %@";
+"access.why" = "mSCREENS uses it to guide the pointer, arrange windows and read the menu bar.";
 "bar.dock" = "Dock";
 "bar.dock.lock" = "Lock the Dock on the %@";
 "bar.dock.lock.others" = "It no longer moves to the other screens";
@@ -60,7 +61,7 @@
 "image.input.confirm.detail" = "Reverting in %d s.";
 "image.keys" = "Keyboard brightness and volume keys";
 "image.keys.detail" = "They act on the screen under the pointer";
-"image.keys.permission" = "Accessibility permission required";
+"image.keys.permission" = "Control of the Mac must be allowed";
 "image.link" = "Link screen brightness";
 "image.link.current" = "Current offset: %@";
 "image.link.kept" = "Offset kept: %@";
@@ -141,7 +142,7 @@
 "panel.tooltip" = "Tooltip from %@";
 "panel.wide" = "Wide + portrait fixes";
 "percent" = "%d%%";
-"perm.accessibility" = "Accessibility";
+"perm.accessibility" = "Control of the Mac";
 "perm.accessibility.use" = "Pointer, zones, menus, Dock";
 "perm.granted" = "granted";
 "perm.input" = "Input Monitoring";

@@ -152,7 +152,7 @@ struct ImageView: View {
             Sep()
             Opt(title: L("image.keys"),
                 small: L(image.keys && !trusted ? "image.keys.permission" : "image.keys.detail")) {
-                if image.keys && !trusted { Button(L("perm.open")) { openAccessibilitySettings() }.buttonStyle(Btn()) }
+                if image.keys && !trusted { Button(L("perm.open")) { SystemAccess.request(opensPane: true) }.buttonStyle(Btn()) }
                 Switch(label: L("image.keys"), isOn: $image.keys)
             }
             Sep()

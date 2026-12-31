@@ -3,7 +3,7 @@ import ApplicationServices
 import mSCREENSCore
 import SwiftUI
 
-/// Fenêtres des autres applications, par l'Accessibilité (coordonnées Quartz, comme les écrans).
+/// Fenêtres des autres applications, par l'API d'accessibilité (coordonnées Quartz, comme les écrans).
 enum Windows {
     private static func value(_ e: AXUIElement, _ name: String) -> CFTypeRef? {
         var v: CFTypeRef?

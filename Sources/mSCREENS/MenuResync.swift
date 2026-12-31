@@ -2,10 +2,10 @@ import AppKit
 import ApplicationServices
 import mSCREENSCore
 
-/// Lit la position des icônes de la barre de menus (autorisation Accessibilité).
+/// Lit la position des icônes de la barre de menus (accès complet au Mac : SystemAccess.swift).
 /// MenuBarAgent dessine un groupe par icône (position affichée) qui contient le bouton de l'appli (position crue).
 enum MenuBarInspector {
-    static var trusted: Bool { AXIsProcessTrusted() }
+    static var trusted: Bool { SystemAccess.isFull }
 
     static func value(_ e: AXUIElement, _ name: String) -> CFTypeRef? {
         var v: CFTypeRef?
@@ -119,7 +119,7 @@ final class MenuResync: ObservableObject {
         if detections.count > 6 { detections.removeLast(detections.count - 6) }
     }
 
-    /// Vérifie puis corrige. Sans autorisation Accessibilité, la correction automatique n'a lieu qu'au retour sur
+    /// Vérifie puis corrige. Sans l'accès au Mac, la correction automatique n'a lieu qu'au retour sur
     /// l'écran principal ; la correction demandée à la main a toujours lieu.
     func run(manual: Bool) {
         guard !running else { return }
